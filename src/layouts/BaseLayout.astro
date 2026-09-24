@@ -70,7 +70,7 @@ const navMain = [
   <!-- SEO Básico -->
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonicalURL} />
+  {!noindex && <link rel="canonical" href={canonicalURL} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
 
   <!-- Geo -->

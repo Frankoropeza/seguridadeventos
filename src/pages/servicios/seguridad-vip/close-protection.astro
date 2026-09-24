@@ -19,7 +19,7 @@ const descripcion = 'Servicio de close protection —protección personal de cer
 const metaTitle = 'Close Protection y Escoltas Personales para Eventos | SEPRIEV';
 const metaDescription = 'Close protection (escolta personal) para artistas, celebridades y ejecutivos en México: avanzada, anillos de protección, embarque/desembarque, escoltas mujeres y extracción. Licencia DGSSP.';
 
-const canonical = `${SITE}/servicios/${parent.slug}/${slug}`;
+const canonical = `${SITE}/servicios/${parent.slug}/${slug}/`;
 
 const IMG = '/img/eventos';
 const ogImg = new URL(`${IMG}/seguridad-vip-eventos-1200.jpg`, SITE).toString();
@@ -69,7 +69,6 @@ const schemas = [
     serviceExtra: {
       availableChannel: {
         "@type": "ServiceChannel",
-        "serviceType": "Coordinación de protección personal",
         "serviceUrl": canonical,
         "availableLanguage": ["es", "en"],
         "servicePhone": {

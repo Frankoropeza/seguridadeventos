@@ -19,7 +19,7 @@ const descripcion = 'Personal de seguridad bilingüe (español e inglés) para e
 const metaTitle = 'Personal de Seguridad Bilingüe para Eventos | SEPRIEV';
 const metaDescription = 'Personal de seguridad bilingüe (español/inglés) para eventos corporativos en México: convenciones internacionales, delegaciones extranjeras y protocolo empresarial. Licencia DGSSP.';
 
-const canonical = `${SITE}/servicios/${parent.slug}/${slug}`;
+const canonical = `${SITE}/servicios/${parent.slug}/${slug}/`;
 
 const IMG = '/img/eventos';
 const ogImg = new URL(`${IMG}/seguridad-eventos-corporativos-1200.jpg`, SITE).toString();
@@ -65,7 +65,7 @@ const schemas = [
     ],
     faq,
     datePublished: "2025-03-16",
-    serviceExtra: { availableLanguage: ["Spanish", "English"] },
+    serviceExtra: { availableChannel: { "@type": "ServiceChannel", availableLanguage: ["Spanish", "English"] } },
   }),
   buildHowToSchema(
     "Cómo asignamos personal de seguridad bilingüe a tu evento",

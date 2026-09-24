@@ -95,7 +95,7 @@ export interface ServicePageSchemaOpts {
   dateModified?: string;   // ISO date
   // Para subcategorías (L4): servicio padre. Anida la URL y agrega un nivel al breadcrumb.
   parent?: { slug: string; name: string };
-  // Propiedades extra que se fusionan en el nodo Service (p. ej. availableLanguage).
+  // Propiedades extra que se fusionan en el nodo Service (solo propiedades válidas de Service, p. ej. availableChannel).
   serviceExtra?: Record<string, unknown>;
   // Propiedades extra que se fusionan en el nodo WebPage (p. ej. speakable).
   webPageExtra?: Record<string, unknown>;
@@ -109,8 +109,8 @@ export function buildServicePageSchema(opts: ServicePageSchemaOpts) {
   } = opts;
 
   const canonical = parent
-    ? `${SITE}/servicios/${parent.slug}/${slug}`
-    : `${SITE}/servicios/${slug}`;
+    ? `${SITE}/servicios/${parent.slug}/${slug}/`
+    : `${SITE}/servicios/${slug}/`;
   const areas = ["Ciudad de México", "Guadalajara", "Monterrey", "Puebla", "Cancún"];
 
   const webPage = {
@@ -145,7 +145,7 @@ export function buildServicePageSchema(opts: ServicePageSchemaOpts) {
     ],
     "url": canonical,
     ...(parent
-      ? { "isRelatedTo": { "@type": "Service", "name": parent.name, "url": `${SITE}/servicios/${parent.slug}` } }
+      ? { "isRelatedTo": { "@type": "Service", "name": parent.name, "url": `${SITE}/servicios/${parent.slug}/` } }
       : {}),
     ...(offers.length
       ? {
@@ -168,9 +168,9 @@ export function buildServicePageSchema(opts: ServicePageSchemaOpts) {
     "@id": `${canonical}#breadcrumb`,
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Inicio", "item": `${SITE}/` },
-      { "@type": "ListItem", "position": 2, "name": "Servicios", "item": `${SITE}/servicios` },
+      { "@type": "ListItem", "position": 2, "name": "Servicios", "item": `${SITE}/servicios/` },
       ...(parent
-        ? [{ "@type": "ListItem", "position": 3, "name": parent.name, "item": `${SITE}/servicios/${parent.slug}` },
+        ? [{ "@type": "ListItem", "position": 3, "name": parent.name, "item": `${SITE}/servicios/${parent.slug}/` },
            { "@type": "ListItem", "position": 4, "name": breadcrumbName, "item": canonical }]
         : [{ "@type": "ListItem", "position": 3, "name": breadcrumbName, "item": canonical }]),
     ],

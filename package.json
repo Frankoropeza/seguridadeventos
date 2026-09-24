@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "npm run validate:mdx && astro build",
+    "postbuild": "node scripts/sitemap-check.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "validate:mdx": "node scripts/validate-mdx.mjs",

@@ -16,7 +16,7 @@ type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
 const { Content } = await render(post);
-const canonical = `${SITE}/blog/${post.id}`;
+const canonical = `${SITE}/blog/${post.id}/`;
 ---
 
 <ArticleLayout
