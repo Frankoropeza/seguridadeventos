@@ -19,8 +19,12 @@ const { v } = Astro.props;
 const canonical = `${SITE}/bolsa-de-trabajo/${v.slug}/`;
 const ogImg = new URL(`${v.imagen}-1200.jpg`, SITE).toString();
 
-const metaTitle = `Vacante ${v.puesto} | Empleo seguridad privada | SEPRIEV`;
-const metaDescription = `${v.desc} Postúlate en SEPRIEV: capacitación STPS, prestaciones de ley y registro en línea.`;
+// Title <=60 sin marca: "Vacante: <puesto> en seguridad para eventos" si cabe.
+const _tLargo = `Vacante: ${v.puesto} en seguridad para eventos`;
+const metaTitle = _tLargo.length <= 60 ? _tLargo : `Vacante: ${v.puesto}`;
+// Meta <=160: se conserva el cierre completo solo si cabe.
+const _cierres = [' Postúlate en SEPRIEV: capacitación STPS, prestaciones de ley y registro en línea.', ' Capacitación STPS y prestaciones de ley. Postúlate en línea.', ' Postúlate en línea.'];
+const metaDescription = _cierres.map((c) => `${v.desc}${c}`).find((m) => m.length <= 160) ?? v.desc;
 
 const datePosted = '2026-06-18';
 const validThrough = '2026-12-31';
