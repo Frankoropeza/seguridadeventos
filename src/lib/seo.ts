@@ -32,12 +32,7 @@ export const websiteSchema = {
   "@id": `${SITE}/#website`,
   "url": SITE,
   "name": SITE_NAME,
-  "publisher": { "@id": `${SITE}/#organization` },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": { "@type": "EntryPoint", "urlTemplate": `${SITE}/blog?q={search_term_string}` },
-    "query-input": "required name=search_term_string"
-  }
+  "publisher": { "@id": `${SITE}/#organization` }
 };
 
 export function buildServiceSchema(nombre: string, descripcion: string, url: string) {
