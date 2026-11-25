@@ -1,5 +1,5 @@
 ---
-import { WHATSAPP_NUMBER, PHONE_PRIMARY, PHONE_DISPLAY } from '@/lib/config';
+import { WHATSAPP_URL, PHONE_PRIMARY, PHONE_DISPLAY } from '@/lib/config';
 import SectionHeader from '@/components/SectionHeader.astro';
 
 export interface Props {
@@ -51,7 +51,9 @@ const {
   ],
 } = Astro.props;
 
-const waDirecto = `https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C+quiero+cotizar+seguridad+para+mi+evento`;
+const waDirecto = WHATSAPP_URL("Hola%2C+quiero+cotizar+seguridad+para+mi+evento");
+// Base del enlace WA desde la config (D4): «https://wa.me/<num>?text=».
+const WA_BASE = WHATSAPP_URL("");
 const telHref = `tel:${PHONE_PRIMARY}`;
 
 const inputBase =
@@ -235,7 +237,7 @@ const inputBase =
   .cta-faq[open] .cta-faq-icon { transform: rotate(180deg); }
 </style>
 
-<script define:vars={{ WA: WHATSAPP_NUMBER }}>
+<script define:vars={{ WA_BASE }}>
   document.querySelectorAll('form[data-wa-quote]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -249,7 +251,7 @@ const inputBase =
       if (v('aforo')) lines.push('Asistentes: ' + v('aforo'));
       if (v('ciudad')) lines.push('Ciudad: ' + v('ciudad'));
       if (v('detalles')) { lines.push(''); lines.push('Detalles: ' + v('detalles')); }
-      const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+      const url = WA_BASE + encodeURIComponent(lines.join('\n'));
       window.open(url, '_blank', 'noopener');
     });
   });
