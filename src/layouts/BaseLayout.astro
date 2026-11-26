@@ -1,4 +1,5 @@
 ---
+import { serializeJsonLd } from '../lib/jsonld';
 import '@/styles/global.css';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { SITE, SITE_NAME, SITE_DESC, PHONE_PRIMARY, PHONE_DISPLAY, WHATSAPP_NUMBER, SERVICIOS_NAV, ZONAS_NAV } from '@/lib/config';
@@ -123,7 +124,7 @@ const navMain = [
 
   <!-- Schemas -->
   {schemas.map(s => (
-    <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(s)} />
   ))}
 </head>
 
