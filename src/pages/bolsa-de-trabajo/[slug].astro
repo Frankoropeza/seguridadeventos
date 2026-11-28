@@ -5,7 +5,7 @@ import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import CTABanner from '@/components/CTABanner.astro';
-import { SITE, SITE_NAME, WHATSAPP_NUMBER, EMAIL_RH } from '@/lib/config';
+import { SITE, SITE_NAME, WHATSAPP_NUMBER } from '@/lib/config';
 import { buildFAQSchema } from '@/lib/seo';
 import { VACANTES, CIUDADES, BENEFICIOS, PROCESO, type Vacante } from '@/lib/vacantes';
 
@@ -272,7 +272,7 @@ const inputBase =
       <SectionHeader
         eyebrow="Postúlate ahora"
         titulo="Regístrate para esta vacante"
-        lead="Completa el formulario y envíanos tus datos por WhatsApp, o adjunta tu CV por correo. Te contactamos lo antes posible."
+        lead="Completa el formulario y envíanos tus datos por WhatsApp. Te contactamos lo antes posible."
       />
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
@@ -314,18 +314,6 @@ const inputBase =
             </div>
           </div>
 
-          <div class="mt-6 rounded-xl border border-primary-light bg-primary/50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <p class="text-accent text-sm">¿Prefieres enviar tu CV por correo?</p>
-            <a
-              href={`mailto:${EMAIL_RH}?subject=${encodeURIComponent('Postulación - ' + v.puesto)}`}
-              class="inline-flex items-center justify-center gap-2 border border-primary-light hover:border-secondary text-light px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-              {EMAIL_RH}
-            </a>
-          </div>
         </div>
 
         <!-- Formulario -->
@@ -333,7 +321,7 @@ const inputBase =
           <h3 class="text-light font-black text-xl sm:text-2xl mb-1.5">Formulario de registro</h3>
           <p class="text-accent text-sm mb-6">Postulación a: <strong class="text-light font-semibold">{v.puesto}</strong></p>
 
-          <form data-wa-apply data-wa={WHATSAPP_NUMBER} data-mail={EMAIL_RH} data-puesto={v.puesto} class="space-y-4">
+          <form data-wa-apply data-wa={WHATSAPP_NUMBER} data-puesto={v.puesto} class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="ap-nombre" class="block text-light text-sm font-semibold mb-1.5">Nombre completo *</label>
@@ -406,19 +394,8 @@ const inputBase =
               Postularme por WhatsApp
             </button>
 
-            <button
-              type="button"
-              data-email-apply
-              class="w-full border border-primary-light hover:border-secondary text-light px-6 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center justify-center gap-2"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-              Enviar por correo (adjunta tu CV)
-            </button>
-
             <p class="text-accent text-xs text-center leading-relaxed">
-              Al enviar se abrirá WhatsApp o tu correo con tus datos. Aceptas nuestro
+              Al enviar se abrirá WhatsApp con tus datos. Aceptas nuestro
               <a href="/aviso-de-privacidad/" class="text-secondary hover:underline">aviso de privacidad</a>.
             </p>
           </form>
@@ -454,7 +431,7 @@ const inputBase =
   const form = document.querySelector<HTMLFormElement>('form[data-wa-apply]');
 
   if (form) {
-    const { wa = '', mail = '', puesto = '' } = form.dataset;
+    const { wa = '', puesto = '' } = form.dataset;
 
     const buildLines = () => {
       const fd = new FormData(form);
@@ -478,12 +455,5 @@ const inputBase =
       window.open(url, '_blank', 'noopener');
     });
 
-    document.querySelector('[data-email-apply]')?.addEventListener('click', () => {
-      if (!form.reportValidity()) return;
-      const body = buildLines().join('\n') + '\n\n(No olvides adjuntar tu CV a este correo.)';
-      window.location.href = 'mailto:' + mail
-        + '?subject=' + encodeURIComponent('Postulación - ' + puesto)
-        + '&body=' + encodeURIComponent(body);
-    });
   }
 </script>

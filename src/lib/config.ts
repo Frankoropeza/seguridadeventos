@@ -8,8 +8,6 @@ export const PHONE_PRIMARY   = "+525547868402";
 export const PHONE_DISPLAY   = "55 4786 8402";
 export const WHATSAPP_NUMBER = "5215547868402";
 export const WHATSAPP_DISPLAY = "55 4786 8402";
-export const EMAIL_CONTACT   = "contacto@seguridadeventos.com";
-export const EMAIL_RH         = "reclutamiento@seguridadeventos.com";
 export const ADDRESS_DISPLAY = "Ciudad de México, CDMX";
 
 export const WHATSAPP_URL = (msg = "Hola%2C+necesito+seguridad+para+mi+evento") =>

@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
-import { WHATSAPP_NUMBER, PHONE_DISPLAY, EMAIL_RH } from '@/lib/config';
+import { WHATSAPP_NUMBER, PHONE_DISPLAY } from '@/lib/config';
 import { buildFAQSchema } from '@/lib/seo';
 import { VACANTES as vacantes } from '@/lib/vacantes';
 
@@ -50,7 +50,7 @@ const beneficios = [
 ];
 
 const proceso = [
-  { paso: "01", titulo: "Postulación", desc: "Envías tus datos y CV por el formulario, WhatsApp o correo." },
+  { paso: "01", titulo: "Postulación", desc: "Envías tus datos por el formulario o por WhatsApp." },
   { paso: "02", titulo: "Entrevista", desc: "Entrevista inicial telefónica o presencial con reclutamiento." },
   { paso: "03", titulo: "Verificación", desc: "Revisión de documentos, referencias y no antecedentes penales." },
   { paso: "04", titulo: "Capacitación", desc: "Inducción y capacitación certificada STPS antes de tu primer evento." },
@@ -63,7 +63,7 @@ const faq = [
   { q: "¿El trabajo es por evento o de planta?", a: "Ofrecemos ambos esquemas según el puesto y tu disponibilidad: plazas de tiempo completo y colaboración por evento o proyecto." },
   { q: "¿Tienen vacantes en mi ciudad?", a: "Operamos en CDMX, Guadalajara, Monterrey, Puebla y Cancún. Indica tu ciudad al postularte y te contactamos según las plazas disponibles." },
   { q: "¿La capacitación tiene algún costo?", a: "No. Toda la capacitación es sin costo y está certificada ante la STPS, con constancias DC-3 a tu nombre." },
-  { q: "¿Cómo envío mi CV?", a: "Por el formulario de esta página (botón de WhatsApp), o adjúntalo directamente a un correo dirigido a nuestra área de reclutamiento." },
+  { q: "¿Cómo envío mi CV?", a: "Por el formulario de esta página (botón de WhatsApp) o escribiéndonos por WhatsApp, donde también puedes enviarnos tu CV." },
 ];
 
 const faqSchema = buildFAQSchema(faq);
@@ -304,7 +304,7 @@ const inputBase =
       <SectionHeader
         eyebrow="Postúlate ahora"
         titulo="Envía tu solicitud y tu CV"
-        lead="Completa el formulario y envíanos tus datos por WhatsApp, o adjunta tu CV por correo. Te contactamos lo antes posible."
+        lead="Completa el formulario y envíanos tus datos por WhatsApp. Te contactamos lo antes posible."
       />
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
@@ -334,19 +334,6 @@ const inputBase =
             ))}
           </div>
 
-          <!-- Contacto directo RH -->
-          <div class="mt-6 rounded-xl border border-primary-light bg-primary/50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <p class="text-accent text-sm">¿Prefieres enviar tu CV por correo?</p>
-            <a
-              href={`mailto:${EMAIL_RH}?subject=Postulación%20-%20Bolsa%20de%20Trabajo%20SEPRIEV`}
-              class="inline-flex items-center justify-center gap-2 border border-primary-light hover:border-secondary text-light px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-              {EMAIL_RH}
-            </a>
-          </div>
         </div>
 
         <!-- Columna 2: Formulario -->
@@ -354,7 +341,7 @@ const inputBase =
           <h3 class="text-light font-black text-xl sm:text-2xl mb-1.5">Formulario de postulación</h3>
           <p class="text-accent text-sm mb-6">Cuéntanos de ti y a qué puesto te interesa aplicar.</p>
 
-          <form data-wa-apply data-wa={WHATSAPP_NUMBER} data-mail={EMAIL_RH} class="space-y-4">
+          <form data-wa-apply data-wa={WHATSAPP_NUMBER} class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="ap-nombre" class="block text-light text-sm font-semibold mb-1.5">Nombre completo *</label>
@@ -422,20 +409,9 @@ const inputBase =
               Postularme por WhatsApp
             </button>
 
-            <button
-              type="button"
-              data-email-apply
-              class="w-full border border-primary-light hover:border-secondary text-light px-6 py-3.5 rounded-lg font-semibold text-sm transition-colors flex items-center justify-center gap-2"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-              Enviar por correo (adjunta tu CV)
-            </button>
-
             <p class="text-accent text-xs text-center leading-relaxed">
-              Al enviar se abrirá WhatsApp o tu correo con tus datos. Aceptas nuestro
-              <a href="/aviso-de-privacidad/" class="text-secondary hover:underline">aviso de privacidad</a>. Adjunta tu CV para agilizar tu proceso.
+              Al enviar se abrirá WhatsApp con tus datos. Aceptas nuestro
+              <a href="/aviso-de-privacidad/" class="text-secondary hover:underline">aviso de privacidad</a>. Adjunta tu CV en el chat de WhatsApp para agilizar tu proceso.
             </p>
           </form>
         </div>
@@ -457,7 +433,7 @@ const inputBase =
   const form = document.querySelector<HTMLFormElement>('form[data-wa-apply]');
 
   if (form) {
-    const { wa = '', mail = '', puesto = '' } = form.dataset;
+    const { wa = '', puesto = '' } = form.dataset;
 
     const buildLines = () => {
       const fd = new FormData(form);
@@ -479,12 +455,5 @@ const inputBase =
       window.open(url, '_blank', 'noopener');
     });
 
-    document.querySelector('[data-email-apply]')?.addEventListener('click', () => {
-      if (!form.reportValidity()) return;
-      const body = buildLines().join('\n') + '\n\n(No olvides adjuntar tu CV a este correo.)';
-      window.location.href = 'mailto:' + mail
-        + '?subject=' + encodeURIComponent('Postulación - Bolsa de Trabajo SEPRIEV')
-        + '&body=' + encodeURIComponent(body);
-    });
   }
 </script>

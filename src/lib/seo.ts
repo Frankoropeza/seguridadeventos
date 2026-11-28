@@ -1,6 +1,6 @@
 // src/lib/seo.ts — Helpers Schema.org
 
-import { SITE, SITE_NAME, PHONE_PRIMARY, EMAIL_CONTACT, ADDRESS_DISPLAY } from './config';
+import { SITE, SITE_NAME, PHONE_PRIMARY, ADDRESS_DISPLAY } from './config';
 
 export const organizationSchema = {
   "@context": "https://schema.org",
@@ -10,7 +10,6 @@ export const organizationSchema = {
   "url": SITE,
   "logo": `${SITE}/img/logo-sepriev.png`,
   "telephone": PHONE_PRIMARY,
-  "email": EMAIL_CONTACT,
   "description": "Empresa de seguridad privada especializada en eventos. Licencia DGSSP. +500 eventos protegidos en México.",
   "address": {
     "@type": "PostalAddress",

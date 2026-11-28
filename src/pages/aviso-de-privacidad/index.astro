@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { SITE_NAME, EMAIL_CONTACT, ADDRESS_DISPLAY } from '@/lib/config';
+import { SITE_NAME, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, ADDRESS_DISPLAY } from '@/lib/config';
 ---
 
 <BaseLayout title="Aviso de privacidad | seguridad privada para eventos" description="Aviso de privacidad de SEPRIEV: protección de datos personales conforme a la LFPDPPP, para clientes de seguridad privada para eventos en México." noindex={true}>
@@ -11,7 +11,7 @@ import { SITE_NAME, EMAIL_CONTACT, ADDRESS_DISPLAY } from '@/lib/config';
         <p><strong>{SITE_NAME}</strong>, con domicilio en {ADDRESS_DISPLAY}, es responsable del tratamiento de los datos personales que nos proporcione, los cuales serán protegidos conforme a lo dispuesto por la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong>.</p>
 
         <h2>Datos personales que recabamos</h2>
-        <p>Para las finalidades señaladas en este aviso de privacidad, podemos recabar sus datos personales de distintas formas: cuando usted nos los proporciona directamente a través de nuestro formulario de contacto, WhatsApp, correo electrónico o vía telefónica.</p>
+        <p>Para las finalidades señaladas en este aviso de privacidad, podemos recabar sus datos personales de distintas formas: cuando usted nos los proporciona directamente a través de nuestro formulario de contacto, WhatsApp o vía telefónica.</p>
         <ul>
           <li>Nombre completo</li>
           <li>Número de teléfono</li>
@@ -33,7 +33,7 @@ import { SITE_NAME, EMAIL_CONTACT, ADDRESS_DISPLAY } from '@/lib/config';
         <p>{SITE_NAME} no transferirá sus datos personales a terceros sin su consentimiento, salvo en los casos previstos por la LFPDPPP y su Reglamento.</p>
 
         <h2>Derechos ARCO</h2>
-        <p>Usted tiene derecho a Acceder, Rectificar, Cancelar u Oponerse al tratamiento de sus datos personales (derechos ARCO). Para ejercer estos derechos, envíe su solicitud a: <a href={`mailto:${EMAIL_CONTACT}`}>{EMAIL_CONTACT}</a></p>
+        <p>Usted tiene derecho a Acceder, Rectificar, Cancelar u Oponerse al tratamiento de sus datos personales (derechos ARCO). Para ejercer estos derechos, envíe su solicitud por WhatsApp al <a href={`https://wa.me/${WHATSAPP_NUMBER}`}>{WHATSAPP_DISPLAY}</a> o mediante el <a href="/cotizar/">formulario de contacto</a>, indicando su nombre, el derecho que desea ejercer y los datos a los que se refiere.</p>
 
         <h2>Cambios al aviso de privacidad</h2>
         <p>Nos reservamos el derecho de efectuar modificaciones al presente aviso de privacidad. Las modificaciones estarán disponibles en esta página.</p>

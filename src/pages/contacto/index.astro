@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
-import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PHONE_PRIMARY, PHONE_DISPLAY, EMAIL_CONTACT, ADDRESS_DISPLAY, ZONAS_NAV } from '@/lib/config';
+import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PHONE_PRIMARY, PHONE_DISPLAY, ADDRESS_DISPLAY, ZONAS_NAV } from '@/lib/config';
 
 const navItems = [
   {
@@ -15,11 +15,6 @@ const navItems = [
     label: "Llamar Ahora",
     desc: "Lun - Sáb de 8:00 a 20:00 hrs",
     href: `tel:${PHONE_PRIMARY}`,
-  },
-  {
-    label: "Enviar Email",
-    desc: "Respuesta en menos de 24 horas",
-    href: `mailto:${EMAIL_CONTACT}`,
   },
   {
     label: "Solicitar Cotización",
@@ -80,16 +75,16 @@ const navItems = [
           <span class="text-secondary font-semibold">{PHONE_DISPLAY}</span>
         </a>
 
-        <!-- Email -->
-        <a href={`mailto:${EMAIL_CONTACT}`} class="flex flex-col items-center text-center p-8 bg-primary border border-primary-light rounded-xl sm:col-span-2 lg:col-span-1">
+        <!-- Cotización -->
+        <a href="/cotizar/" class="flex flex-col items-center text-center p-8 bg-primary border border-primary-light rounded-xl sm:col-span-2 lg:col-span-1">
           <div class="w-16 h-16 bg-primary-light rounded-full flex items-center justify-center mb-4 border-2 border-accent/20">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true">
-              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
             </svg>
           </div>
-          <h2 class="text-light font-bold text-lg mb-1">Email</h2>
-          <p class="text-accent text-sm mb-2">Respuesta en 24 horas</p>
-          <span class="text-secondary font-semibold text-sm">{EMAIL_CONTACT}</span>
+          <h2 class="text-light font-bold text-lg mb-1">Cotización de seguridad para eventos</h2>
+          <p class="text-accent text-sm mb-2">Formulario con propuesta detallada</p>
+          <span class="text-secondary font-semibold text-sm">Propuesta en menos de 24 horas</span>
         </a>
       </div>
 
