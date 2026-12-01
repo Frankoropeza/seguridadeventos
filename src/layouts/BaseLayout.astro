@@ -1,5 +1,6 @@
 ---
 import { serializeJsonLd } from '../lib/jsonld';
+import { Font } from 'astro:assets';
 import '@/styles/global.css';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { SITE, SITE_NAME, SITE_DESC, PHONE_PRIMARY, PHONE_DISPLAY, WHATSAPP_NUMBER, SERVICIOS_NAV, ZONAS_NAV } from '@/lib/config';
@@ -114,10 +115,9 @@ const navMain = [
     ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
   </style>
 
-  <!-- Fuentes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  {/* Inter desde el propio dominio (astro.config → fonts). Antes se cargaba DOS veces
+      desde Google (aquí y en SEO.astro). Preload solo del peso de texto. */}
+  <Font cssVariable="--font-inter" preload={[{ weight: '400', subset: 'latin', style: 'normal' }]} />
 
   <!-- Schemas -->
   {schemas.map(s => (
@@ -150,7 +150,6 @@ const navMain = [
             src="/img/logo-sepriev.png"
             alt="SEPRIEV — Seguridad Privada para Eventos"
             class="h-14 md:h-[68px] w-auto"
-            loading="eager"
             decoding="async"
           />
         </a>
@@ -296,13 +295,14 @@ const navMain = [
                   isActive ? 'text-white bg-secondary/20' : 'text-accent hover:text-light hover:bg-white/5'
                 }`}
                 aria-expanded="false"
+                aria-controls={`mob-acc-${item.href.replace(/[^a-z0-9]+/gi, '-')}`}
               >
                 {item.label}
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="accordion-chevron transition-transform duration-200 flex-shrink-0" aria-hidden="true">
                   <path d="M6 9l6 6 6-6"/>
                 </svg>
               </button>
-              <div class="mobile-accordion-content hidden px-4 pb-2">
+              <div class="mobile-accordion-content hidden px-4 pb-2" id={`mob-acc-${item.href.replace(/[^a-z0-9]+/gi, '-')}`}>
                 <div class="border-l-2 border-secondary/30 ml-2 pl-4 flex flex-col gap-0.5 pt-1">
                   {item.dropdown.map((sub: {href: string; label: string}) => (
                     <a href={sub.href} class="py-2.5 text-sm text-accent hover:text-light transition-colors">

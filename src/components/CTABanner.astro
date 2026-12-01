@@ -145,7 +145,7 @@ const inputBase =
         <h3 class="text-light font-black text-xl sm:text-2xl mb-1.5">Solicita tu cotización</h3>
         <p class="text-accent text-sm mb-6">Cuéntanos de tu evento y recibe una propuesta a la medida.</p>
 
-        <form data-wa-quote class="space-y-4">
+        <form data-wa-quote data-wa-base={WA_BASE} class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="cta-nombre" class="block text-light text-sm font-semibold mb-1.5">Nombre completo *</label>
@@ -237,12 +237,13 @@ const inputBase =
   .cta-faq[open] .cta-faq-icon { transform: rotate(180deg); }
 </style>
 
-<script define:vars={{ WA_BASE }}>
-  document.querySelectorAll('form[data-wa-quote]').forEach((form) => {
+<script>
+  // COD-05: script procesado (sale a /_astro/); WA_BASE viaja en data-wa-base del form.
+  document.querySelectorAll<HTMLFormElement>('form[data-wa-quote]').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
-      const v = (k) => String(fd.get(k) || '').trim();
+      const v = (k: string) => String(fd.get(k) || '').trim();
       const lines = ['Hola, solicito una cotización de seguridad para mi evento:', ''];
       lines.push('Nombre: ' + v('nombre'));
       if (v('telefono')) lines.push('Teléfono: ' + v('telefono'));
@@ -251,7 +252,7 @@ const inputBase =
       if (v('aforo')) lines.push('Asistentes: ' + v('aforo'));
       if (v('ciudad')) lines.push('Ciudad: ' + v('ciudad'));
       if (v('detalles')) { lines.push(''); lines.push('Detalles: ' + v('detalles')); }
-      const url = WA_BASE + encodeURIComponent(lines.join('\n'));
+      const url = (form.dataset.waBase ?? '') + encodeURIComponent(lines.join('\n'));
       window.open(url, '_blank', 'noopener');
     });
   });

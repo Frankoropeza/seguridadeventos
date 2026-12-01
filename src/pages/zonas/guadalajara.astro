@@ -133,13 +133,13 @@ const schema = buildFAQSchema(faq);
     <div class="w-[90%] mx-auto">
       <h2 class="text-2xl font-black text-light mb-8 text-center">Preguntas Frecuentes — Guadalajara</h2>
       <div class="space-y-4" id="faq-zona">
-        {faq.map((item: {q: string; a: string}) => (
+        {faq.map((item: {q: string; a: string}, i: number) => (
           <div class="bg-primary border border-primary-light rounded-xl overflow-hidden faq-item">
-            <button class="w-full text-left flex justify-between items-center gap-4 px-6 py-4 text-light font-semibold text-sm hover:text-secondary transition-colors" aria-expanded="false">
+            <button class="w-full text-left flex justify-between items-center gap-4 px-6 py-4 text-light font-semibold text-sm hover:text-secondary transition-colors" aria-expanded="false" aria-controls={`faq-zona-resp-${i}`}>
               <span>{item.q}</span>
               <svg class="w-5 h-5 flex-shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </button>
-            <div class="faq-answer hidden px-6 pb-5"><p class="text-accent text-sm leading-relaxed">{item.a}</p></div>
+            <div class="faq-answer hidden px-6 pb-5" id={`faq-zona-resp-${i}`}><p class="text-accent text-sm leading-relaxed">{item.a}</p></div>
           </div>
         ))}
       </div>

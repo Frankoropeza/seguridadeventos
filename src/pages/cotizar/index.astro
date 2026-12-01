@@ -62,7 +62,7 @@ const navItems = [
           <h2 class="text-3xl sm:text-4xl font-black text-light mt-3 mb-4">Solicita tu presupuesto de seguridad</h2>
           <p class="text-accent leading-relaxed mb-8">Completa el formulario y recibe una propuesta detallada en menos de 24 horas. Sin compromiso.</p>
 
-          <form class="space-y-5" action={`https://wa.me/${WHATSAPP_NUMBER}`} method="get" target="_blank" id="cotizar-form">
+          <form class="space-y-5" action={`https://wa.me/${WHATSAPP_NUMBER}`} method="get" target="_blank" id="cotizar-form" data-wa={WHATSAPP_NUMBER}>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="nombre" class="block text-light text-sm font-semibold mb-1.5">Nombre completo *</label>
@@ -210,9 +210,10 @@ const navItems = [
     </div>
   </section>
 
-  <script define:vars={{ WA: WHATSAPP_NUMBER }}>
-    const val = (id) => document.getElementById(id)?.value || '';
-    const form = document.getElementById('cotizar-form');
+  <script>
+    // COD-05: script procesado (sale a /_astro/); el número viaja en data-wa del form.
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value || '';
+    const form = document.getElementById('cotizar-form') as HTMLFormElement | null;
     form?.addEventListener('submit', (e) => {
       e.preventDefault();
       const nombre = val('nombre');
@@ -232,7 +233,7 @@ const navItems = [
       msg += `Ciudad: ${ciudad}\n`;
       if (detalles) msg += `\nDetalles: ${detalles}`;
 
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/' + (form.dataset.wa ?? '') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   </script>
 </BaseLayout>
