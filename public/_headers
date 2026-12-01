@@ -1,0 +1,9 @@
+# El despliegue de Cloudflare Pages también responde en *.pages.dev. Esa copia
+# sirve el mismo HTML que el dominio propio y es rastreable: en el portafolio ese
+# patrón ya produjo un backlink de staging en Majestic (meseci.pages.dev, TF 0,
+# enlazando a un sitio hermano). La canónica vive en https://seguridadeventos.com
+https://seguridadprivadaeventos.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.seguridadprivadaeventos.pages.dev/*
+  X-Robots-Tag: noindex
+
