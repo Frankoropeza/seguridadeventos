@@ -203,7 +203,7 @@ const relacionados = SERVICIOS_NAV.filter(s => s.slug !== slug).slice(0, 4);
   {faq.length > 0 && (
     <section class="py-16 bg-primary/30 border-t border-primary">
       <div class="w-[90%] mx-auto">
-        <h2 class="text-2xl font-black text-light mb-8 text-center">Preguntas Frecuentes</h2>
+        <h2 class="text-2xl font-black text-light mb-8 text-center">Preguntas sobre {titulo}</h2>
         <div class="space-y-4" id="faq-servicio">
           {faq.map((item, i) => (
             <div class="bg-primary border border-primary-light rounded-xl overflow-hidden faq-item">
