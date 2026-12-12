@@ -36,9 +36,9 @@ const edgeOff = 'bg-white/5 text-accent/40 border-white/5 cursor-not-allowed poi
 {totalPages > 1 && (
   <nav class="flex flex-wrap items-center justify-center gap-2 mt-12" aria-label="Paginación de artículos">
     {prev ? (
-      <a href={prev} class={`${edgeBase} ${edgeIdle}`} rel="prev" aria-label="Página anterior">
+      <a href={prev} class={`${edgeBase} ${edgeIdle}`} rel="prev" aria-label={`Página ${currentPage - 1}`}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        <span class="hidden sm:inline">Anterior</span>
+        <span class="hidden sm:inline">Página {currentPage - 1}</span>
       </a>
     ) : (
       <span class={`${edgeBase} ${edgeOff}`} aria-hidden="true">
@@ -63,8 +63,8 @@ const edgeOff = 'bg-white/5 text-accent/40 border-white/5 cursor-not-allowed poi
     )}
 
     {next ? (
-      <a href={next} class={`${edgeBase} ${edgeIdle}`} rel="next" aria-label="Página siguiente">
-        <span class="hidden sm:inline">Siguiente</span>
+      <a href={next} class={`${edgeBase} ${edgeIdle}`} rel="next" aria-label={`Página ${currentPage + 1}`}>
+        <span class="hidden sm:inline">Página {currentPage + 1}</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     ) : (

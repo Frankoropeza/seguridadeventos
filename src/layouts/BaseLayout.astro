@@ -187,7 +187,7 @@ const navMain = [
                         ))}
                         <div class="border-t border-white/5 mt-1 pt-1">
                           <a href={item.href} class="px-3 py-2.5 rounded-lg text-xs text-secondary hover:text-red-400 font-bold uppercase tracking-wide transition-colors flex items-center gap-2">
-                            Ver todos los servicios
+                            {item.label}
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                           </a>
                         </div>
@@ -237,7 +237,7 @@ const navMain = [
           <button
             id="mobile-menu-btn"
             class="lg:hidden relative w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-gray-100 transition-colors"
-            aria-label="Abrir menú"
+            aria-label="Menú de navegación"
             aria-expanded="false"
             aria-controls="mobile-drawer"
           >
@@ -275,7 +275,7 @@ const navMain = [
       <button
         id="drawer-close"
         class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/5 text-accent hover:text-light transition-colors"
-        aria-label="Cerrar menú"
+        aria-label="Menú de navegación"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <path d="M6 18L18 6M6 6l12 12"/>
@@ -310,7 +310,7 @@ const navMain = [
                     </a>
                   ))}
                   <a href={item.href} class="py-2.5 text-sm text-secondary font-semibold hover:text-red-400 transition-colors">
-                    Ver todos →
+                    {item.label}
                   </a>
                 </div>
               </div>
@@ -399,7 +399,7 @@ const navMain = [
             ))}
             <li>
               <a href="/servicios/" class="text-secondary hover:text-red-400 text-sm font-semibold transition-colors">
-                Ver todos los servicios →
+                Servicios de seguridad para eventos
               </a>
             </li>
           </ul>
@@ -437,7 +437,7 @@ const navMain = [
               </li>
             ))}
             <li>
-              <a href="/bolsa-de-trabajo/" class="text-secondary hover:text-red-400 text-sm font-semibold transition-colors">Ver todas las vacantes →</a>
+              <a href="/bolsa-de-trabajo/" class="text-secondary hover:text-red-400 text-sm font-semibold transition-colors">Vacantes de seguridad privada</a>
             </li>
           </ul>
         </div>

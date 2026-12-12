@@ -75,7 +75,7 @@ const navItems = [
           <p class="text-accent text-sm leading-relaxed flex-1 mb-5">{z.desc}</p>
           <div class="flex gap-3">
             <a href={`/zonas/${z.slug}/`} class="flex-1 bg-secondary hover:bg-red-700 text-white px-4 py-2.5 rounded-lg text-sm font-bold text-center transition-colors">
-              Ver cobertura →
+              {z.nombre}
             </a>
             <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C+necesito+seguridad+para+un+evento+en+${encodeURIComponent(z.nombre)}`} target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2.5 rounded-lg text-sm font-bold text-center transition-colors">
               💬
