@@ -154,6 +154,9 @@ function sitemapFilter(page) {
 }
 
 export default defineConfig({
+  // Astro 7 cambió el default a 'jsx' (quita espacios entre texto y elementos en
+  // línea, como React). true conserva el comportamiento de Astro 6.
+  compressHTML: true,
   // Fuentes desde el propio dominio (Fonts API de Astro, como la plantilla EJEMPLOS):
   // sin fonts.googleapis.com/gstatic en el camino del LCP, fallback con métricas
   // ajustadas (CLS ≈ 0) y compatible con la CSP de la flota (COD-05).
