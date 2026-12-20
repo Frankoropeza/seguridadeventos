@@ -1,7 +1,8 @@
 ---
+import { PROCESO } from '@/config/site';
 import SectionHeader from '@/components/SectionHeader.astro';
 
-export interface Paso { num?: string; titulo: string; desc: string; }
+export interface Paso { href?: string; link?: string; titulo: string; desc: string; }
 export interface Props {
   titulo?: string;
   eyebrow?: string;
@@ -17,12 +18,7 @@ const {
     "En SEPRIEV no llegamos el día del evento a improvisar. Cada operativo sigue un proceso de cuatro fases que empieza semanas antes con el análisis del recinto y termina con un reporte documentado una vez que el último asistente ha salido. Es la diferencia entre una empresa de seguridad que reacciona y una que previene.",
     "Este método nos ha permitido operar más de 500 eventos en México sin incidentes graves, independientemente de la escala, el tipo de público o la complejidad logística del recinto. Un proceso claro reduce la incertidumbre para el organizador y para el equipo en campo.",
   ],
-  pasos = [
-    { num: "01", titulo: "Cotización sin compromiso", desc: "Cuéntanos sobre tu evento: fecha, tipo de celebración, aforo estimado y recinto. SEPRIEV te envía una propuesta detallada en menos de 24 horas, sin costo y sin obligación de contratar." },
-    { num: "02", titulo: "Diagnóstico de seguridad", desc: "El equipo de SEPRIEV visita el venue o analiza los planos del recinto para identificar puntos críticos, flujos de acceso y riesgos específicos del evento antes de definir el operativo." },
-    { num: "03", titulo: "Plan operativo", desc: "Elaboramos el plan táctico completo: número de elementos, posiciones, turnos, protocolos de emergencia, coordinación con autoridades y credencialización. Todo documentado y acordado con el cliente." },
-    { num: "04", titulo: "Operación del evento", desc: "SEPRIEV despliega al equipo con anticipación al inicio del evento. Supervisión en tiempo real desde puesto de mando, comunicación por radio y reporte de novedades al cierre." },
-  ],
+  pasos = PROCESO,
 } = Astro.props;
 ---
 
@@ -35,50 +31,25 @@ const {
       parrafos={parrafos}
     />
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {pasos.map((paso, i) => (
-        <article class="relative flex flex-col overflow-hidden border border-white/8">
-
-          {/* Imagen / Placeholder */}
-          <div class="relative h-44 overflow-hidden">
-            <div class="w-full h-full bg-gradient-to-br from-primary via-dark to-[#0d1220] flex items-center justify-center relative">
-              <div
-                class="absolute inset-0 opacity-[0.04]"
-                style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 48px 48px;"
-                aria-hidden="true"
-              ></div>
-              <div class="absolute inset-0 overflow-hidden opacity-10" aria-hidden="true">
-                <div class="absolute -top-8 -left-8 w-32 h-32 border border-secondary rotate-12"></div>
-                <div class="absolute bottom-4 right-4 w-20 h-20 border border-secondary/60 rotate-12"></div>
-              </div>
-              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-secondary/25" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-              <span class="absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/15">
-                Imagen próximamente
-              </span>
-            </div>
-            {/* Número de paso */}
-            <span class="absolute top-3 right-4 text-xs font-black text-secondary/70 tracking-widest">{paso.num}</span>
-            {/* Flecha conectora */}
-            {i < pasos.length - 1 && (
-              <div class="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 items-center justify-center bg-dark border border-white/10 text-secondary/50">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </div>
-            )}
-          </div>
-
-          {/* Contenido */}
-          <div class="flex flex-col flex-1 px-5 pt-4 pb-5 bg-dark">
-            <div class="w-8 h-0.5 bg-secondary mb-3"></div>
-            <h3 class="text-white font-bold text-base leading-snug mb-2">{paso.titulo}</h3>
-            <p class="text-gray-400 text-sm leading-relaxed">{paso.desc}</p>
-          </div>
-
-        </article>
+    <ol class="reticula">
+      {pasos.map((paso: Paso) => (
+        <li class="p-5 border border-primary-light">
+          <div class="w-8 h-0.5 bg-secondary mb-3"></div>
+          <h3 class="text-white font-bold mb-2">{paso.titulo}</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">{paso.desc}</p>
+          {paso.href && paso.link && <a href={paso.href} class="mt-auto pt-4 text-red-300 underline text-sm">{paso.link}</a>}
+        </li>
       ))}
-    </div>
+    </ol>
+    {pasos === PROCESO && (
+      <details class="mt-6 p-5 border border-primary-light">
+        <summary class="font-bold cursor-pointer">¿Qué información necesito para solicitar el plan de seguridad?</summary>
+        <div class="mt-4 text-slate-300 space-y-3">
+          <p>Indica la fecha, la ciudad y el recinto. Comparte los horarios de montaje, apertura de puertas, inicio del evento y desmontaje para identificar cuándo coinciden proveedores, personal de producción e invitados.</p>
+          <p>Si ya tienes un plano actualizado del recinto, señala dónde se revisarán los boletos, qué zonas requieren acreditación y por dónde entrarán los vehículos. Incluye el aforo previsto por zona y avisa si habrá invitados que necesiten apoyo para desplazarse.</p>
+          <p>Para preparar la visita al recinto, identifica a la persona responsable de autorizar los accesos y coordinar los cambios de horario con el equipo de seguridad.</p>
+        </div>
+      </details>
+    )}
   </div>
 </section>

@@ -1,0 +1,13 @@
+---
+import { SERVICIOS_NAV } from '@/config/site';
+---
+<nav class="px-[5%] xl:px-[7%] mt-10" aria-label="Servicios a detalle">
+  <details class="bg-primary p-5">
+    <summary class="font-semibold cursor-pointer">Índice de servicios de seguridad para eventos</summary>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-5">
+      {SERVICIOS_NAV.map(({ slug, nombre }) => (
+        <li><a class="underline text-slate-200" href={`#${slug}`}>{nombre}</a></li>
+      ))}
+    </ul>
+  </details>
+</nav>

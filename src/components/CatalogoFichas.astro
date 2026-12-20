@@ -1,0 +1,61 @@
+---
+import ServiceCard from '@/components/ServiceCard.astro';
+import type { Props as Card } from './ServiceCard.astro';
+interface Props {
+  servicios: (Card & { href: string })[];
+  imagenes: Record<string, string>;
+}
+const { servicios, imagenes } = Astro.props;
+---
+  <!-- Servicios destacados -->
+  <section class="pt-20 bg-dark" id="servicios">
+    <div class="w-full px-[5%] xl:px-[7%]">
+
+      <!-- Encabezado de dos columnas -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-stretch">
+
+        <!-- Columna izquierda: título -->
+        <div class="flex flex-col">
+          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Nuestros servicios</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
+            Guardias para conciertos, festivales y eventos corporativos
+          </h2>
+          <p class="text-accent text-base leading-relaxed">
+            10 servicios diseñados para cubrir cualquier necesidad de seguridad, desde una boda íntima hasta un festival con 100,000 asistentes.
+          </p>
+        </div>
+
+        <!-- Columna derecha: párrafos SEO -->
+        <div class="flex flex-col gap-3">
+          <p class="text-accent text-sm leading-relaxed">
+            El control de acceso y aforo empieza antes de abrir las puertas. En un concierto, los guardias separan las filas por tipo de boleto y vigilan la densidad frente al escenario. En una convención, verifican las acreditaciones y orientan a los invitados.
+          </p>
+          <p class="text-accent text-sm leading-relaxed">
+            Ya sea un evento social íntimo, una convención corporativa de alto perfil, un concierto masivo o una feria de exposición internacional, nuestros equipos se integran de forma discreta y eficiente al operativo de cada cliente. Diseñamos el <strong class="text-light font-semibold">plan de seguridad específico para cada evento</strong>, ajustando el número de elementos, las posiciones, los protocolos de contingencia y la coordinación institucional según las necesidades reales de cada producción.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="reticula">
+        {servicios.map(s => (
+          <ServiceCard
+            title={s.title}
+            description={s.description}
+            features={s.features}
+            href={s.href}
+            image={imagenes[s.href]}
+            badge={s.badge}
+            featured={s.featured}
+          />
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/cotizar/" class="inline-flex items-center gap-2 bg-secondary hover:bg-red-700 text-white px-8 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
+          Solicitar Cotización
+        </a>
+      </div>
+
+    </div>
+  </section>

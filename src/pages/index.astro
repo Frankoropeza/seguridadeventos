@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/HeroSection.astro';
-import ServiceCard from '@/components/ServiceCard.astro';
-import ProcessSection from '@/components/ProcessSection.astro';
+import CatalogoFichas from '@/components/CatalogoFichas.astro';
+import CatalogoDetalle from '@/components/CatalogoDetalle.astro';
+import ServiciosSeccion from '@/components/ServiciosSeccion.astro';
+import PorQueElegirnos from '@/components/PorQueElegirnos.astro';
+import CoberturaSeccion from '@/components/CoberturaSeccion.astro';
+import ContenidoSeo from '@/components/ContenidoSeo.astro';
+import ProcessSteps from '@/components/ProcessSection.astro';
 import TestimonialsSection from '@/components/TestimonialsSection.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
-import SectionNav from '@/components/SectionNav.astro';
-import { ZONAS_NAV } from '@/lib/config';
+import SectionMenu from '@/components/SectionNav.astro';
 import { getCollection } from 'astro:content';
 
 const blogPosts = (await getCollection('blog', ({ data }: { data: { draft: boolean } }) => !data.draft)).slice(0, 6);
@@ -27,78 +31,30 @@ const serviciosHome = [
 ];
 
 const servImg: Record<string,string> = {
-  "/servicios/seguridad-conciertos-festivales": "/img/eventos/seguridad-conciertos-festivales",
-  "/servicios/seguridad-eventos-corporativos":  "/img/eventos/seguridad-eventos-corporativos",
-  "/servicios/control-acceso-eventos":          "/img/eventos/control-acceso-eventos",
-  "/servicios/seguridad-vip":                   "/img/eventos/seguridad-vip-eventos",
-  "/servicios/proteccion-ejecutiva":            "/img/eventos/proteccion-ejecutiva-mexico",
-  "/servicios/seguridad-ferias-exposiciones":   "/img/eventos/seguridad-empresarial-evento",
-  "/servicios/seguridad-eventos-sociales":      "/img/eventos/seguridad-vip-gala",
-  "/servicios/seguridad-eventos-deportivos":    "/img/eventos/seguridad-conciertos-multitud",
-  "/servicios/seguridad-masivos":               "/img/eventos/guardias-seguridad-privada",
-  "/servicios/seguridad-montaje-desmontaje":    "/img/eventos/equipo-seguridad-eventos",
+  "/servicios/seguridad-conciertos-festivales/": "/img/eventos/seguridad-conciertos-festivales",
+  "/servicios/seguridad-eventos-corporativos/":  "/img/eventos/seguridad-eventos-corporativos",
+  "/servicios/control-acceso-eventos/":          "/img/eventos/control-acceso-eventos",
+  "/servicios/seguridad-vip/":                   "/img/eventos/seguridad-vip-eventos",
+  "/servicios/proteccion-ejecutiva/":            "/img/eventos/proteccion-ejecutiva-mexico",
+  "/servicios/seguridad-ferias-exposiciones/":   "/img/eventos/seguridad-empresarial-evento",
+  "/servicios/seguridad-eventos-sociales/":      "/img/eventos/seguridad-vip-gala",
+  "/servicios/seguridad-eventos-deportivos/":    "/img/eventos/seguridad-conciertos-multitud",
+  "/servicios/seguridad-masivos/":               "/img/eventos/guardias-seguridad-privada",
+  "/servicios/seguridad-montaje-desmontaje/":    "/img/eventos/equipo-seguridad-eventos",
 };
 ---
 
 <BaseLayout
   title="Empresa de seguridad privada para eventos en México"
-  description="Seguridad privada para conciertos, ferias, bodas y eventos corporativos en México. Cotiza personal para el control de acceso, aforo y resguardo de equipo."
+  description="Seguridad privada para eventos en México. Cotiza guardias para conciertos, festivales y eventos corporativos, con control de acceso y aforo en el recinto."
 >
   <HeroSection />
-  <SectionNav />
-
-  <!-- Servicios destacados -->
-  <section class="py-20 bg-dark" id="servicios">
-    <div class="w-full px-[5%] xl:px-[7%]">
-
-      <!-- Encabezado de dos columnas -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-stretch">
-
-        <!-- Columna izquierda: título -->
-        <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Nuestros servicios</span>
-          <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
-            Seguridad especializada para cada tipo de evento
-          </h2>
-          <p class="text-accent text-base leading-relaxed">
-            10 servicios diseñados para cubrir cualquier necesidad de seguridad, desde una boda íntima hasta un festival con 100,000 asistentes.
-          </p>
-        </div>
-
-        <!-- Columna derecha: párrafos SEO -->
-        <div class="flex flex-col gap-3">
-          <p class="text-accent text-sm leading-relaxed">
-            En <strong class="text-light font-semibold">SEPRIEV</strong> hemos desarrollado a lo largo de 30 años una cartera de servicios de seguridad privada para eventos que cubre desde el control de accesos y la gestión de multitudes hasta la protección ejecutiva VIP y la coordinación con autoridades. Cada servicio está respaldado por <strong class="text-light font-semibold">personal certificado DGSSP y STPS</strong>, protocolos operativos documentados y un historial verificable de más de 500 eventos sin incidentes graves.
-          </p>
-          <p class="text-accent text-sm leading-relaxed">
-            Ya sea un evento social íntimo, una convención corporativa de alto perfil, un concierto masivo o una feria de exposición internacional, nuestros equipos se integran de forma discreta y eficiente al operativo de cada cliente. Diseñamos el <strong class="text-light font-semibold">plan de seguridad específico para cada evento</strong>, ajustando el número de elementos, las posiciones, los protocolos de contingencia y la coordinación institucional según las necesidades reales de cada producción.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="reticula">
-        {serviciosHome.map((s: any) => (
-          <ServiceCard
-            title={s.title}
-            description={s.description}
-            features={s.features}
-            href={s.href}
-            image={servImg[s.href]}
-            badge={s.badge}
-            featured={s.featured}
-          />
-        ))}
-      </div>
-
-      <div class="text-center mt-10">
-        <a href="/cotizar/" class="inline-flex items-center gap-2 bg-secondary hover:bg-red-700 text-white px-8 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
-          Solicitar Cotización
-        </a>
-      </div>
-
+  <SectionMenu />
+  <CatalogoFichas servicios={serviciosHome} imagenes={servImg} />
+  <CatalogoDetalle />
+  <ServiciosSeccion>
       <!-- Módulo marketing + galería -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-conciertos-festivales" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
@@ -187,7 +143,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Corporativos -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-eventos-corporativos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
@@ -275,7 +231,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Control de Acceso -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="control-acceso-eventos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
@@ -285,7 +241,7 @@ const servImg: Record<string,string> = {
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
-            Control de acceso y acreditación de asistentes
+            Control de acceso y aforo en eventos
           </h2>
 
           <p class="text-light/80 text-base leading-relaxed mb-5">
@@ -364,7 +320,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Seguridad VIP -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-vip" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
@@ -452,7 +408,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Protección Ejecutiva -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="proteccion-ejecutiva" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
@@ -533,7 +489,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Ferias y Exposiciones -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-ferias-exposiciones" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
@@ -614,7 +570,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Sociales -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-eventos-sociales" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
@@ -695,7 +651,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Deportivos -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-eventos-deportivos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
@@ -776,7 +732,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Masivos -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-secondary/30">
+      <div id="seguridad-masivos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-secondary/30">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
@@ -858,7 +814,7 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Montaje y Desmontaje -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-montaje-desmontaje" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
@@ -937,53 +893,12 @@ const servImg: Record<string,string> = {
           </div>
         </div>
       </div>
-
-    </div>
-  </section>
-
-
-  <ProcessSection />
-
-  <!-- Cobertura -->
-  <section class="py-20 bg-dark border-t border-white/8">
-    <div class="w-full px-[5%] xl:px-[7%]">
-
-      <!-- Header dos columnas -->
-      <SectionHeader
-        eyebrow="Cobertura nacional"
-        titulo="Cobertura de seguridad para eventos en México"
-        lead="Personal certificado y equipos propios en las principales ciudades del país, sin subcontratar."
-        parrafos={[
-          "SEPRIEV cuenta con personal certificado y equipos propios en las principales ciudades del país. Operamos con elementos locales que conocen cada recinto, cada autoridad y cada protocolo regional — sin subcontratar, sin improvisar.",
-          "Si tu evento es en Ciudad de México, Guadalajara, Monterrey, Puebla, Cancún o cualquier otro destino, SEPRIEV puede desplegar el operativo completo con anticipación suficiente para un diagnóstico de seguridad en sitio.",
-        ]}
-      />
-
-      <!-- Cards de ciudades -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-        {ZONAS_NAV.map((z: {slug: string; nombre: string}) => (
-          <a
-            href={`/zonas/${z.slug}/`}
-            class="flex flex-col items-center gap-3 px-4 py-6 bg-primary border border-white/8 text-center"
-          >
-            <div class="w-10 h-10 flex items-center justify-center border border-white/10 bg-dark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-secondary/60" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div class="flex flex-col gap-0.5">
-              <span class="text-light font-bold text-sm leading-tight">{z.nombre}</span>
-              <span class="text-white/30 text-[10px] font-semibold uppercase tracking-widest">Ver zona</span>
-            </div>
-          </a>
-        ))}
-      </div>
-
-    </div>
-  </section>
-
+  </ServiciosSeccion>
+  <PorQueElegirnos />
   <TestimonialsSection />
+  <ProcessSteps />
+  <CoberturaSeccion />
+  <ContenidoSeo />
 
   <!-- Blog reciente -->
   {blogPosts.length > 0 && (
