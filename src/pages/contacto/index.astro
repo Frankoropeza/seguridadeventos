@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
-import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PHONE_PRIMARY, PHONE_DISPLAY, ADDRESS_DISPLAY, ZONAS_NAV } from '@/lib/config';
+import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PHONE_PRIMARY, PHONE_DISPLAY, schedule, ZONAS_NAV } from '@/config/site';
 
 const navItems = [
   {
@@ -25,10 +24,10 @@ const navItems = [
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Contacto' }]}
   title="Contacto y orientación para seguridad privada en eventos"
   description="Contacta al equipo de seguridad para eventos y recibe orientación sobre el servicio adecuado para tu evento. Respuesta en menos de 24 horas."
 >
-  <Breadcrumb items={[{ label: 'Contacto' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Estamos para ayudarte"
@@ -37,7 +36,7 @@ const navItems = [
   >
     <Fragment slot="right">
       <p class="text-accent text-base leading-relaxed">
-        Contamos con <strong class="text-light font-semibold">múltiples canales de contacto</strong> para atenderte de la forma que más te convenga. Nuestro equipo de asesores está disponible de <strong class="text-light font-semibold">lunes a sábado de 8:00 a 20:00 horas</strong> para responder tus preguntas, orientarte sobre el servicio adecuado para tu evento y preparar una cotización a la medida.
+        Contamos con <strong class="text-light font-semibold">múltiples canales de contacto</strong> para atenderte de la forma que más te convenga. Nuestro equipo de asesores está disponible de <strong class="text-light font-semibold">{schedule}</strong> para responder tus preguntas, orientarte sobre el servicio adecuado para tu evento y preparar una cotización a la medida.
       </p>
       <p class="text-accent text-base leading-relaxed">
         Para eventos urgentes o con fechas próximas, la vía más rápida es <strong class="text-light font-semibold">WhatsApp</strong> — respondemos en minutos. Para solicitudes formales con detalles del evento, el formulario de cotización nos permite prepararte una <strong class="text-light font-semibold">propuesta completa en menos de 24 horas</strong> con plan operativo y desglose de costos sin compromiso.

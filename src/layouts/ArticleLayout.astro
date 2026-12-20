@@ -2,7 +2,6 @@
 import BaseLayout from './BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import BlogSidebar from '@/components/BlogSidebar.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import { SITE } from '@/lib/config';
 import { buildArticleSchema } from '@/lib/seo';
 import { catSlug } from '@/lib/blog';
@@ -38,13 +37,12 @@ const ogImg = imagen ? new URL(`${imagen}-1200.jpg`, SITE).toString() : undefine
 const schema = buildArticleSchema(title, description, canonicalUrl(canonical ?? Astro.url.pathname, SITE), ogImg);
 ---
 
-<BaseLayout title={metaTitle ?? title} description={metaDescription ?? description} canonical={canonical} ogImage={ogImg} schema={schema}>
-
-  <!-- Breadcrumb independiente -->
-  <Breadcrumb items={[
+<BaseLayout
+  crumbs={[
     { label: 'Blog', href: '/blog/' },
     { label: title }
-  ]} />
+  ]} title={metaTitle ?? title} description={metaDescription ?? description} canonical={canonical} ogImage={ogImg} schema={schema}>
+
 
   <!-- Imagen hero (si hay) -->
   {imagen && (

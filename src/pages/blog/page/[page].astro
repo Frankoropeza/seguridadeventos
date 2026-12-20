@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import BlogSidebar from '@/components/BlogSidebar.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import Pagination from '@/components/Pagination.astro';
 import { getCollection } from 'astro:content';
 import { totalBlogPages, postsForPage, catSlug } from '@/lib/blog';
@@ -29,11 +28,11 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Blog', href: '/blog/' }, { label: `Página ${currentPage}` }]}
   title={`Blog de seguridad para eventos — Página ${currentPage} de ${totalPages}`}
   description={`Más artículos del blog de SEPRIEV sobre seguridad privada para eventos: logística, normativa y operación en México. Página ${currentPage} de ${totalPages}.`}
 >
 
-  <Breadcrumb items={[{ label: 'Blog', href: '/blog/' }, { label: `Página ${currentPage}` }]} />
 
   <!-- ── ENCABEZADO ── -->
   <section class="w-full px-[5%] xl:px-[7%] pt-14 pb-10 border-b border-white/8">

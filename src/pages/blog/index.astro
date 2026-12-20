@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import BlogSidebar from '@/components/BlogSidebar.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import BlogNav from '@/components/BlogNav.astro';
 import Pagination from '@/components/Pagination.astro';
 import { getCollection } from 'astro:content';
@@ -23,11 +22,11 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Blog' }]}
   title="Blog de seguridad para eventos en México: guías"
   description="Consulta guías, análisis y consejos sobre seguridad privada para eventos en México, basados en casos, normativa y protocolos operativos."
 >
 
-  <Breadcrumb items={[{ label: 'Blog' }]} />
 
   <!-- ── HERO ── -->
   <section class="relative bg-dark overflow-hidden">

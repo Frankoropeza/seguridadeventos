@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -141,9 +140,9 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout
+  crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Ferias y Exposiciones' }]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <Breadcrumb items={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Ferias y Exposiciones' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Ferias y Exposiciones"

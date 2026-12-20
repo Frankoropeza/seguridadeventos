@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
@@ -73,11 +72,11 @@ const inputBase =
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Bolsa de Trabajo' }]}
   title="Bolsa de trabajo en seguridad privada para eventos"
   description="Consulta vacantes de seguridad para eventos en CDMX, Guadalajara, Monterrey, Puebla y Cancún, con capacitación y prestaciones de ley."
   schema={faqSchema}
 >
-  <Breadcrumb items={[{ label: 'Bolsa de Trabajo' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Únete al equipo"

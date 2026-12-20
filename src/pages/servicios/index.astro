@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import ServiceModule from '@/components/ServiceModule.astro';
 import CTABanner from '@/components/CTABanner.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import { getCollection } from 'astro:content';
@@ -190,10 +189,10 @@ const serviceModules = [
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Servicios' }]}
   title="Servicios de seguridad para todo tipo de eventos"
   description="Conoce 10 servicios de seguridad privada para eventos, desde control de acceso hasta operativos masivos con drones y coordinación."
 >
-  <Breadcrumb items={[{ label: 'Servicios' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Nuestros servicios"

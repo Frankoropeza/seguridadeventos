@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
@@ -99,16 +98,16 @@ const inputBase =
 ---
 
 <BaseLayout
+  crumbs={[
+    { label: 'Bolsa de Trabajo', href: '/bolsa-de-trabajo/' },
+    { label: v.puesto },
+  ]}
   title={metaTitle}
   description={metaDescription}
   canonical={canonical}
   ogImage={ogImg}
   schema={schemas}
 >
-  <Breadcrumb items={[
-    { label: 'Bolsa de Trabajo', href: '/bolsa-de-trabajo/' },
-    { label: v.puesto },
-  ]} />
 
   <PageHero
     eyebrow="SEPRIEV — Vacante abierta"

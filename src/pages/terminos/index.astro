@@ -3,7 +3,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE_NAME, PHONE_DISPLAY } from '@/lib/config';
 ---
 
-<BaseLayout title="Términos y condiciones | seguridad privada para eventos" description="Términos y condiciones de uso del sitio y de contratación de los servicios de seguridad privada para eventos de SEPRIEV." noindex={true}>
+<BaseLayout crumbs={[{ label: "Términos y Condiciones" }]}
+  title="Términos y condiciones | seguridad privada para eventos" description="Términos y condiciones de uso del sitio y de contratación de los servicios de seguridad privada para eventos de SEPRIEV." noindex={true}>
   <section class="py-16 bg-dark">
     <div class="w-[90%] mx-auto">
       <h1 class="text-3xl font-black text-light mb-8">Términos y Condiciones</h1>

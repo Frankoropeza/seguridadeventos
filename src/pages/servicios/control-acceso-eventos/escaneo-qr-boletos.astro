@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -156,13 +155,13 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
-
-  <Breadcrumb items={[
+<BaseLayout
+  crumbs={[
     { label: 'Servicios', href: '/servicios/' },
     { label: 'Control de Acceso', href: '/servicios/control-acceso-eventos/' },
     { label: 'Escaneo de boletos (QR/NFC)' },
-  ]} />
+  ]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+
 
   <PageHero
     eyebrow="Control de Acceso — Escaneo de Boletos"

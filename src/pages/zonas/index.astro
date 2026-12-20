@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import { ZONAS_NAV, WHATSAPP_NUMBER } from '@/lib/config';
@@ -39,10 +38,10 @@ const navItems = [
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Zonas' }]}
   title="Seguridad para eventos en toda la República Mexicana"
   description="Seguridad para eventos con equipos locales en CDMX, Guadalajara, Monterrey, Puebla y Cancún, respaldados por Licencia DGSSP federal."
 >
-  <Breadcrumb items={[{ label: 'Zonas' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Cobertura nacional"

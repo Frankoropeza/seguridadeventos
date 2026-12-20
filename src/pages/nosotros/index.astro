@@ -4,7 +4,6 @@ import TrustSection from '@/components/TrustSection.astro';
 import ProcessSection from '@/components/ProcessSection.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import { STATS } from '@/lib/config';
@@ -34,10 +33,10 @@ const navItems = [
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Nosotros' }]}
   title="Empresa de seguridad para eventos en México: perfil"
   description="Conoce una empresa mexicana de seguridad para eventos con presencia en CDMX, Guadalajara, Monterrey, Puebla y Cancún. Solicita información."
 >
-  <Breadcrumb items={[{ label: 'Nosotros' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Nuestra empresa"

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PHONE_PRIMARY, PHONE_DISPLAY } from '@/lib/config';
@@ -30,10 +29,10 @@ const navItems = [
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Cotizar' }]}
   title="Cotiza seguridad para eventos con propuesta detallada"
   description="Solicita una cotización de seguridad para eventos con elementos recomendados, plan operativo, costos y protocolo de emergencia básico."
 >
-  <Breadcrumb items={[{ label: 'Cotizar' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Cotización gratuita"
