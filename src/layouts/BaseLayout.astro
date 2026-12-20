@@ -72,7 +72,7 @@ const navMain = [
   <!-- SEO Básico -->
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  {!noindex && <link rel="canonical" href={canonicalURL} />}
+  {Astro.url.pathname !== "/404" && Astro.url.pathname !== "/404/" && <link rel="canonical" href={canonicalURL} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
 
   <!-- Geo -->
@@ -120,9 +120,10 @@ const navMain = [
   <Font cssVariable="--font-inter" preload={[{ weight: '400', subset: 'latin', style: 'normal' }]} />
 
   <!-- Schemas -->
-  {schemas.map(s => (
-    <script type="application/ld+json" set:html={serializeJsonLd(s)} />
-  ))}
+  <script type="application/ld+json" set:html={serializeJsonLd({
+    "@context": "https://schema.org",
+    "@graph": schemas,
+  })} />
 </head>
 
 <body class="bg-dark text-light font-sans antialiased">
@@ -147,7 +148,7 @@ const navMain = [
         <!-- Logo -->
         <a href="/" class="flex items-center flex-shrink-0" aria-label="SEPRIEV — Seguridad Privada para Eventos">
           <img
-            src="/img/logo-sepriev.png"
+            src="/img/logo-sepriev.png" width="1071" height="306"
             alt="SEPRIEV — Seguridad Privada para Eventos"
             class="h-14 md:h-[68px] w-auto"
             decoding="async"
@@ -265,7 +266,7 @@ const navMain = [
     <div class="flex items-center justify-between px-6 py-5 border-b border-white/10 flex-shrink-0">
       <a href="/" class="flex items-center">
         <img
-          src="/img/logo-sepriev.png"
+          src="/img/logo-sepriev.png" width="1071" height="306"
           alt="SEPRIEV"
           class="h-8 w-auto brightness-0 invert"
           loading="lazy"
