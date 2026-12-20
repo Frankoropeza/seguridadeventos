@@ -1,18 +1,7 @@
 ---
-import { NAV, PHONE_DISPLAY, telUrl, waUrl } from '@/config/site';
+import { NAV, PHONE_DISPLAY, waUrl } from '@/config/site';
 const currentPath = Astro.url.pathname;
 ---
-  <!-- TOPBAR -->
-  <div class="bg-secondary/90 backdrop-blur text-white text-xs py-2 hidden md:block">
-    <div class="w-full px-[5%] flex justify-between items-center">
-      <span class="font-semibold tracking-wide">SEGURIDAD PRIVADA PARA EVENTOS · Licencia DGSSP · Certificados STPS · +500 eventos protegidos</span>
-      <div class="flex items-center gap-4">
-        <a href={telUrl()} class="hover:underline">{PHONE_DISPLAY}</a>
-        <a href={waUrl()} target="_blank" class="hover:underline">WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
   <!-- HEADER -->
   <header id="site-header" class="sticky top-0 z-50 transition-colors duration-300 bg-white border-b border-gray-200">
     <div class="w-full px-[5%] xl:px-[7%] py-3 md:py-4">
@@ -42,7 +31,7 @@ const currentPath = Astro.url.pathname;
                     aria-expanded="false" aria-controls={`nav-${item.href.split("/")[1]}`}
                   >
                     {item.label}
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform duration-200 " aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform duration-200" aria-hidden="true">
                       <path d="M6 9l6 6 6-6"/>
                     </svg>
                   </button>
@@ -220,6 +209,7 @@ const currentPath = Astro.url.pathname;
 
 <script>
   const OPEN_DELAY = 180;
+  let closeActive: (() => void) | undefined;
   const groups = document.querySelectorAll<HTMLElement>('[data-dropdown]');
   groups.forEach(group => {
     const trigger = group.querySelector('button')!;
@@ -227,15 +217,21 @@ const currentPath = Astro.url.pathname;
     let timer: number;
     function show(open: boolean) {
       clearTimeout(timer);
+      if (open) {
+        closeActive?.();
+        closeActive = () => show(false);
+      }
       trigger.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
     }
     group.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') timer = window.setTimeout(() => show(true), OPEN_DELAY);
+      clearTimeout(timer);
+      if (panel.hidden && event.pointerType === 'mouse') timer = window.setTimeout(() => show(true), OPEN_DELAY);
     });
     group.addEventListener('pointerleave', () => {
       clearTimeout(timer);
-      if (!group.contains(document.activeElement)) show(false);
+      // El cursor cruza el espacio entre el botón y la banda de enlaces.
+      if (!group.contains(document.activeElement)) timer = window.setTimeout(() => show(false), 240);
     });
     trigger.addEventListener('click', () => show(panel.hidden));
     group.addEventListener('focusout', event => {

@@ -75,6 +75,7 @@ const schema = buildArticleSchema(title, description, canonicalUrl(canonical ?? 
         <!-- Contenido del artículo -->
         <article class="prosa max-w-none" aria-label={title}>
           <Prosa contenido={Astro.props.contenido} />
+          <slot />
         </article>
 
         <!-- Footer del artículo -->

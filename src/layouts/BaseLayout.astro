@@ -6,7 +6,7 @@ import '@/styles/global.css';
 import '@/styles/layout.css';
 import '@/styles/typography.css';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
-import { SITE, SITE_NAME, SITE_DESC, waUrl } from '@/config/site';
+import { SITE, SITE_NAME, SITE_DESC, PHONE_DISPLAY, telUrl, waUrl } from '@/config/site';
 import Breadcrumb, { type BreadcrumbItem } from '@/components/Breadcrumb.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -34,14 +34,30 @@ const {
 // canonicalUrl() resuelve la cadena de redirects y normaliza el trailing slash.
 // Antes se emitía la ruta cruda, que el dominio responde con 308 hacia la
 // forma con slash: eso es el defecto "Canonical points to redirect".
+const isNotFound = /^\/404(?:\.html|\/)?$/.test(Astro.url.pathname);
 const canonicalURL = canonicalUrl(canonical ?? Astro.url.pathname, SITE);
 // El <title> se usa tal cual (meta title con keywords, sin la marca). La marca va en og:site_name y el schema.
 const fullTitle = title;
 
+const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const { crumbs } = Astro.props;
+const hasBreadcrumb = pageSchemas.some(node =>
+  '@type' in node && node['@type'] === 'BreadcrumbList'
+);
 const schemas = [
   organizationSchema,
   websiteSchema,
-  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+  ...pageSchemas,
+  ...(crumbs?.length && !hasBreadcrumb ? [{
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalURL}#breadcrumb`,
+    itemListElement: [{ label: 'Inicio', href: '/' }, ...crumbs].map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.label,
+      item: crumb.href ? canonicalUrl(crumb.href, SITE) : canonicalURL,
+    })),
+  }] : []),
 ];
 
 ---
@@ -56,7 +72,7 @@ const schemas = [
   <!-- SEO Básico -->
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  {Astro.url.pathname !== "/404" && Astro.url.pathname !== "/404/" && <link rel="canonical" href={canonicalURL} />}
+  {!isNotFound && <link rel="canonical" href={canonicalURL} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
 
   <!-- Geo -->
@@ -113,9 +129,20 @@ const schemas = [
 <body class="bg-dark text-light font-sans antialiased">
 <!--email_off-->
 
-  <a class="sr-only focus:not-sr-only" href="#contenido">Saltar al contenido</a>
+  <a class="sr-only focus:not-sr-only" href="#contenido">Saltar al contenido principal</a>
+  <!-- TOPBAR -->
+  <div class="bg-secondary/90 backdrop-blur text-white text-xs py-2 hidden md:block">
+    <div class="w-full px-[5%] flex justify-between items-center">
+      <span class="font-semibold tracking-wide">SEGURIDAD PRIVADA PARA EVENTOS · Licencia DGSSP · Certificados STPS · +500 eventos protegidos</span>
+      <div class="flex items-center gap-4">
+        <a href={telUrl()} class="hover:underline">{PHONE_DISPLAY}</a>
+        <a href={waUrl()} target="_blank" class="hover:underline">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <Header />
-  {Astro.props.crumbs && <Breadcrumb items={Astro.props.crumbs} />}
+  {crumbs && <Breadcrumb items={crumbs} />}
 
   <!-- MAIN -->
   <main id="contenido">
