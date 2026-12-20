@@ -1,7 +1,10 @@
 ---
 import { serializeJsonLd } from '../lib/jsonld';
 import { Font } from 'astro:assets';
+import '@/styles/tokens.css';
 import '@/styles/global.css';
+import '@/styles/layout.css';
+import '@/styles/typography.css';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { SITE, SITE_NAME, SITE_DESC, waUrl } from '@/config/site';
 import Breadcrumb, { type BreadcrumbItem } from '@/components/Breadcrumb.astro';

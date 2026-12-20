@@ -339,7 +339,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reticula">
         <ServiceCard title="Detección de Metales" description="Arcos de paso, detectores de mano (wand) y revisión de bolsos con equipo propio y trato respetuoso." features={["Equipo propio", "Revisión secundaria", "Punto de resguardo"]} href="/servicios/control-acceso-eventos/detectores-de-metales/" image={`${IMG}/control-acceso-credenciales`} badge="Subcategoría" />
         <ServiceCard title="Escaneo de Boletos (QR/NFC)" description="Validación en tiempo real integrada a tu boletaje, con antifraude y contingencia offline." features={["Validación QR/NFC", "Antifraude", "Contingencia offline"]} href="/servicios/control-acceso-eventos/escaneo-qr-boletos/" image={`${IMG}/control-acceso-eventos`} badge="Subcategoría" />
         <ServiceCard title="Aforo en Tiempo Real" description="Conteo por acceso y por sector, semáforo de capacidad, alertas por umbral y reporte conciliado." features={["Conteo por sector", "Semáforo y alertas", "Reporte conciliado"]} href="/servicios/control-acceso-eventos/aforo-en-tiempo-real/" image={`${IMG}/centro-monitoreo-cctv-eventos`} badge="Subcategoría" />
@@ -364,7 +364,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

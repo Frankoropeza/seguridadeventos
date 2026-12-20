@@ -111,12 +111,12 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     </div>
 
     <div class="flex flex-col lg:flex-row gap-10 items-start">
-      <div class="flex-1 min-w-0">
+      <div class="flex-1 min-w-0 columna-contenido">
         <p class="text-accent text-sm mb-6">
           Página <span class="text-light font-semibold">{currentPage}</span> de {totalPages} · {posts.length} artículos en total
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div class="reticula">
           {pagePosts.map((post: any) => (
             <BlogCard
               titulo={post.data.title}

@@ -1,0 +1,126 @@
+/* ===== Tipografía profesional del cuerpo del artículo (SEPRIEV) ===== */
+.prosa {
+  color: #cbd5e1;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  word-break: break-word;
+}
+.prosa > :first-child { margin-top: 0; }
+
+/* Encabezados */
+.prosa h2 {
+  color: rgb(var(--c-light));
+  font-size: var(--text-fluid-24-30);
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 2.75rem 0 1.1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgb(var(--c-primary-light));
+}
+.prosa h3 {
+  color: #f87171;
+  font-size: var(--text-fluid-19-22);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 2rem 0 0.75rem;
+}
+.prosa h4 {
+  color: rgb(var(--c-light));
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.6rem;
+}
+
+/* Párrafos y énfasis */
+.prosa p { margin: 1.1rem 0; }
+.prosa strong { color: rgb(var(--c-light)); font-weight: 700; }
+.prosa em { color: #e2e8f0; }
+
+/* Enlaces */
+.prosa a {
+  color: #f87171;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(248, 113, 113, 0.35);
+  transition: color .15s ease, border-color .15s ease;
+}
+.prosa a:hover { color: #fca5a5; border-bottom-color: #fca5a5; }
+
+/* Listas */
+.prosa ul,
+.prosa ol { margin: 1.1rem 0; padding-left: 1.5rem; }
+.prosa li { margin: 0.55rem 0; padding-left: 0.2rem; }
+.prosa ul li::marker { color: rgb(var(--c-secondary)); }
+.prosa ol li::marker { color: #f87171; font-weight: 700; }
+.prosa li > ul,
+.prosa li > ol { margin: 0.5rem 0; }
+
+/* Cita / Callout de marca ("SEPRIEV en campo") */
+.prosa blockquote {
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.25rem 1.1rem 1.4rem;
+  background: linear-gradient(180deg, rgba(26,37,64,.7), rgba(26,37,64,.45));
+  border-left: 4px solid rgb(var(--c-secondary));
+  border-radius: 0 .6rem .6rem 0;
+  color: #e2e8f0;
+}
+.prosa blockquote p { margin: 0.4rem 0; }
+.prosa blockquote p:first-child { margin-top: 0; }
+.prosa blockquote p:last-child { margin-bottom: 0; }
+.prosa blockquote strong { color: #fca5a5; }
+
+/* ===== Tablas comparativas ===== */
+.prosa table {
+  font-variant-numeric: tabular-nums;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.9rem 0;
+  font-size: 0.95rem;
+  border: 1px solid rgb(var(--c-primary-light));
+  border-radius: .6rem;
+  -webkit-overflow-scrolling: touch;
+}
+.prosa thead { background: rgb(var(--c-primary)); }
+.prosa th {
+  color: rgb(var(--c-light));
+  font-weight: 700;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  white-space: nowrap;
+  border-bottom: 2px solid rgb(var(--c-secondary));
+  font-size: 0.8rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.prosa td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(255,255,255,.06);
+  color: #cbd5e1;
+  vertical-align: top;
+}
+.prosa tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
+.prosa tbody tr:hover { background: rgba(220,38,38,.07); }
+.prosa tbody td:first-child { color: #f1f5f9; font-weight: 600; }
+
+/* Código en línea */
+.prosa code {
+  background: rgba(255,255,255,.08);
+  color: #fca5a5;
+  padding: .12rem .4rem;
+  border-radius: .3rem;
+  font-size: .9em;
+}
+
+/* Separadores e imágenes */
+.prosa hr { border: 0; border-top: 1px solid rgb(var(--c-primary-light)); margin: 2.25rem 0; }
+.prosa img { border-radius: .6rem; margin: 1.5rem 0; max-width: 100%; height: auto; }
+
+@media (max-width: 640px) {
+  .prosa { font-size: 1rem; line-height: 1.75; }
+  .prosa th, .prosa td { padding: 0.6rem 0.7rem; }
+}
+
+.prosa--medida { max-width: 75ch; }

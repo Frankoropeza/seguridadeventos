@@ -5,10 +5,6 @@ import ServiceModule from '@/components/ServiceModule.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
-import { getCollection } from 'astro:content';
-
-const servicios = (await getCollection('servicios'))
-  .sort((a: any, b: any) => a.data.orden - b.data.orden);
 
 const serviceCards = [
   { icon: "🎵", title: "Conciertos y Festivales", desc: "Operativos dimensionados por aforo y respaldados con una carpeta de seguridad ante la autoridad, de foros íntimos a festivales de más de 80,000 asistentes.", features: ["Plan de seguridad documentado", "Dimensionamiento por aforo", "Enlace con Protección Civil"], slug: "seguridad-conciertos-festivales", badge: "Popular" },
@@ -212,7 +208,7 @@ const serviceModules = [
   <PageNav items={navItems} ariaLabel="Navegación de servicios" />
 
   <div class="w-full px-[5%] xl:px-[7%] py-16 lg:py-20">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="reticula">
       {serviceCards.map((s: any) => (
         <ServiceCard
           icon={s.icon}

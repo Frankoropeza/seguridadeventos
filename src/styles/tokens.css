@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+  scrollbar-gutter: stable;
+  --c-primary: 26 37 64;
+  --c-secondary: 220 38 38;
+  --c-accent: 107 114 128;
+  --c-dark: 10 15 26;
+  --c-light: 249 250 251;
+  --c-gold: 245 158 11;
+  --c-primary-light: 36 49 84;
+  /* ---------- ESPACIO FLUIDO (generado: scripts/escala-fluida.mjs) ----------
+     Cada token va de su mínimo (a 768 px de ancho) a su máximo (a 1440 px) en
+     línea recta. El nombre es el rango en px. NO editar a mano: cambia RANGOS
+     en el script y vuelve a emitir (node scripts/escala-fluida.mjs --emit). */
+  --space-fluid-16-24: clamp(1rem, 0.4286rem + 1.1905vi, 1.5rem);
+
+  /* ---------- TIPO FLUIDO (generado: scripts/escala-fluida.mjs) -------------
+     Encabezados de la prosa. */
+  --text-fluid-24-30: clamp(1.5rem, 1.0714rem + 0.8929vi, 1.875rem);
+  --text-fluid-19-22: clamp(1.1875rem, 0.9732rem + 0.4464vi, 1.375rem);
+}
+
+a, button, input, select, textarea, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }

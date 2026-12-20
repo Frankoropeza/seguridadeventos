@@ -1,4 +1,5 @@
 ---
+import Prosa from "@/components/Prosa.astro";
 import ServiceLayout from '@/layouts/ServiceLayout.astro';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
@@ -111,5 +112,5 @@ const servicioImagen = serviceImg[servicio.id];
   imagen={servicioImagen}
   faq={currentFaq}
 >
-  <Content />
+  <Prosa contenido={Content} />
 </ServiceLayout>

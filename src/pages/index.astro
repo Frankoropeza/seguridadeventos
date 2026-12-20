@@ -2,14 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/HeroSection.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
-import TrustSection from '@/components/TrustSection.astro';
 import ProcessSection from '@/components/ProcessSection.astro';
 import TestimonialsSection from '@/components/TestimonialsSection.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import SectionNav from '@/components/SectionNav.astro';
-import { SITE, ZONAS_NAV, WHATSAPP_NUMBER } from '@/lib/config';
+import { ZONAS_NAV } from '@/lib/config';
 import { getCollection } from 'astro:content';
 
 const blogPosts = (await getCollection('blog', ({ data }: { data: { draft: boolean } }) => !data.draft)).slice(0, 6);
@@ -78,7 +77,7 @@ const servImg: Record<string,string> = {
 
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {serviciosHome.map((s: any) => (
           <ServiceCard
             title={s.title}
@@ -1000,7 +999,7 @@ const servImg: Record<string,string> = {
           ]}
         />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="reticula">
           {blogPosts.map((post: any) => (
             <BlogCard
               titulo={post.data.title}

@@ -111,16 +111,7 @@ const relacionados = SERVICIOS_NAV.filter(s => s.slug !== slug).slice(0, 4);
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
 
       <!-- Artículo principal -->
-      <article class="lg:col-span-3 prose prose-invert prose-lg max-w-none
-        prose-headings:font-black prose-headings:text-light
-        prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:border-b prose-h2:border-primary prose-h2:pb-3
-        prose-h3:text-xl prose-h3:text-secondary prose-h3:mt-8
-        prose-p:text-accent prose-p:leading-relaxed
-        prose-li:text-accent prose-li:leading-relaxed
-        prose-strong:text-light
-        prose-a:text-secondary prose-a:no-underline hover:prose-a:underline
-        prose-blockquote:border-secondary prose-blockquote:bg-primary/50 prose-blockquote:rounded-r-lg prose-blockquote:py-4 prose-blockquote:px-5
-      ">
+      <article class="lg:col-span-3 prosa max-w-none">
         <slot />
       </article>
 

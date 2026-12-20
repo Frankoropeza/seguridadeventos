@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "npm run validate:mdx && astro build",
+    "check:articulos": "node scripts/check-articulos.mjs",
+    "build": "node scripts/escala-fluida.mjs && npm run validate:mdx && astro build",
     "postbuild": "node scripts/sitemap-check.mjs && node scripts/check-codigo.mjs && node scripts/check-seo-titulos.mjs && node scripts/check-anclas.mjs && node scripts/check-url-shape.mjs && node scripts/check-links.mjs && node scripts/check-demo.mjs && node scripts/check-seo.mjs && node scripts/check-dist-content.mjs",
     "preview": "astro preview",
     "astro": "astro",

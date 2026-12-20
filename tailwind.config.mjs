@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#1a2540',
-        secondary: '#dc2626',
-        accent: '#6b7280',
-        dark: '#0a0f1a',
-        light: '#f9fafb',
-        gold: '#f59e0b',
-        'primary-light': '#243154',
+        primary: 'rgb(var(--c-primary) / <alpha-value>)',
+        secondary: 'rgb(var(--c-secondary) / <alpha-value>)',
+        accent: 'rgb(var(--c-accent) / <alpha-value>)',
+        dark: 'rgb(var(--c-dark) / <alpha-value>)',
+        light: 'rgb(var(--c-light) / <alpha-value>)',
+        gold: 'rgb(var(--c-gold) / <alpha-value>)',
+        'primary-light': 'rgb(var(--c-primary-light) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
