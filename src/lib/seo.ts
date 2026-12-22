@@ -58,6 +58,27 @@ export function buildFAQSchema(items: Array<{ q: string; a: string }>) {
   };
 }
 
+// Conserva la posición y los metadatos de la primera FAQPage.
+export function mergeFAQPages(schemas: object[]): object[] {
+  const faqPages = schemas.filter((node): node is ReturnType<typeof buildFAQSchema> =>
+    '@type' in node && node['@type'] === 'FAQPage'
+  );
+  if (faqPages.length < 2) return schemas;
+
+  const names = new Set<string>();
+  const mainEntity = faqPages.flatMap(page => page.mainEntity).filter(question => {
+    const key = question.name.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('es-MX');
+    if (names.has(key)) return false;
+    names.add(key);
+    return true;
+  });
+  const first = faqPages[0];
+  const faqNodes = new Set<object>(faqPages);
+  const merged = schemas.filter(node => !faqNodes.has(node));
+  merged.splice(schemas.indexOf(first), 0, { ...first, mainEntity });
+  return merged;
+}
+
 export function buildArticleSchema(titulo: string, descripcion: string, url: string, imagen?: string) {
   return {
     "@context": "https://schema.org",

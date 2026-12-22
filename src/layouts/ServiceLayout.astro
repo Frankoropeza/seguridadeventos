@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
 import BaseLayout from './BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import { SERVICIOS_NAV, WHATSAPP_NUMBER, SITE } from '@/lib/config';
@@ -34,7 +35,7 @@ const canonical = canonicalUrl(`/servicios/${slug}/`, SITE);
 const ogImg = imagen ? new URL(`${imagen}-1200.jpg`, SITE).toString() : undefined;
 const schemas = [
   buildServiceSchema(titulo, descripcion, canonical),
-  ...(faq.length ? [buildFAQSchema(faq)] : []),
+  buildFAQSchema([...faq, ...DEFAULT_CTA_FAQ]),
 ];
 
 const allBreadcrumbs = [

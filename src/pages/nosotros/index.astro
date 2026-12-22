@@ -1,4 +1,6 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TrustSection from '@/components/TrustSection.astro';
 import ProcessSection from '@/components/ProcessSection.astro';
@@ -34,6 +36,7 @@ const navItems = [
 ---
 
 <BaseLayout
+  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
   title="Empresa de seguridad para eventos en México: perfil"
   description="Conoce una empresa mexicana de seguridad para eventos con presencia en CDMX, Guadalajara, Monterrey, Puebla y Cancún. Solicita información."
 >

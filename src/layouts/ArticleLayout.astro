@@ -1,10 +1,11 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
 import BaseLayout from './BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import BlogSidebar from '@/components/BlogSidebar.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { SITE } from '@/lib/config';
-import { buildArticleSchema } from '@/lib/seo';
+import { buildArticleSchema, buildFAQSchema } from '@/lib/seo';
 import { catSlug } from '@/lib/blog';
 import { canonicalUrl } from '@/lib/canonical';
 
@@ -38,7 +39,7 @@ const ogImg = imagen ? new URL(`${imagen}-1200.jpg`, SITE).toString() : undefine
 const schema = buildArticleSchema(title, description, canonicalUrl(canonical ?? Astro.url.pathname, SITE), ogImg);
 ---
 
-<BaseLayout title={metaTitle ?? title} description={metaDescription ?? description} canonical={canonical} ogImage={ogImg} schema={schema}>
+<BaseLayout title={metaTitle ?? title} description={metaDescription ?? description} canonical={canonical} ogImage={ogImg} schema={[schema, buildFAQSchema(DEFAULT_CTA_FAQ)]}>
 
   <!-- Breadcrumb independiente -->
   <Breadcrumb items={[

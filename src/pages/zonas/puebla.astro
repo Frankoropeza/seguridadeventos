@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import CTABanner from '@/components/CTABanner.astro';
@@ -13,7 +14,7 @@ const faq = [
   { q: "¿Cuánto cuesta la seguridad para un evento en Puebla?", a: "El costo depende del tipo de evento, aforo, duración y servicios requeridos. Solicita una cotización personalizada y te respondemos en menos de 24 horas con una propuesta detallada." },
 ];
 
-const schema = buildFAQSchema(faq);
+const schema = buildFAQSchema([...faq, ...DEFAULT_CTA_FAQ]);
 ---
 
 <BaseLayout

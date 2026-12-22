@@ -1,4 +1,6 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import ServiceModule from '@/components/ServiceModule.astro';
@@ -190,6 +192,7 @@ const serviceModules = [
 ---
 
 <BaseLayout
+  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
   title="Servicios de seguridad para todo tipo de eventos"
   description="Conoce 10 servicios de seguridad privada para eventos, desde control de acceso hasta operativos masivos con drones y coordinación."
 >

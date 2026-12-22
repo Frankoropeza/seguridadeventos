@@ -1,4 +1,6 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
@@ -30,6 +32,7 @@ const navItems = [
 ---
 
 <BaseLayout
+  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
   title="Certificaciones y licencias para seguridad privada"
   description="Consulta las certificaciones y licencias que respaldan el servicio de seguridad privada, incluida la Licencia DGSSP federal vigente."
 >

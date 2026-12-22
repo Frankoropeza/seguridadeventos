@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
@@ -82,7 +83,7 @@ const breadcrumbSchema = {
   ],
 };
 
-const schemas = [jobPostingSchema, buildFAQSchema(v.faq), breadcrumbSchema];
+const schemas = [jobPostingSchema, buildFAQSchema([...v.faq, ...DEFAULT_CTA_FAQ]), breadcrumbSchema];
 
 // Otras vacantes (para el bloque de relacionadas)
 const otras = VACANTES.filter((x) => x.slug !== v.slug);

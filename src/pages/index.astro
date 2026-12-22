@@ -1,4 +1,6 @@
 ---
+import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/HeroSection.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
@@ -42,6 +44,7 @@ const servImg: Record<string,string> = {
 ---
 
 <BaseLayout
+  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
   title="Empresa de seguridad privada para eventos en México"
   description="Seguridad privada para conciertos, ferias, bodas y eventos corporativos en México. Cotiza personal para el control de acceso, aforo y resguardo de equipo."
 >
