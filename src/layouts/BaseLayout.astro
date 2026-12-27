@@ -8,6 +8,10 @@ import { VACANTES } from '@/lib/vacantes';
 import { canonicalUrl } from '@/lib/canonical';
 import type { CollectionEntry } from 'astro:content';
 
+const logoSrcset = [112, 238, 476, 714]
+  .map(width => `/img/logo-sepriev-${width}.webp ${width}w`)
+  .join(', ');
+
 export interface Props {
   title: string;
   description?: string;
@@ -146,12 +150,17 @@ const navMain = [
 
         <!-- Logo -->
         <a href="/" class="flex items-center flex-shrink-0" aria-label="SEPRIEV — Seguridad Privada para Eventos">
-          <img
-            src="/img/logo-sepriev.png"
-            alt="SEPRIEV — Seguridad Privada para Eventos"
-            class="h-14 md:h-[68px] w-auto"
-            decoding="async"
-          />
+          <picture>
+            <source type="image/webp" srcset={logoSrcset} sizes="(min-width: 768px) 238px, 196px" />
+            <img
+              src="/img/logo-sepriev.png"
+              width="1071"
+              height="306"
+              alt="SEPRIEV — Seguridad Privada para Eventos"
+              class="h-14 md:h-[68px] w-auto"
+              decoding="async"
+            />
+          </picture>
         </a>
 
         <!-- Nav desktop -->
@@ -264,13 +273,18 @@ const navMain = [
     <!-- Drawer header -->
     <div class="flex items-center justify-between px-6 py-5 border-b border-white/10 flex-shrink-0">
       <a href="/" class="flex items-center">
-        <img
-          src="/img/logo-sepriev.png"
-          alt="SEPRIEV"
-          class="h-8 w-auto brightness-0 invert"
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          <source type="image/webp" srcset={logoSrcset} sizes="112px" />
+          <img
+            src="/img/logo-sepriev.png"
+            width="1071"
+            height="306"
+            alt="SEPRIEV"
+            class="h-8 w-auto brightness-0 invert"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </a>
       <button
         id="drawer-close"
