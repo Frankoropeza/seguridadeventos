@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -18,7 +17,7 @@ const descripcion = 'Dirección de seguridad para eventos masivos en México de 
 
 // SEO meta (limpio, orientado a intención de búsqueda)
 const metaTitle = 'Seguridad para eventos masivos en México: operativos';
-const metaDescription = 'Seguridad para eventos masivos de 10,000 a 100,000 asistentes con centro de comando, vigilancia aérea y mando unificado.';
+const metaDescription = 'Seguridad para eventos masivos de 10,000 a 100,000 asistentes con centro de comando, vigilancia aérea y mando unificado para coordinar al personal del recinto.';
 
 const canonical = `${SITE}/servicios/${slug}/`;
 
@@ -145,13 +144,13 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Eventos Masivos' }]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <Breadcrumb items={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Eventos Masivos' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Eventos Masivos"
-    titulo="Seguridad para Eventos Masivos"
+    titulo="Seguridad para eventos masivos"
     subtitulo="A partir de los 10,000 asistentes, la seguridad ya no se resuelve sumando elementos: se vuelve un problema de inteligencia operativa en tiempo real. La dirigimos con centro de comando, vigilancia aérea y mando unificado."
   >
     <Fragment slot="right">
@@ -183,7 +182,7 @@ const relacionados = [
       <!-- Encabezado de dos columnas -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo dirigimos un evento masivo</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo dirigimos un evento masivo</span>
           <h2 id="servicio-h" class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
             Cuando la seguridad se vuelve infraestructura crítica
           </h2>
@@ -208,9 +207,9 @@ const relacionados = [
           <!-- Columna izquierda: texto -->
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -274,7 +273,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Qué dirigimos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Qué dirigimos</span>
           <h2 id="tipos-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Tipos de eventos masivos que protegemos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -303,7 +302,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 id="porque-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">¿Por qué SEPRIEV para tu evento masivo?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -336,7 +335,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
           <h2 id="otros-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Otros servicios para tu evento</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -346,7 +345,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

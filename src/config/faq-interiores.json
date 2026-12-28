@@ -1,0 +1,1196 @@
+{
+  "/contacto/": [
+    {
+      "q": "Mi evento es en unos días. ¿Por dónde les escribo?",
+      "a": "WhatsApp es el canal que recomienda el equipo para consultas urgentes o con fecha próxima."
+    },
+    {
+      "q": "¿En qué horario puedo hablar con un asesor?",
+      "a": "El horario de atención telefónica es de lunes a sábado, de 8:00 a 20:00 horas."
+    },
+    {
+      "q": "¿Cuál es el teléfono de contacto?",
+      "a": "Puedes llamar al 55 4786 8402. Ese mismo número recibe mensajes por WhatsApp."
+    },
+    {
+      "q": "¿Quién puede orientarme si todavía no sé qué servicio pedir?",
+      "a": "Un asesor puede escuchar qué evento organizas y ayudarte a identificar el servicio adecuado."
+    },
+    {
+      "q": "¿Cómo solicito una propuesta por escrito?",
+      "a": "Entra a «Solicitar cotización» y describe tu evento en el formulario. El equipo prepara un plan operativo y un desglose de costos."
+    },
+    {
+      "q": "¿Cuándo puedo esperar la propuesta detallada?",
+      "a": "El plazo que indica el equipo para responder a una solicitud formal es de menos de 24 horas."
+    },
+    {
+      "q": "¿Cuánto cuesta pedir orientación y cotizar?",
+      "a": "Puedes consultar al equipo y solicitar tu cotización sin costo ni compromiso de contratar."
+    },
+    {
+      "q": "¿Dónde puedo consultar si atienden mi ciudad?",
+      "a": "La sección de cobertura enlaza las fichas de Ciudad de México, Guadalajara, Monterrey, Puebla y Cancún."
+    }
+  ],
+  "/cotizar/": [
+    {
+      "q": "¿Qué necesito tener a la mano para llenar la solicitud?",
+      "a": "El formulario pide tu nombre, teléfono o WhatsApp, tipo de evento, ciudad y un estimado de asistentes."
+    },
+    {
+      "q": "¿Puedo solicitar presupuesto a título personal?",
+      "a": "Sí. El campo de empresa u organizador es opcional."
+    },
+    {
+      "q": "¿Cómo indico el aforo si sigo recibiendo confirmaciones?",
+      "a": "Selecciona el rango de asistentes que mejor represente tu estimación."
+    },
+    {
+      "q": "¿Qué selecciono si la sede está fuera de las ciudades del formulario?",
+      "a": "Elige «Otra ciudad» y escribe la ubicación en los detalles del evento."
+    },
+    {
+      "q": "¿Por qué medio se envía mi solicitud?",
+      "a": "Al completar el formulario se abre WhatsApp con los datos para que envíes el mensaje al equipo."
+    },
+    {
+      "q": "¿La propuesta especifica qué personal y equipo tendré?",
+      "a": "Sí. Indica el número de elementos recomendado, el perfil del personal asignado y el equipamiento incluido."
+    },
+    {
+      "q": "¿Qué información operativa recibiré además del precio?",
+      "a": "La propuesta incluye un plan para el evento y un protocolo básico de emergencia, además del desglose por servicio."
+    },
+    {
+      "q": "¿Puedo cotizar protección para un invitado?",
+      "a": "Sí. El menú de tipo de evento incluye «Protección VIP / Ejecutiva». Puedes explicar tus necesidades en el espacio de detalles."
+    }
+  ],
+  "/terminos/": [
+    {
+      "q": "¿Para qué sirve la información publicada en el sitio?",
+      "a": "Sirve para conocer los servicios y contactar a SEPRIEV. Las coberturas y zonas de atención pueden actualizarse sin previo aviso."
+    },
+    {
+      "q": "¿Pedir una cotización me obliga a contratar?",
+      "a": "La cotización es gratuita y puedes solicitarla por formulario, WhatsApp o teléfono sin adquirir un compromiso."
+    },
+    {
+      "q": "¿De qué depende que haya personal disponible para mi evento?",
+      "a": "El equipo revisa su disponibilidad y evalúa el tipo de evento, la fecha, la ubicación y el aforo."
+    },
+    {
+      "q": "¿Dónde quedan por escrito los honorarios y las condiciones de cancelación?",
+      "a": "Se establecen en el contrato o en la orden de servicio del evento, junto con el alcance, la duración, la dotación de personal y las condiciones de pago."
+    },
+    {
+      "q": "¿Qué documento prevalece si encuentro una diferencia con la página?",
+      "a": "Los términos establecen que prevalece el contrato firmado."
+    },
+    {
+      "q": "¿Dónde consulto qué responsabilidad asume SEPRIEV?",
+      "a": "El contrato de tu servicio delimita la responsabilidad que acuerdas con la empresa."
+    },
+    {
+      "q": "¿Puedo reproducir una fotografía o un logotipo del sitio?",
+      "a": "Necesitas consentimiento por escrito para reproducir textos, marcas, logotipos o imágenes del sitio."
+    },
+    {
+      "q": "¿Cómo aclaro una duda sobre las condiciones de uso?",
+      "a": "Puedes contactar a SEPRIEV por su formulario o por llamada o WhatsApp al 55 4786 8402."
+    }
+  ],
+  "/aviso-de-privacidad/": [
+    {
+      "q": "¿Quién trata los datos que envío sobre mi evento?",
+      "a": "SEPRIEV, con domicilio en Ciudad de México, es responsable del tratamiento descrito en el aviso."
+    },
+    {
+      "q": "¿Qué datos de contacto pueden recabar?",
+      "a": "Pueden pedirte el nombre completo, el teléfono, el correo electrónico y la empresa u organización."
+    },
+    {
+      "q": "¿Qué información del evento contempla el aviso?",
+      "a": "Incluye el tipo de evento, su fecha, la ubicación y el aforo que compartas por formulario, WhatsApp o teléfono."
+    },
+    {
+      "q": "¿Para qué utiliza SEPRIEV mi información?",
+      "a": "La utiliza para preparar y enviar cotizaciones, dar seguimiento a tus solicitudes y coordinar el servicio contratado."
+    },
+    {
+      "q": "¿Recibiré información comercial por haber solicitado un presupuesto?",
+      "a": "El aviso indica que el envío de información sobre servicios requiere tu consentimiento."
+    },
+    {
+      "q": "¿En qué casos pueden transferirse mis datos?",
+      "a": "El aviso prevé transferencias con tu consentimiento y las excepciones establecidas en la ley y su reglamento."
+    },
+    {
+      "q": "¿Cómo solicito el acceso, rectificación, cancelación u oposición?",
+      "a": "Envía un mensaje por WhatsApp o usa el formulario de contacto. Incluye tu nombre, el derecho que deseas ejercer y los datos a los que se refiere."
+    },
+    {
+      "q": "¿Dónde se publican los cambios al aviso?",
+      "a": "SEPRIEV publica las modificaciones en esta misma página del aviso de privacidad."
+    }
+  ],
+  "/certificaciones/": [
+    {
+      "q": "¿Cómo puedo comprobar una credencial antes de contratar?",
+      "a": "Usa la opción «Solicitar datos de verificación» y contrasta la información con la autoridad que corresponda."
+    },
+    {
+      "q": "¿Dónde se puede verificar la autorización federal indicada por SEPRIEV?",
+      "a": "La ficha de la licencia federal señala el portal de la Secretaría de Seguridad y Protección Ciudadana."
+    },
+    {
+      "q": "¿Qué alcance territorial describe la licencia federal?",
+      "a": "La empresa presenta esta autorización como el respaldo para prestar servicios de seguridad privada en todo el país."
+    },
+    {
+      "q": "¿Qué documento acredita la capacitación de un elemento?",
+      "a": "La constancia DC-3 acredita la capacitación laboral que recibió la persona."
+    },
+    {
+      "q": "¿Qué contempla el seguimiento de la formación del personal?",
+      "a": "La ficha de capacitación describe formación inicial, actualización anual y evaluaciones de competencia laboral."
+    },
+    {
+      "q": "¿Qué procesos abarca el sistema de gestión de calidad?",
+      "a": "Abarca la planeación, la operación y el seguimiento de los servicios, con procedimientos documentados y auditorías internas."
+    },
+    {
+      "q": "¿Quién expide el certificado del sistema de calidad?",
+      "a": "La página identifica como emisor a un organismo certificador acreditado por la Entidad Mexicana de Acreditación."
+    },
+    {
+      "q": "¿Qué registro local puedo pedir para un evento en la capital?",
+      "a": "Además de la licencia federal, puedes solicitar los datos del registro ante la DGSP de la Ciudad de México."
+    }
+  ],
+  "/nosotros/": [
+    {
+      "q": "¿En qué tipo de trabajo se especializa SEPRIEV?",
+      "a": "El equipo se dedica a seguridad para eventos, desde conciertos, ferias y encuentros deportivos hasta convenciones y bodas."
+    },
+    {
+      "q": "¿De dónde viene la experiencia de los fundadores?",
+      "a": "Trabajaron en seguridad operativa en la industria del entretenimiento y en eventos corporativos antes de formar la empresa."
+    },
+    {
+      "q": "¿Cómo eligen al personal para mi evento?",
+      "a": "La asignación considera el tipo de evento y sus requerimientos. El equipo cuenta con guardias, supervisores, agentes VIP y personal de apoyo."
+    },
+    {
+      "q": "¿Quién dirige al personal en campo?",
+      "a": "Los supervisores conducen la operación en sitio y mantienen la cadena de mando del equipo asignado."
+    },
+    {
+      "q": "¿Qué hace el equipo de apoyo durante la operación?",
+      "a": "El personal operativo se encarga de coordinación, logística, tecnología, administración y soporte."
+    },
+    {
+      "q": "¿La empresa subcontrata al equipo que llega al recinto?",
+      "a": "SEPRIEV indica que trabaja con su propio personal y que el equipo cotizado es el que opera el evento."
+    },
+    {
+      "q": "¿Qué seguimiento recibe el personal después de su formación?",
+      "a": "Los integrantes pasan por evaluaciones, capacitación continua y supervisión en sus funciones."
+    },
+    {
+      "q": "¿Cómo se pasa de la primera consulta al operativo?",
+      "a": "El proceso comienza con la cotización, continúa con el diagnóstico y el plan operativo y culmina con su ejecución en el evento."
+    }
+  ],
+  "/zonas/": [
+    {
+      "q": "¿Cómo sé qué sede contactar?",
+      "a": "Elige la ficha de la ciudad donde se realizará el evento. Cada ficha identifica recintos, servicios y zonas atendidas."
+    },
+    {
+      "q": "¿Qué hago si el municipio de mi evento no aparece en el mapa de cobertura?",
+      "a": "Usa «Cotizar en otra ciudad» e indica la ubicación. El equipo consulta la disponibilidad desde la sede más cercana."
+    },
+    {
+      "q": "¿Dónde cuenta SEPRIEV con personal permanente?",
+      "a": "Las cinco sedes son Ciudad de México, Guadalajara, Monterrey, Puebla y Cancún."
+    },
+    {
+      "q": "¿Qué aporta contratar un equipo local?",
+      "a": "El equipo conoce los accesos de los recintos, las autoridades de la región y los protocolos de Protección Civil."
+    },
+    {
+      "q": "¿Qué sede lleva las bodas destino en la Riviera Maya?",
+      "a": "La sede de Cancún atiende bodas en resorts, así como congresos en la Zona Hotelera y la Riviera Maya."
+    },
+    {
+      "q": "¿A quién consulto por una convención en CINTERMEX?",
+      "a": "La ficha de Monterrey incluye CINTERMEX entre los recintos que atiende su equipo metropolitano."
+    },
+    {
+      "q": "¿Qué zona consulto para una celebración en una hacienda de Cholula?",
+      "a": "Consulta Puebla. Su cobertura incluye haciendas de Cholula para eventos sociales."
+    },
+    {
+      "q": "¿Qué datos permiten preparar la propuesta para mi localidad?",
+      "a": "Comparte el tipo de evento, el aforo previsto y el recinto. Con esos datos se dimensionan el equipo, el plan y los costos."
+    }
+  ],
+  "/zonas/cdmx/": [
+    {
+      "q": "¿Atienden eventos empresariales en los corredores de Reforma y Santa Fe?",
+      "a": "Sí. Ambos corredores aparecen entre los destinos del servicio corporativo en la capital."
+    },
+    {
+      "q": "¿Qué centros de exposiciones de la capital contempla la cobertura?",
+      "a": "Centro Citibanamex, Expo Santa Fe y WTC CDMX figuran entre los recintos atendidos."
+    },
+    {
+      "q": "¿Puedo consultar por un concierto en el Palacio de los Deportes?",
+      "a": "Sí. El Palacio de los Deportes aparece junto con Arena CDMX y el Auditorio Nacional en la lista de recintos de la capital."
+    },
+    {
+      "q": "¿La cobertura llega a Tlalpan y Azcapotzalco?",
+      "a": "Sí. El servicio abarca las alcaldías de la Ciudad de México, entre ellas Tlalpan y Azcapotzalco."
+    },
+    {
+      "q": "¿Quién coordina el operativo con las autoridades capitalinas?",
+      "a": "El equipo local coordina con Protección Civil CDMX, bomberos y la Secretaría de Seguridad Ciudadana según el evento."
+    },
+    {
+      "q": "¿Qué tienen en cuenta antes de fijar posiciones en un recinto de la capital?",
+      "a": "El plan considera los accesos del inmueble, el aforo previsto y los protocolos propios de la sede."
+    },
+    {
+      "q": "¿Qué alternativas hay para una celebración en un jardín?",
+      "a": "En CDMX se atienden bodas en jardines y haciendas. Comparte el recinto para que se evalúen sus características."
+    },
+    {
+      "q": "¿Es posible pedir protección personal para un artista en CDMX?",
+      "a": "Sí. La protección VIP para artistas forma parte de los servicios destacados del equipo capitalino."
+    },
+    {
+      "q": "¿De dónde sale el personal si un evento masivo necesita refuerzos en la capital?",
+      "a": "La base de Ciudad de México cuenta con más de 800 guardias certificados. Para un evento masivo, SEPRIEV también puede movilizar personal de otras sedes según el aforo y las necesidades del recinto."
+    }
+  ],
+  "/zonas/monterrey/": [
+    {
+      "q": "¿Cómo se prepara la seguridad de una convención industrial en CINTERMEX?",
+      "a": "El equipo considera los accesos del recinto, el aforo y las posiciones del personal para diseñar el operativo de la convención."
+    },
+    {
+      "q": "¿Qué opciones hay para un evento de empresa en San Pedro?",
+      "a": "San Pedro Garza García forma parte del área atendida. El equipo cubre reuniones corporativas y eventos del sector industrial."
+    },
+    {
+      "q": "¿Atienden partidos además de conciertos en Nuevo León?",
+      "a": "Sí. El servicio deportivo local contempla partidos en el Estadio BBVA y la lista de recintos incluye el Estadio Universitario."
+    },
+    {
+      "q": "¿Qué espacios se mencionan para espectáculos en Monterrey?",
+      "a": "Entre los recintos figuran Arena Monterrey, Auditorio Citibanamex, Parque Fundidora y Showcenter Complex."
+    },
+    {
+      "q": "¿Puedo solicitar un operativo para una planta en Apodaca?",
+      "a": "Apodaca está dentro de la cobertura metropolitana y el equipo atiende eventos industriales y de manufactura."
+    },
+    {
+      "q": "¿Con quién se coordina la seguridad de un evento regiomontano?",
+      "a": "El equipo local trabaja con Protección Civil de Nuevo León, bomberos y policía estatal."
+    },
+    {
+      "q": "¿Hasta dónde llega el servicio al poniente de Monterrey?",
+      "a": "Santa Catarina y San Pedro Garza García figuran entre los municipios cubiertos, además de Monterrey."
+    },
+    {
+      "q": "¿Qué información de mi convención sirve para estimar el costo?",
+      "a": "Indica la sede, el aforo, la duración y los servicios requeridos para que el equipo de Monterrey dimensione la propuesta."
+    }
+  ],
+  "/zonas/puebla/": [
+    {
+      "q": "¿Atienden bodas en haciendas de San Andrés Cholula?",
+      "a": "Sí. El servicio para bodas en haciendas abarca la zona de Cholula, incluido San Andrés Cholula."
+    },
+    {
+      "q": "¿Con qué recintos universitarios trabaja el equipo poblano?",
+      "a": "El Complejo Cultural Universitario de la BUAP figura entre los espacios que contempla la cobertura."
+    },
+    {
+      "q": "¿Dónde se atienden congresos y exposiciones en Puebla?",
+      "a": "Entre las sedes que se mencionan están el Centro de Convenciones de Puebla y el Centro Expositor. El equipo también atiende congresos médicos."
+    },
+    {
+      "q": "¿Hay cobertura para una función en el Centro Histórico?",
+      "a": "Sí. Los eventos culturales en el Centro Histórico son una de las especialidades locales y la ficha incluye el Teatro Principal."
+    },
+    {
+      "q": "¿Qué tipo de eventos de industria se atienden en la región?",
+      "a": "La sede poblana contempla eventos corporativos del sector automotriz y coordina la operación con las autoridades locales."
+    },
+    {
+      "q": "¿Puedo pedir seguridad para una actividad de la Feria de Puebla?",
+      "a": "Sí. La feria está entre los servicios destacados. Indica el espacio, horario y aforo de tu actividad para recibir una propuesta."
+    },
+    {
+      "q": "¿Se desplaza personal a Atlixco o Cuautlancingo?",
+      "a": "Ambos municipios se incluyen en la cobertura, junto con Angelópolis, Cholula y Puebla Centro."
+    },
+    {
+      "q": "¿Qué sedes de Puebla aparecen para partidos y espectáculos?",
+      "a": "El listado incluye el Estadio Cuauhtémoc y Acrópolis Puebla. El operativo se define para el recinto y el público de cada evento."
+    }
+  ],
+  "/zonas/guadalajara/": [
+    {
+      "q": "¿Qué apoyo se ofrece para una feria editorial en Expo Guadalajara?",
+      "a": "El equipo local atiende ferias en Expo Guadalajara, incluida la FIL, y coordina el operativo con Protección Civil municipal."
+    },
+    {
+      "q": "¿Qué espacios de espectáculos cubren en la zona metropolitana tapatía?",
+      "a": "La ficha menciona el Auditorio Telmex, Arena VFG y Teatro Diana entre los recintos para espectáculos."
+    },
+    {
+      "q": "¿Puedo contratar seguridad para mi boda en Tlaquepaque?",
+      "a": "Sí. Las bodas en haciendas de Tlaquepaque forman parte de los servicios que atiende el equipo de Guadalajara."
+    },
+    {
+      "q": "¿Atienden encuentros de empresas en hoteles de Jalisco?",
+      "a": "La cobertura metropolitana contempla eventos corporativos en hoteles. La propuesta se ajusta a la sede y al número de asistentes."
+    },
+    {
+      "q": "¿Qué municipios cubren al sur y al oriente de Guadalajara?",
+      "a": "El listado incluye Tlajomulco, El Salto, Tlaquepaque y Tonalá, además de Guadalajara y Zapopan."
+    },
+    {
+      "q": "¿Qué estadios tapatíos aparecen entre los recintos atendidos?",
+      "a": "El Estadio Akron y el Estadio Jalisco aparecen en la relación de sedes."
+    },
+    {
+      "q": "¿Por qué conviene identificar el municipio al cotizar una feria?",
+      "a": "El equipo considera las vialidades, los tiempos de traslado y la coordinación con las autoridades de la demarcación."
+    },
+    {
+      "q": "¿El operativo de un concierto en el Auditorio Telmex se planea según el recinto?",
+      "a": "Sí. El plan toma en cuenta los accesos del auditorio, su aforo y las necesidades propias del concierto."
+    }
+  ],
+  "/zonas/cancun/": [
+    {
+      "q": "¿Cómo se coordina la seguridad de una boda destino con el hotel?",
+      "a": "El personal de Cancún trabaja con el resort y ajusta el operativo a los protocolos de seguridad que exige la propiedad."
+    },
+    {
+      "q": "¿Qué puntos de la Riviera Maya atienden desde Cancún?",
+      "a": "La zona de atención incluye Playa del Carmen, Puerto Morelos y Tulum, además del centro de Cancún y la Zona Hotelera."
+    },
+    {
+      "q": "¿Hay atención para grupos corporativos que viajan por incentivo?",
+      "a": "Sí. El equipo turístico atiende eventos corporativos de incentivo y congresos internacionales."
+    },
+    {
+      "q": "¿Qué recintos se mencionan para eventos en resorts?",
+      "a": "La ficha incluye Moon Palace, Hyatt Ziva, Grand Fiesta Americana, Nizuc Resort y Secrets The Vine, entre otros."
+    },
+    {
+      "q": "¿Puedo solicitar protección para una celebridad que se hospeda en un resort?",
+      "a": "Sí. En Cancún se ofrece protección VIP en resorts, coordinada con los protocolos de la propiedad."
+    },
+    {
+      "q": "¿Qué sede está contemplada para congresos fuera de un resort?",
+      "a": "El Centro de Convenciones Cancún aparece entre los recintos que atiende la sede local."
+    },
+    {
+      "q": "¿Cubren festivales en la playa además de bodas y congresos?",
+      "a": "Los festivales de playa forman parte de los servicios destacados en Cancún y la Riviera Maya."
+    },
+    {
+      "q": "¿Cómo se calcula el personal para un encuentro en la Zona Hotelera?",
+      "a": "Se toma en cuenta el aforo, el perfil del evento y las características y requerimientos del hotel."
+    }
+  ],
+  "/bolsa-de-trabajo/": [
+    {
+      "q": "¿Qué puestos puedo comparar antes de enviar mi solicitud?",
+      "a": "La bolsa reúne puestos de guardia, supervisor, escolta, monitorista CCTV, coordinador de eventos y personal de acceso y acreditación."
+    },
+    {
+      "q": "¿Qué equipo recibe quien se incorpora al operativo?",
+      "a": "La empresa proporciona uniforme, identificación y equipo operativo para realizar el trabajo."
+    },
+    {
+      "q": "¿Qué puesto se relaciona con mi experiencia en logística de eventos?",
+      "a": "La coordinación de eventos comprende planeación del operativo, trato con el cliente y organización del personal."
+    },
+    {
+      "q": "¿Qué revisa reclutamiento en la etapa de verificación?",
+      "a": "El equipo revisa la documentación, las referencias y la constancia de no antecedentes penales."
+    },
+    {
+      "q": "¿Qué sucede después de postularme?",
+      "a": "El proceso contempla entrevista, verificación de documentos, capacitación y, al concluir, alta y asignación."
+    },
+    {
+      "q": "¿Cuándo comienzan las prestaciones laborales?",
+      "a": "La bolsa indica que desde el alta se otorgan IMSS, aguinaldo, vacaciones y prima vacacional."
+    },
+    {
+      "q": "¿Qué vacante aprovecha mi experiencia al frente de un equipo de guardias?",
+      "a": "La de supervisor operativo incluye dirigir personal en campo, organizar relevos y mantener comunicación con coordinación."
+    },
+    {
+      "q": "¿Qué puesto puedo considerar si prefiero trabajar con cámaras?",
+      "a": "El monitorista CCTV vigila imágenes, registra incidencias y se comunica con el personal del recinto desde la central."
+    }
+  ],
+  "/bolsa-de-trabajo/guardia-de-seguridad-para-eventos/": [
+    {
+      "q": "¿Puedo empezar como guardia con la secundaria terminada?",
+      "a": "Sí. La ficha acepta secundaria o preparatoria concluida y ofrece capacitación inicial."
+    },
+    {
+      "q": "¿Qué parte del turno paso atendiendo a los asistentes?",
+      "a": "La atención al público forma parte del puesto. Orientas a quienes llegan, respondes dudas y apoyas el flujo en entradas y pasillos."
+    },
+    {
+      "q": "¿El resguardo empieza al abrir las puertas?",
+      "a": "El guardia participa antes de abrir, durante el evento y después de que sale el público."
+    },
+    {
+      "q": "¿Qué hago si detecto una incidencia en el recinto?",
+      "a": "Debes avisar de inmediato a tu supervisor y registrar lo ocurrido en la bitácora."
+    },
+    {
+      "q": "¿En qué tipos de eventos podría trabajar como guardia?",
+      "a": "Los operativos incluyen conciertos, ferias, eventos corporativos y celebraciones sociales."
+    },
+    {
+      "q": "¿Necesito constancias DC-3 para postularme como guardia?",
+      "a": "Las constancias previas son deseables. La empresa también ofrece formación para quienes comienzan."
+    },
+    {
+      "q": "¿Qué disponibilidad de horario busca el equipo de vigilancia?",
+      "a": "El puesto se organiza por turnos y requiere disponibilidad los fines de semana."
+    },
+    {
+      "q": "¿También participo si se necesita evacuar el recinto?",
+      "a": "Sí. Entre las responsabilidades del guardia está aplicar los protocolos de emergencia y evacuación cuando se requiera."
+    }
+  ],
+  "/bolsa-de-trabajo/supervisor-operativo/": [
+    {
+      "q": "¿Qué personal tendría a mi cargo durante los eventos?",
+      "a": "Coordinarías a los guardias en campo, asignando posiciones, vigilando los turnos y verificando los relevos."
+    },
+    {
+      "q": "¿Qué decisiones corresponden al supervisor cuando cambia la situación en campo?",
+      "a": "El puesto contempla resolver contingencias en tiempo real, aplicar los protocolos de emergencia y mantener informada a coordinación."
+    },
+    {
+      "q": "¿Con quién mantengo contacto mientras superviso?",
+      "a": "Serías el enlace en sitio entre el personal desplegado, la coordinación general y el cliente."
+    },
+    {
+      "q": "¿Qué registros quedan bajo responsabilidad de supervisión?",
+      "a": "Llevarías las bitácoras, las listas de asistencia y los reportes de incidencias."
+    },
+    {
+      "q": "¿La supervisión incluye reuniones antes y después del evento?",
+      "a": "Sí. El puesto contempla dar las indicaciones previas al equipo y dirigir el cierre operativo."
+    },
+    {
+      "q": "¿Qué debo verificar cuando cambia el turno de los guardias?",
+      "a": "Supervisa que se cubran los relevos, revisa la asistencia y confirma el cumplimiento de los protocolos en las posiciones asignadas."
+    },
+    {
+      "q": "¿La experiencia con radio o Protección Civil cuenta para la selección?",
+      "a": "Sí. Ambos conocimientos son deseables, junto con la experiencia en conciertos o eventos de alta afluencia."
+    },
+    {
+      "q": "¿Qué disponibilidad necesito para estar al frente de los turnos?",
+      "a": "La supervisión es de tiempo completo y requiere disponibilidad de horario, incluidos los fines de semana."
+    }
+  ],
+  "/bolsa-de-trabajo/escolta-proteccion-vip/": [
+    {
+      "q": "¿A quién acompañaría en los servicios de protección ejecutiva?",
+      "a": "Los agentes acompañan a artistas, ejecutivos y otras personalidades en eventos, presentaciones y traslados."
+    },
+    {
+      "q": "¿Se toma en cuenta mi experiencia con artistas o figuras públicas?",
+      "a": "Sí. Es un antecedente deseable para las asignaciones de acompañamiento, junto con la formación especializada que exige el puesto."
+    },
+    {
+      "q": "¿Qué importancia tiene la discreción en este puesto?",
+      "a": "Debes mantener la confidencialidad de la información y de los movimientos de la persona a la que acompañas."
+    },
+    {
+      "q": "¿Con quién trabaja el agente durante una presentación?",
+      "a": "Se coordina tanto con el equipo del cliente como con los responsables de seguridad del evento."
+    },
+    {
+      "q": "¿Qué habilidades de conducción se consideran?",
+      "a": "Se pide preparación en manejo defensivo y evasivo para los servicios que implican traslados."
+    },
+    {
+      "q": "¿Cómo se organiza la jornada cuando hay traslados?",
+      "a": "El horario es variable y se ajusta al operativo y a los desplazamientos previstos."
+    },
+    {
+      "q": "¿Sirve contar con preparación en primeros auxilios?",
+      "a": "Sí. Tanto primeros auxilios como RCP figuran entre los conocimientos deseables para el agente de protección."
+    },
+    {
+      "q": "¿Vale la pena mencionar mi nivel de inglés al postularme?",
+      "a": "Sí. El perfil de protección ejecutiva considera deseable un nivel básico o intermedio de inglés."
+    }
+  ],
+  "/bolsa-de-trabajo/monitorista-cctv/": [
+    {
+      "q": "¿Cómo participa el monitorista en el control de aforo?",
+      "a": "Apoya el conteo de asistentes y observa la densidad por zona para que el equipo identifique aglomeraciones."
+    },
+    {
+      "q": "¿Qué debo reportar cuando observo las cámaras?",
+      "a": "Incidentes, situaciones de riesgo o acumulación de personas. Debes comunicar el hallazgo y dejar constancia en bitácora."
+    },
+    {
+      "q": "¿Cómo me comunico con los guardias desde la central?",
+      "a": "El monitorista se enlaza por radio con guardias y supervisores, y escala las emergencias por la cadena de mando."
+    },
+    {
+      "q": "¿Qué pasa con las grabaciones después del monitoreo?",
+      "a": "El puesto incluye el resguardo y el respaldo de las grabaciones conforme al protocolo del operativo."
+    },
+    {
+      "q": "¿Por qué se pide buena redacción para trabajar con cámaras?",
+      "a": "Tendrás que describir incidencias y novedades en una bitácora que consulta el equipo."
+    },
+    {
+      "q": "¿Qué habilidad se necesita para seguir varias imágenes durante la jornada?",
+      "a": "El perfil pide atención al detalle y capacidad de concentración durante turnos prolongados."
+    },
+    {
+      "q": "¿Qué conocimientos de cómputo pide la central?",
+      "a": "El manejo básico de computadora es indispensable para trabajar en la central. También se valora conocer equipos de radio."
+    },
+    {
+      "q": "¿Qué antecedentes adicionales puedo incluir en mi solicitud para la central?",
+      "a": "Puedes mencionar constancias de capacitación en seguridad y experiencia de comunicación por radio, ambas deseables para este puesto."
+    }
+  ],
+  "/bolsa-de-trabajo/coordinador-de-eventos-logistica/": [
+    {
+      "q": "¿Qué revisaría durante la visita previa a la sede?",
+      "a": "Revisarías accesos, salidas y puntos críticos para elaborar el plan de operación y contingencia."
+    },
+    {
+      "q": "¿Quién decide cuántas personas asignar a un dispositivo?",
+      "a": "Como coordinador defines el número de integrantes, sus perfiles y sus posiciones a partir de la evaluación del evento."
+    },
+    {
+      "q": "¿Qué documentos de planeación debo entregar antes del montaje?",
+      "a": "El puesto incluye elaborar el plan operativo y el plan de contingencia a partir del análisis de riesgo y de la visita al recinto."
+    },
+    {
+      "q": "¿Con qué autoridades tendría contacto en la planeación?",
+      "a": "El trabajo contempla servir de enlace con Protección Civil y las autoridades locales, además de coordinar con el cliente."
+    },
+    {
+      "q": "¿Cuándo termina mi responsabilidad en un evento?",
+      "a": "Abarca la planeación, el montaje, la operación y el cierre. Después se elabora un reporte con incidencias y recomendaciones."
+    },
+    {
+      "q": "¿En qué momento se revisan las necesidades con el cliente?",
+      "a": "Durante la planeación, la coordinación convierte los requerimientos del cliente en un plan aplicable y mantiene el enlace durante el operativo."
+    },
+    {
+      "q": "¿Qué herramientas debo manejar para preparar los reportes?",
+      "a": "El perfil pide manejo de programas de oficina y experiencia en la elaboración de reportes."
+    },
+    {
+      "q": "¿Qué conocimientos adicionales se valoran al coordinar?",
+      "a": "Se consideran deseables el conocimiento de trámites de Protección Civil, el inglés básico o intermedio y estudios afines a logística o administración."
+    }
+  ],
+  "/bolsa-de-trabajo/personal-control-acceso-acreditacion/": [
+    {
+      "q": "¿Qué dispositivos usaría en el filtro de ingreso?",
+      "a": "Se utilizan lectores o celulares para validar boletos y acreditaciones QR o NFC. El puesto pide manejo básico de dispositivos."
+    },
+    {
+      "q": "¿Cómo se identifica a qué zona puede entrar un asistente?",
+      "a": "Se revisa su nivel de acreditación y se controla la entrega de gafetes y pulseras por zona."
+    },
+    {
+      "q": "¿A quién aviso si encuentro un boleto duplicado?",
+      "a": "Reporta el acceso irregular y coordínate en el filtro con los guardias y la supervisión."
+    },
+    {
+      "q": "¿También tendría que llevar el conteo de asistentes?",
+      "a": "Sí. Además del registro, el equipo de acceso apoya el conteo y control del aforo."
+    },
+    {
+      "q": "¿Sirve mi experiencia en taquilla o atención al cliente?",
+      "a": "Sí. Son antecedentes deseables porque el puesto combina validación de entradas, orientación y trato directo con el público."
+    },
+    {
+      "q": "¿Piden inglés para entregar acreditaciones?",
+      "a": "El inglés básico es deseable para eventos internacionales. Entre los requisitos indispensables están el trato con el público y el uso de dispositivos."
+    },
+    {
+      "q": "¿Qué identificación piden para trabajar en los filtros?",
+      "a": "Entre los requisitos indispensables están ser mayor de 18 años y contar con INE vigente."
+    },
+    {
+      "q": "¿Qué disponibilidad debo tener para trabajar en acreditaciones?",
+      "a": "El puesto pide disponibilidad los fines de semana. También se valora que puedas incorporarte de inmediato."
+    }
+  ],
+  "/blog/categoria/corporativos/": [
+    {
+      "q": "¿Qué se protege en una junta de consejo además de la integridad de los asistentes?",
+      "a": "La confidencialidad de las deliberaciones, de los documentos y de las comunicaciones forma parte central del operativo."
+    },
+    {
+      "q": "¿Cómo se decide el nivel de control al ingreso de una reunión directiva?",
+      "a": "Se considera la sensibilidad de los temas, la presencia de invitados externos y la exposición pública del anuncio."
+    },
+    {
+      "q": "¿Qué conviene acordar sobre celulares y fotografías?",
+      "a": "Antes de la junta hay que definir con la empresa qué dispositivos pueden entrar y qué restricciones aplican a fotos de documentos o pantallas."
+    },
+    {
+      "q": "¿Qué hago con las copias de trabajo al terminar la junta?",
+      "a": "La guía propone numerarlas, recogerlas al cierre y aplicar el procedimiento de destrucción acordado."
+    },
+    {
+      "q": "¿Cómo se controla la entrada del personal de servicio?",
+      "a": "Se autoriza de antemano a quienes necesitan entrar y se registra su acceso conforme a sus funciones."
+    },
+    {
+      "q": "¿Qué revisiones contempla la preparación de la sala?",
+      "a": "El equipo revisa la privacidad del espacio y los equipos de conferencia, además de confirmar qué personal está autorizado."
+    },
+    {
+      "q": "¿Debo contemplar el traslado de los directivos?",
+      "a": "Sí. El artículo integra la llegada y la salida al plan de protección cuando el perfil de los participantes lo requiere."
+    },
+    {
+      "q": "¿Quién define el operativo si se anunciará una fusión?",
+      "a": "La guía recomienda que el área de seguridad de la empresa coordine el dispositivo con el proveedor especializado."
+    }
+  ],
+  "/blog/categoria/operacion/": [
+    {
+      "q": "¿Cuándo debe empezar el resguardo del escenario?",
+      "a": "Durante el montaje, cuando producción y seguridad definen las zonas de trabajo y autorizan el acceso de cada proveedor."
+    },
+    {
+      "q": "¿Cómo doy espacio a la prensa sin interrumpir a los oradores?",
+      "a": "Asigna una zona de fotografía con posición y recorrido propios para que la prensa no tenga que cruzar el presídium."
+    },
+    {
+      "q": "¿Quién se ocupa de las notas que quedan en el pódium?",
+      "a": "Conviene asignar una persona responsable de recoger los materiales entre intervenciones y revisar la superficie antes de abrir."
+    },
+    {
+      "q": "¿Qué personal necesita acceso a la zona técnica?",
+      "a": "Los operadores de audio, video e iluminación y las personas autorizadas para trabajar con consolas y cableado."
+    },
+    {
+      "q": "¿Qué debe saber seguridad si se mueve el pódium a mitad del acto?",
+      "a": "Producción debe compartir de antemano el programa con el momento del cambio y los movimientos de quienes intervienen."
+    },
+    {
+      "q": "¿Cómo se documenta el equipo que entra y sale del escenario?",
+      "a": "Registra las entradas y salidas por proveedor y asigna una persona responsable por turno durante el montaje y el desmontaje."
+    },
+    {
+      "q": "¿Con quién se acuerdan los movimientos de un acto institucional?",
+      "a": "La reunión previa debe incluir a producción, protocolo y la persona responsable del recinto."
+    },
+    {
+      "q": "¿Se puede usar la misma acreditación para prensa, técnicos y ponentes?",
+      "a": "La guía recomienda una credencial y una ruta para cada zona, de acuerdo con las funciones que desempeña cada persona."
+    }
+  ],
+  "/blog/categoria/casos-de-exito/": [
+    {
+      "q": "¿Qué caso sirve para planear una reunión grande dentro de un condominio?",
+      "a": "El caso de SEPRIEV y SeguridadPrivadaMX describe cómo repartir tareas entre la caseta habitual y el operativo temporal de la reunión."
+    },
+    {
+      "q": "¿Cómo se complementan la vigilancia residencial y la de un evento?",
+      "a": "El equipo residencial conserva sus funciones cotidianas y el refuerzo se concentra en las llegadas y actividades extraordinarias."
+    },
+    {
+      "q": "¿Dónde puedo leer sobre resguardo de pantallas durante una producción?",
+      "a": "El caso PantallaLED recorre el montaje, la función y el desmontaje, e identifica responsabilidades para el manejo del equipo."
+    },
+    {
+      "q": "¿Qué conviene acordar con los técnicos que transportan paneles LED?",
+      "a": "El caso destaca la acreditación del personal técnico y el registro de los movimientos de equipo con el proveedor."
+    },
+    {
+      "q": "¿Qué ejemplo aborda seguridad infantil en un evento de empresa?",
+      "a": "El caso de los family days con BRINCOLINS explica la organización por zonas y la coordinación con quienes operan los inflables."
+    },
+    {
+      "q": "¿Cómo se eligen las atracciones para una kermés familiar?",
+      "a": "El perfil de BRINCOLINS relaciona las atracciones con la edad de los participantes y el espacio disponible."
+    },
+    {
+      "q": "¿Cuándo vale la pena reforzar la caseta de un conjunto habitacional?",
+      "a": "La guía residencial examina reuniones y celebraciones que aumentan la llegada de visitantes y rebasan la operación cotidiana."
+    },
+    {
+      "q": "¿Por qué importa el tipo de pantalla al planear el evento?",
+      "a": "La guía de renta distingue equipos según el uso y el entorno, y explica cómo incorporar al proveedor LED al operativo."
+    }
+  ],
+  "/blog/categoria/especialidades/": [
+    {
+      "q": "¿Qué conviene considerar al acreditar a los asistentes de una convención?",
+      "a": "Define las zonas a las que puede entrar cada perfil y el medio para validar su credencial respetando los datos de registro."
+    },
+    {
+      "q": "¿Qué guía me ayuda a entender por qué se acumula la gente en los pasillos?",
+      "a": "El artículo sobre control de multitudes explica los flujos, la densidad por zona y los puntos donde coinciden recorridos."
+    },
+    {
+      "q": "¿Cuándo me sirve un guardia y cuándo un escolta?",
+      "a": "El guardia cubre funciones de seguridad del evento. La escolta se dedica a la protección de una persona y sus desplazamientos."
+    },
+    {
+      "q": "¿Qué formación se revisa además de la vigilancia?",
+      "a": "La guía de capacitación incluye primeros auxilios, resolución de conflictos y actualización del personal."
+    },
+    {
+      "q": "¿Qué necesita proteger una pasarela además de las zonas de invitados?",
+      "a": "También requiere el resguardo de prendas, joyería y piezas de alto valor, con accesos diferenciados para producción y prensa."
+    },
+    {
+      "q": "¿Qué tengo que prever si los stands se quedan montados por la noche?",
+      "a": "La guía de exposiciones contempla vigilancia nocturna y protección de mercancía durante los días que dura la feria."
+    },
+    {
+      "q": "¿Qué diferencia a una exposición industrial de una feria abierta al público?",
+      "a": "La guía B2B dedica atención al personal acreditado, al montaje y a la salida de equipo durante el desmontaje."
+    },
+    {
+      "q": "¿Dónde encuentro recomendaciones para una zona de food trucks?",
+      "a": "El artículo de festivales gastronómicos trata el espacio de cocinas y expositores, la afluencia y la coordinación con servicios médicos."
+    }
+  ],
+  "/blog/categoria/eventos-deportivos/": [
+    {
+      "q": "¿Por qué se planean por separado las llegadas de las aficiones?",
+      "a": "La guía de fútbol trata la separación de aficiones rivales como medida para reducir encuentros conflictivos durante el partido."
+    },
+    {
+      "q": "¿Qué considera el operativo de fútbol para quienes van con niños?",
+      "a": "El artículo incluye la atención a familias y menores como parte de la planeación dentro del estadio."
+    },
+    {
+      "q": "¿Cómo se revisa el papel del alcohol durante un partido?",
+      "a": "La guía examina la gestión del consumo junto con las medidas de convivencia y la coordinación con la policía."
+    },
+    {
+      "q": "¿Cómo se evalúa un operativo de estadio al terminar el partido?",
+      "a": "El artículo sobre fútbol dedica una sección al balance del operativo y a los resultados para las aficiones y el recinto."
+    },
+    {
+      "q": "¿Por qué un maratón se organiza por tramos?",
+      "a": "El recorrido atraviesa zonas con riesgos y necesidades distintas. La salida, los cruces y la meta requieren atención propia."
+    },
+    {
+      "q": "¿Con quién se coordinan los cruces vehiculares en una carrera?",
+      "a": "El plan de recorrido se acuerda con el municipio y contempla el control del tránsito a lo largo de la ruta."
+    },
+    {
+      "q": "¿Dónde entra la atención médica en una carrera de calle?",
+      "a": "La guía prevé respuesta médica a lo largo del recorrido, además de la atención en meta."
+    },
+    {
+      "q": "¿Qué hace falta revisar en la meta además del cronometraje?",
+      "a": "La llegada necesita un flujo ordenado de corredores y espacio para que los servicios de atención puedan intervenir."
+    }
+  ],
+  "/blog/categoria/eventos-masivos/": [
+    {
+      "q": "¿Qué debe conocer el equipo de seguridad sobre un mosh pit?",
+      "a": "Debe reconocer la dinámica del público y distinguir la participación voluntaria de una situación en la que alguien necesita ayuda."
+    },
+    {
+      "q": "¿Por qué producción y artistas deben participar en el plan de un concierto de rock?",
+      "a": "Su coordinación con seguridad permite responder a lo que ocurre frente al escenario y comunicarse con el público."
+    },
+    {
+      "q": "¿Hay recursos para organizar la llegada de una delegación extranjera?",
+      "a": "La guía de eventos internacionales aborda el protocolo diplomático, la comunicación multilingüe y la logística de llegada."
+    },
+    {
+      "q": "¿Qué aspectos internacionales revisar si viaja equipo de producción?",
+      "a": "El artículo incluye la coordinación aduanal, la logística internacional y los seguros con cobertura adecuada."
+    },
+    {
+      "q": "¿Por qué contar con personal multilingüe en un encuentro internacional?",
+      "a": "Facilita que invitados, producción y personal de la sede comprendan las indicaciones y puedan pedir ayuda."
+    },
+    {
+      "q": "¿Qué cambia cuando el recinto es un bar o un antro?",
+      "a": "La operación nocturna tiene que contemplar aforo, consumo de alcohol, atención a personas intoxicadas y coordinación local."
+    },
+    {
+      "q": "¿Por qué preparar el cierre de una fiesta nocturna?",
+      "a": "La salida concentra desplazamientos al mismo tiempo. La guía recomienda incorporarla al operativo desde la planeación."
+    },
+    {
+      "q": "¿Cómo se aborda la capacidad de un local nocturno?",
+      "a": "El artículo sobre bares y antros dedica una sección al control de aforo durante el ingreso y la permanencia del público."
+    }
+  ],
+  "/blog/categoria/eventos-sociales/": [
+    {
+      "q": "¿Qué puede delegar la pareja al planear la seguridad de su boda?",
+      "a": "Puede acordar con su wedding planner y el personal responsable cómo recibir invitados, cuidar áreas y resguardar los regalos."
+    },
+    {
+      "q": "¿Cómo conservar un ambiente discreto durante la recepción?",
+      "a": "La guía para novios propone adaptar la presencia del equipo a la celebración y acordar las tareas antes de recibir a los invitados."
+    },
+    {
+      "q": "¿Conviene contemplar el estacionamiento de una fiesta de XV años?",
+      "a": "Sí. El artículo de eventos sociales incluye la llegada de vehículos y el cuidado del estacionamiento en la planeación."
+    },
+    {
+      "q": "¿Cómo se puede cuidar la mesa de regalos?",
+      "a": "Conviene definir quién resguardará los regalos y valores y coordinar esa tarea durante la celebración."
+    },
+    {
+      "q": "¿Qué tomo en cuenta si asistirán menores a mi boda?",
+      "a": "La guía dedica un apartado a su cuidado y a una atención que les permita disfrutar la celebración."
+    },
+    {
+      "q": "¿Cómo organiza una escuela el ingreso a su graduación?",
+      "a": "La guía para colegios distingue los accesos de alumnos, familias e invitados y prioriza la protección de menores."
+    },
+    {
+      "q": "¿Hay orientación para la fiesta posterior a la ceremonia?",
+      "a": "El artículo de graduaciones contempla tanto la fiesta como la reunión posterior y las decisiones que debe tomar el comité."
+    },
+    {
+      "q": "¿Qué datos ayudan al comité a estimar los guardias de una graduación?",
+      "a": "El tamaño de la generación, la asistencia prevista y el formato de la celebración orientan la evaluación."
+    }
+  ],
+  "/blog/categoria/guias/": [
+    {
+      "q": "¿Cómo empiezo a planear si ya elegí la fecha pero todavía comparo recintos?",
+      "a": "La guía paso a paso recomienda definir el perfil de riesgo y revisar las características de la sede antes de cerrar el plan."
+    },
+    {
+      "q": "¿Qué documentos sirven para comparar empresas de seguridad?",
+      "a": "La guía de selección propone revisar licencias, certificaciones, experiencia comprobable y una propuesta con alcance y precio desglosados."
+    },
+    {
+      "q": "¿Hay una lista para repasar pendientes justo antes de abrir puertas?",
+      "a": "Sí. El checklist separa la preparación previa, el día del evento, la operación con público y el cierre."
+    },
+    {
+      "q": "¿Qué guía me ayuda a evaluar un presupuesto con cargos poco claros?",
+      "a": "La de costos identifica conceptos incluidos y gastos que conviene aclarar. La de cotización explica cómo comparar propuestas equivalentes."
+    },
+    {
+      "q": "¿Por qué dos eventos con el mismo aforo pueden requerir equipos distintos?",
+      "a": "El tipo de actividad, la distribución del recinto y el nivel de riesgo cambian las posiciones y los perfiles que se necesitan."
+    },
+    {
+      "q": "¿Dónde consulto aspectos propios de contratar en la capital?",
+      "a": "La guía de agencias en CDMX analiza el tráfico, los accesos al recinto y las preguntas que puedes hacerle a un proveedor local."
+    },
+    {
+      "q": "¿Qué lectura cubre la planeación de seguridad para una multitud?",
+      "a": "La guía de eventos masivos en México relaciona la evaluación de riesgos con personal, coordinación con autoridades y comunicación."
+    },
+    {
+      "q": "¿Qué puedo mejorar después de cerrar el evento?",
+      "a": "Las guías de checklist y errores frecuentes recomiendan registrar incidencias y elaborar un reporte que sirva para futuras ediciones."
+    }
+  ],
+  "/blog/categoria/legal/": [
+    {
+      "q": "¿Dónde se explica qué documentación solicitar a la empresa de seguridad?",
+      "a": "Las guías de certificaciones y de contratación reúnen las autorizaciones y constancias que puedes pedir antes de firmar."
+    },
+    {
+      "q": "¿Qué diferencia revisan las guías entre una licencia y una certificación de calidad?",
+      "a": "La licencia se refiere a la autorización para prestar servicios. El sistema de calidad se refiere a cómo se documentan y revisan los procesos."
+    },
+    {
+      "q": "¿Hay un artículo que trate los límites de actuación del personal?",
+      "a": "Sí. La guía sobre la ley de seguridad privada incluye los requisitos para el personal y las conductas que le están prohibidas."
+    },
+    {
+      "q": "¿Qué lectura me ayuda a preparar el expediente para Protección Civil?",
+      "a": "El artículo de trámites describe el programa interno, los documentos de respaldo y el proceso de presentación."
+    },
+    {
+      "q": "¿Por qué revisar los permisos según el tipo de evento?",
+      "a": "La guía de requisitos legales distingue entre la documentación del proveedor y los permisos vinculados a la actividad que organizas."
+    },
+    {
+      "q": "¿Qué debo revisar en la póliza antes de dar por cubierto un riesgo?",
+      "a": "La guía de seguros explica cómo identificar las coberturas, los límites y las exclusiones de la póliza para el evento."
+    },
+    {
+      "q": "¿La póliza del proveedor y la del evento se revisan por separado?",
+      "a": "Sí. El artículo de responsabilidad civil dedica un apartado al seguro del proveedor además de explicar la cobertura del organizador."
+    },
+    {
+      "q": "¿Dónde empiezo si quiero entender qué compromisos asumo al contratar?",
+      "a": "La guía de requisitos para contratar reúne la responsabilidad del organizador, los permisos y la documentación que conviene verificar."
+    }
+  ],
+  "/blog/categoria/protocolos/": [
+    {
+      "q": "¿Qué herramienta me ayuda a ordenar los riesgos antes de abrir puertas?",
+      "a": "El plan de contingencia utiliza una matriz de riesgos para priorizar situaciones y asignar medidas preventivas."
+    },
+    {
+      "q": "¿Qué documento consultará el equipo si ya comenzó una emergencia?",
+      "a": "El plan de emergencia establece funciones, comunicaciones y pasos de respuesta, incluida la evacuación cuando corresponda."
+    },
+    {
+      "q": "¿Qué puntos debe coordinar el equipo para un partido en un recinto?",
+      "a": "La guía deportiva incluye atención médica, accesos vehiculares, ubicación de aficiones y protección de deportistas."
+    },
+    {
+      "q": "¿Cómo integro al equipo de producción en el plan de un concierto?",
+      "a": "El artículo de conciertos relaciona la protección del artista y de producción con las fases de acceso, función y desmontaje."
+    },
+    {
+      "q": "¿Qué papel tiene la empresa privada en un acto de gobierno?",
+      "a": "El protocolo gubernamental describe una función de apoyo y coordinación con las autoridades responsables."
+    },
+    {
+      "q": "¿Qué debe acordarse antes de que haga falta suspender un espectáculo?",
+      "a": "La revisión de Astroworld destaca definir de antemano quién puede tomar la decisión y cómo se comunicará."
+    },
+    {
+      "q": "¿Cómo se conecta la evacuación con la atención médica?",
+      "a": "La guía de emergencias integra rutas de salida, estaciones médicas y coordinación externa dentro de un mismo plan de respuesta."
+    },
+    {
+      "q": "¿Qué se revisa tras atender una emergencia en un evento masivo?",
+      "a": "El artículo sobre emergencias incluye el seguimiento posterior al incidente y la revisión del desempeño del operativo."
+    }
+  ],
+  "/blog/categoria/tecnologia/": [
+    {
+      "q": "¿Qué debo decidir antes de instalar videovigilancia temporal?",
+      "a": "Define las zonas que requieren cobertura, el propósito de cada cámara y quién va a monitorear las imágenes."
+    },
+    {
+      "q": "¿Cómo se elige entre CCTV cableado e inalámbrico?",
+      "a": "La guía de instalación compara ambas opciones y los esquemas híbridos para ajustar la conexión a las condiciones del recinto."
+    },
+    {
+      "q": "¿De qué sirve una cámara si ya hay guardias en la zona?",
+      "a": "La central puede observar el flujo desde otro ángulo y comunicar incidencias al personal que está en campo."
+    },
+    {
+      "q": "¿Qué herramientas sirven para documentar incidentes durante el evento?",
+      "a": "La guía de herramientas consolidadas describe el software de gestión de incidentes y la comunicación por radio."
+    },
+    {
+      "q": "¿Dónde puedo leer sobre credenciales digitales y su seguimiento?",
+      "a": "La guía de tendencias presenta las credenciales digitales y su trazabilidad. La de herramientas consolidadas explica el control de acceso digital."
+    },
+    {
+      "q": "¿Qué aporta la analítica de video al trabajo del monitorista?",
+      "a": "Puede señalar situaciones que requieren atención para que el personal las evalúe y decida cómo responder."
+    },
+    {
+      "q": "¿Qué debo estudiar antes de considerar drones de vigilancia?",
+      "a": "El artículo de tendencias dedica una sección al uso de drones y a las consideraciones legales de operarlos en México."
+    },
+    {
+      "q": "¿Cómo se pueden usar aplicaciones móviles durante un operativo?",
+      "a": "La guía distingue aplicaciones para la coordinación del equipo y aplicaciones destinadas a informar a los asistentes."
+    }
+  ],
+  "/blog/categoria/vip-y-ejecutivos/": [
+    {
+      "q": "¿Qué significa que un artista envíe un rider de seguridad?",
+      "a": "Es el documento donde se establecen requerimientos de protección de la gira que el equipo local debe revisar y coordinar."
+    },
+    {
+      "q": "¿Dónde empieza la planeación para una visita internacional?",
+      "a": "Con la revisión del rider y el reparto de funciones entre el equipo que viaja con el artista y el personal local."
+    },
+    {
+      "q": "¿El plan de una gira contempla las estancias fuera del recinto?",
+      "a": "Sí. La guía de artistas internacionales abarca la llegada al aeropuerto, el hotel y los traslados, además de la presentación."
+    },
+    {
+      "q": "¿Cómo integrar una convivencia con fans al programa de protección?",
+      "a": "El meet and greet debe programarse y coordinarse con los responsables del artista y del evento antes de recibir al público."
+    },
+    {
+      "q": "¿Qué incluye una evaluación previa de protección VIP?",
+      "a": "El equipo identifica los riesgos de la persona y de sus actividades para definir el nivel de servicio y los recursos necesarios."
+    },
+    {
+      "q": "¿Se puede solicitar una presencia discreta para un invitado?",
+      "a": "La guía de protección VIP distingue esquemas discretos, visibles y mixtos según las necesidades de la persona y del evento."
+    },
+    {
+      "q": "¿Cómo se relaciona la protección cercana con el resto del operativo?",
+      "a": "La protección personal se integra con los accesos del recinto, los traslados y la comunicación con el centro de mando."
+    },
+    {
+      "q": "¿Qué experiencia debo buscar en un proveedor para una gira?",
+      "a": "Conviene revisar su capacidad para proteger a la persona y coordinar con el equipo internacional y las autoridades locales."
+    }
+  ],
+  "/blog/": [
+    {
+      "q": "¿Qué lectura me sirve si es la primera vez que organizo un evento?",
+      "a": "La guía paso a paso recorre la elección del recinto, la preparación de la información para proveedores, la operación y el cierre."
+    },
+    {
+      "q": "¿Dónde puedo comparar los conceptos incluidos en dos cotizaciones?",
+      "a": "La guía para cotizar explica cómo leer propuestas y contrastar alcances. La de costos ayuda a detectar posibles cargos adicionales."
+    },
+    {
+      "q": "¿Hay un caso sobre la custodia del equipo audiovisual?",
+      "a": "El caso PantallaLED recorre el resguardo de equipos durante montaje, función y desmontaje con el proveedor técnico."
+    },
+    {
+      "q": "¿Qué artículo me orienta para contratar seguridad en CDMX?",
+      "a": "La guía sobre agencias capitalinas trata la experiencia local del proveedor, los accesos y los traslados en la ciudad."
+    },
+    {
+      "q": "¿Cómo preparo el registro para una reunión de empresa?",
+      "a": "La guía de accesos corporativos explica cómo asignar credenciales por zona y validarlas al ingreso."
+    },
+    {
+      "q": "¿Qué puedo leer para planear actividades con inflables?",
+      "a": "El perfil de BRINCOLINS describe las atracciones y el caso de family days muestra cómo coordinar su operación con seguridad."
+    },
+    {
+      "q": "¿Hay una guía para decidir si mi evento necesita cámaras temporales?",
+      "a": "El artículo de CCTV temporal explica los tipos de cámara, la instalación y el trabajo del personal de monitoreo."
+    },
+    {
+      "q": "¿Dónde encuentro una revisión de pendientes por etapa?",
+      "a": "El checklist de seguridad reparte las tareas entre preparación, apertura, operación y cierre para que puedas repasarlas con tu equipo."
+    }
+  ],
+  "/blog/page/2/": [
+    {
+      "q": "¿Qué puedo leer si ya conozco el aforo pero me falta calcular el personal?",
+      "a": "Las dos guías de dotación explican cómo ajustar el número de guardias al tipo de evento, sus zonas y el nivel de riesgo."
+    },
+    {
+      "q": "¿Qué se recomienda revisar antes de contratar una escolta?",
+      "a": "El artículo que compara guardias y escoltas distingue sus funciones, formación y costos para relacionarlos con la necesidad de protección."
+    },
+    {
+      "q": "¿Hay una guía enfocada en el escenario de un acto institucional?",
+      "a": "La de resguardo del escenario explica la coordinación entre presídium, pódium, producción y zona de prensa."
+    },
+    {
+      "q": "¿Qué artículo me ayuda a preparar una visita de Protección Civil?",
+      "a": "La guía de trámites reúne el proceso, los documentos y los requisitos que dependen del tipo de evento."
+    },
+    {
+      "q": "¿Cómo se incorpora la pantalla LED al plan del recinto?",
+      "a": "La guía de renta e instalación explica cómo coordinar al proveedor, al equipo técnico y la seguridad durante su participación."
+    },
+    {
+      "q": "¿Qué lectura compara prevención y respuesta ante un incidente?",
+      "a": "El plan de contingencia se enfoca en anticipar riesgos. La guía de emergencia explica las funciones del equipo cuando debe responder."
+    },
+    {
+      "q": "¿Dónde se aborda la formación de quienes atenderán al público?",
+      "a": "El artículo de capacitación trata las competencias del guardia, incluidos primeros auxilios y resolución de conflictos."
+    },
+    {
+      "q": "¿Qué guía puedo compartir con la persona que organiza mi boda?",
+      "a": "La guía para novios y wedding planners contempla el calendario del servicio, el cuidado de menores y el presupuesto para la celebración."
+    }
+  ],
+  "/blog/page/3/": [
+    {
+      "q": "¿Qué lectura aborda los movimientos del público frente al escenario?",
+      "a": "La guía de rock y metal describe la dinámica del pit y la coordinación del equipo con el artista durante el concierto."
+    },
+    {
+      "q": "¿Hay recomendaciones para organizar un evento con invitados de otros países?",
+      "a": "La guía de eventos internacionales aborda equipos multilingües, logística y coordinación con autoridades mexicanas."
+    },
+    {
+      "q": "¿Dónde puedo revisar los cuidados para prendas de alto valor en una pasarela?",
+      "a": "La guía de desfiles de moda cubre el resguardo de prendas y joyería, junto con el control de áreas para invitados y prensa."
+    },
+    {
+      "q": "¿Qué artículos puedo comparar si organizo una feria?",
+      "a": "La guía de exposiciones al público trata los stands y los flujos de visitantes. La de ferias industriales se concentra en las operaciones B2B y el movimiento del equipo."
+    },
+    {
+      "q": "¿Qué recurso puedo compartir con el comité de graduación?",
+      "a": "El artículo para colegios y universidades repasa accesos de familias y alumnos, protección de menores y organización de la fiesta."
+    },
+    {
+      "q": "¿Dónde se explica la coordinación con el municipio para una carrera?",
+      "a": "La guía de maratones y carreras de calle incluye el control vehicular, la atención en ruta y la organización de la meta."
+    },
+    {
+      "q": "¿Qué lectura considera la confidencialidad de una reunión de alta dirección?",
+      "a": "El artículo de juntas de consejo revisa la sala, el acceso de participantes y el manejo de documentos y comunicaciones."
+    },
+    {
+      "q": "¿Qué artículo trata la operación de un festival con puestos de comida?",
+      "a": "La guía de festivales gastronómicos examina el flujo de asistentes, las cocinas, los expositores y la coordinación con Protección Civil."
+    }
+  ],
+  "/blog/page/4/": [
+    {
+      "q": "¿Cómo puedo valorar el alcance que me ofrecen para protección personal?",
+      "a": "La guía de seguridad VIP desglosa la evaluación previa, el acompañamiento, los traslados y la comunicación del equipo."
+    },
+    {
+      "q": "¿Qué lectura explica cuándo reforzar la seguridad habitual de un conjunto?",
+      "a": "La guía de seguridad residencial describe los eventos que pueden requerir apoyo temporal y qué revisar con la administración."
+    },
+    {
+      "q": "¿Qué puedo consultar si el recinto me pide una póliza de responsabilidad civil?",
+      "a": "La guía de seguros presenta coberturas, exclusiones y pasos para revisar una póliza de evento."
+    },
+    {
+      "q": "¿Dónde se comparan tecnologías que ya se emplean en campo?",
+      "a": "El artículo de herramientas consolidadas reúne acceso digital, CCTV, radios y gestión de incidentes."
+    },
+    {
+      "q": "¿Qué texto presenta sensores y analítica de video?",
+      "a": "La guía de tendencias tecnológicas dedica apartados a sensores conectados y al uso de inteligencia artificial en videovigilancia."
+    },
+    {
+      "q": "¿Qué tipos de protección VIP se pueden evaluar?",
+      "a": "El artículo sobre el alcance del servicio describe presencia discreta, visible o mixta según el perfil y las circunstancias del invitado."
+    },
+    {
+      "q": "¿Cómo distingo el trabajo permanente del apoyo por una celebración residencial?",
+      "a": "El artículo sobre condominios explica qué conserva el equipo habitual y qué funciones puede asumir un refuerzo durante la reunión."
+    },
+    {
+      "q": "¿Puedo leer sobre tecnología destinada tanto al equipo como al público?",
+      "a": "Sí. La guía de tendencias distingue las aplicaciones móviles para el personal de seguridad de las herramientas para asistentes."
+    }
+  ]
+}

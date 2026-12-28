@@ -12,17 +12,17 @@ const { items, ariaLabel = "Navegación de sección" } = Astro.props;
 ---
 
 <nav class="w-full bg-primary border-y border-white/8" aria-label={ariaLabel}>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/8">
+  <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/8">
     {items.map((item) => (
       <a
         href={item.href}
-        class="group flex items-center justify-between gap-4 px-8 py-6 hover:bg-white/4 transition-colors duration-200"
+        class="group flex items-center justify-between gap-2 px-3 sm:px-6 py-4 hover:bg-white/4 transition-colors duration-200"
       >
         <div>
           <p class="text-light text-sm font-bold tracking-wide group-hover:text-secondary transition-colors duration-200">
             {item.label}
           </p>
-          <p class="text-accent text-xs mt-1 leading-relaxed">
+          <p class="text-accent text-sm mt-1 leading-relaxed">
             {item.desc}
           </p>
         </div>

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -14,7 +13,7 @@ const slug = 'seguridad-conciertos-festivales';
 const titulo = 'Seguridad para Conciertos y Festivales en México';
 const descripcion = 'Servicio especializado de seguridad privada para conciertos, festivales de música y eventos masivos en México. Personal certificado DGSSP, control de multitudes y protocolos de emergencia.';
 const metaTitle = "Seguridad para conciertos y festivales masivos";
-const metaDescription = "Seguridad para conciertos y festivales con operativos según aforo, áreas VIP, backstage y carpeta ante la autoridad. Solicita cotización.";
+const metaDescription = "Seguridad para conciertos y festivales con operativos según aforo, áreas VIP, backstage y carpeta ante la autoridad. Solicita cotización para tu recinto.";
 const canonical = `${SITE}/servicios/${slug}/`;
 
 const IMG = '/img/eventos';
@@ -133,13 +132,13 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Conciertos y Festivales' }]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <Breadcrumb items={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Conciertos y Festivales' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Conciertos y Festivales"
-    titulo="Seguridad para Conciertos y Festivales"
+    titulo="Seguridad para conciertos y festivales"
     subtitulo="Operativos dimensionados por aforo y respaldados con una carpeta de seguridad ante la autoridad, de foros íntimos a festivales de más de 80,000 asistentes."
   >
     <Fragment slot="right">
@@ -172,7 +171,7 @@ const relacionados = [
       <!-- Encabezado de dos columnas -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo operamos un concierto</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo operamos un concierto</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3" id="servicio-h">
             Seguridad especializada para la industria musical
           </h2>
@@ -197,9 +196,9 @@ const relacionados = [
           <!-- Columna izquierda: texto -->
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -263,7 +262,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cobertura por formato</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cobertura por formato</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="tipos-h">Tipos de eventos que cubrimos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -292,7 +291,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="porque-h">¿Por qué SEPRIEV para tu concierto?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -323,7 +322,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Subcategorías</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Subcategorías</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="subcat-h">Explora cada especialidad de conciertos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -333,7 +332,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reticula">
         <ServiceCard title="Control de Multitudes" description="Diseño de flujos, densidad por sector y prevención de aplastamientos en el frente de escenario." features={["Diseño de flujos", "Densidad por sector", "Protocolo de show-stop"]} href="/servicios/seguridad-conciertos-festivales/control-de-multitudes/" image={`${IMG}/seguridad-conciertos-multitud`} badge="Subcategoría" />
         <ServiceCard title="Backstage Seguro" description="Credencialización por niveles, control de zonas técnicas y protección del talento y su staff." features={["Credencialización", "Zonas restringidas", "Protección de artistas"]} href="/servicios/seguridad-conciertos-festivales/backstage-seguro/" image={`${IMG}/personal-seguridad-evento`} badge="Subcategoría" />
         <ServiceCard title="Coordinación Institucional" description="Programa Interno de Protección Civil, permisos y mando unificado con Protección Civil, bomberos y policía." features={["Programa Interno PC", "Permisos y dictámenes", "Mando unificado"]} href="/servicios/seguridad-conciertos-festivales/coordinacion-institucional/" image={`${IMG}/centro-control-seguridad`} badge="Subcategoría" />
@@ -348,7 +347,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="otros-h">Otros servicios para tu evento</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -358,7 +357,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

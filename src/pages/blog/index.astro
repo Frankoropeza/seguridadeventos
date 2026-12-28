@@ -1,8 +1,8 @@
 ---
+import { preguntasDePagina } from '@/lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import BlogSidebar from '@/components/BlogSidebar.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import BlogNav from '@/components/BlogNav.astro';
 import Pagination from '@/components/Pagination.astro';
 import { getCollection } from 'astro:content';
@@ -22,12 +22,13 @@ posts.forEach((p: any) => {
 const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 ---
 
-<BaseLayout
+<BaseLayout tituloPreguntas="Preguntas sobre el blog de seguridad para eventos"
+  preguntas={preguntasDePagina(Astro.url.pathname)}
+  crumbs={[{ label: 'Blog' }]}
   title="Blog de seguridad para eventos en México: guías"
-  description="Consulta guías, análisis y consejos sobre seguridad privada para eventos en México, basados en casos, normativa y protocolos operativos."
+  description="Consulta guías, análisis y consejos sobre seguridad privada para eventos en México, basados en casos, normativa y protocolos operativos para organizadores."
 >
 
-  <Breadcrumb items={[{ label: 'Blog' }]} />
 
   <!-- ── HERO ── -->
   <section class="relative bg-dark overflow-hidden">
@@ -39,11 +40,11 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     <div class="relative w-full px-[5%] xl:px-[7%] py-20 lg:py-28">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
         <div>
-          <p class="text-secondary text-xs font-bold uppercase tracking-[0.3em] mb-8">
+          <p class="text-secondary text-sm font-bold uppercase tracking-[0.3em] mb-8">
             Blog — Recursos y Conocimiento
           </p>
           <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black text-light leading-[1.1] mb-6 tracking-tight">
-            Blog de Seguridad<br />para Eventos
+            Blog de seguridad<br />para eventos
           </h1>
           <div class="w-16 h-0.5 bg-secondary mb-8"></div>
           <p class="text-accent text-lg leading-relaxed max-w-lg">
@@ -86,7 +87,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     <!-- Encabezado de sección -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mb-10 pb-10 border-b border-white/8">
       <div>
-        <span class="inline-flex items-center gap-2 text-secondary text-xs font-bold uppercase tracking-[0.3em] mb-5">
+        <span class="inline-flex items-center gap-2 text-secondary text-sm font-bold uppercase tracking-[0.3em] mb-5">
           <span class="w-6 h-px bg-secondary"></span>
           Todos los artículos
         </span>
@@ -99,11 +100,11 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
           Explora por categoría para encontrar exactamente lo que necesitas — desde aspectos legales hasta guías operativas para eventos de cualquier escala.
         </p>
         <div class="flex flex-wrap gap-2">
-          <a href="/blog/" class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-secondary text-white border border-secondary transition-colors">
+          <a href="/blog/" class="px-3.5 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide bg-secondary text-white border border-secondary transition-colors">
             Todos ({posts.length})
           </a>
           {categories.map(([cat, count]) => (
-            <a href={`/blog/categoria/${catSlug(cat)}/`} class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-white/5 text-accent border border-white/10 hover:border-secondary/40 hover:text-light transition-colors">
+            <a href={`/blog/categoria/${catSlug(cat)}/`} class="px-3.5 py-1.5 rounded-full text-sm font-bold uppercase tracking-wide bg-white/5 text-accent border border-white/10 hover:border-secondary/40 hover:text-light transition-colors">
               {cat} ({count})
             </a>
           ))}
@@ -112,12 +113,12 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
     </div>
 
     <div class="flex flex-col lg:flex-row gap-10 items-start">
-      <div class="flex-1 min-w-0">
+      <div class="w-full min-w-0 lg:flex-1 columna-contenido">
         <p class="text-accent text-sm mb-6">
           Página <span class="text-light font-semibold">{currentPage}</span> de {totalPages} · {posts.length} artículos en total
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div class="reticula">
           {pagePosts.map((post: any) => (
             <BlogCard
               titulo={post.data.title}
@@ -133,7 +134,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
         <Pagination currentPage={currentPage} totalPages={totalPages} />
       </div>
 
-      <div class="w-full lg:w-[300px] xl:w-[320px] flex-shrink-0 lg:sticky lg:top-24">
+      <div class="w-full lg:w-[300px] xl:w-[320px] flex-shrink-0">
         <BlogSidebar />
       </div>
     </div>

@@ -1,7 +1,6 @@
 ---
-import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { preguntasDePagina } from '@/lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
@@ -24,7 +23,7 @@ const ogImg = new URL(`${v.imagen}-1200.jpg`, SITE).toString();
 const _tLargo = `Vacante: ${v.puesto} en seguridad para eventos`;
 const metaTitle = _tLargo.length <= 60 ? _tLargo : `Vacante: ${v.puesto}`;
 // Meta <=160: se conserva el cierre completo solo si cabe.
-const _cierres = [' Postúlate en SEPRIEV: capacitación STPS, prestaciones de ley y registro en línea.', ' Capacitación STPS y prestaciones de ley. Postúlate en línea.', ' Postúlate en línea.'];
+const _cierres = [' Postúlate en SEPRIEV: capacitación STPS, prestaciones de ley y registro en línea.', ' Capacitación STPS y prestaciones de ley. Postúlate en línea.', ' Consulta los requisitos y postúlate en línea.', ' Revisa el perfil y postúlate en línea.', ' Postúlate en línea.'];
 const metaDescription = _cierres.map((c) => `${v.desc}${c}`).find((m) => m.length <= 160) ?? v.desc;
 
 const datePosted = '2026-06-18';
@@ -83,7 +82,9 @@ const breadcrumbSchema = {
   ],
 };
 
-const schemas = [jobPostingSchema, buildFAQSchema([...v.faq, ...DEFAULT_CTA_FAQ]), breadcrumbSchema];
+const puesto = v.puesto;
+const preguntasPuesto = preguntasDePagina(Astro.url.pathname);
+const schemas = [jobPostingSchema, buildFAQSchema([...v.faq, ...preguntasPuesto]), breadcrumbSchema];
 
 // Otras vacantes (para el bloque de relacionadas)
 const otras = VACANTES.filter((x) => x.slug !== v.slug);
@@ -99,17 +100,17 @@ const inputBase =
   'w-full bg-dark border border-primary-light rounded-lg px-4 py-3 text-light text-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors';
 ---
 
-<BaseLayout
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[
+    { label: 'Bolsa de Trabajo', href: '/bolsa-de-trabajo/' },
+    { label: v.puesto },
+  ]}
   title={metaTitle}
   description={metaDescription}
   canonical={canonical}
   ogImage={ogImg}
   schema={schemas}
 >
-  <Breadcrumb items={[
-    { label: 'Bolsa de Trabajo', href: '/bolsa-de-trabajo/' },
-    { label: v.puesto },
-  ]} />
 
   <PageHero
     eyebrow="SEPRIEV — Vacante abierta"
@@ -118,8 +119,8 @@ const inputBase =
   >
     <Fragment slot="right">
       <div class="flex flex-wrap gap-2">
-        <span class="bg-secondary text-white text-[11px] font-black px-3 py-1.5 uppercase tracking-[0.12em] rounded-full">{v.tipo}</span>
-        <span class="border border-primary-light text-accent text-[11px] font-bold px-3 py-1.5 uppercase tracking-[0.12em] rounded-full">{v.experienciaResumen}</span>
+        <span class="bg-secondary text-white text-sm font-black px-3 py-1.5 uppercase tracking-[0.12em] rounded-full">{v.tipo}</span>
+        <span class="border border-primary-light text-accent text-sm font-bold px-3 py-1.5 uppercase tracking-[0.12em] rounded-full">{v.experienciaResumen}</span>
       </div>
       <ul class="space-y-3">
         {resumen.map((r) => (
@@ -256,9 +257,8 @@ const inputBase =
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {PROCESO.map((p) => (
           <div class="relative bg-dark border border-primary-light rounded-xl p-6">
-            <div class="text-3xl font-black text-secondary/30 mb-3">{p.paso}</div>
             <h3 class="text-light font-bold text-sm mb-2">{p.titulo}</h3>
-            <p class="text-accent text-xs leading-relaxed">{p.desc}</p>
+            <p class="text-accent text-sm leading-relaxed">{p.desc}</p>
           </div>
         ))}
       </div>
@@ -308,7 +308,7 @@ const inputBase =
             <h4 class="text-light font-bold text-sm uppercase tracking-wider mb-3">Otras vacantes</h4>
             <div class="flex flex-wrap gap-2">
               {otras.map((o) => (
-                <a href={`/bolsa-de-trabajo/${o.slug}/`} class="text-xs text-accent hover:text-secondary border border-primary-light hover:border-secondary rounded-full px-3 py-1.5 transition-colors">
+                <a href={`/bolsa-de-trabajo/${o.slug}/`} class="text-sm text-accent hover:text-secondary border border-primary-light hover:border-secondary rounded-full px-3 py-1.5 transition-colors">
                   {o.puesto}
                 </a>
               ))}
@@ -326,18 +326,18 @@ const inputBase =
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="ap-nombre" class="block text-light text-sm font-semibold mb-1.5">Nombre completo *</label>
-                <input type="text" id="ap-nombre" name="nombre" required class={inputBase + ' placeholder:text-accent/50'} placeholder="Tu nombre" />
+                <input type="text" id="ap-nombre" name="nombre" required class={inputBase + ' placeholder:text-slate-300'} placeholder="Tu nombre" />
               </div>
               <div>
                 <label for="ap-telefono" class="block text-light text-sm font-semibold mb-1.5">Teléfono / WhatsApp *</label>
-                <input type="tel" id="ap-telefono" name="telefono" required class={inputBase + ' placeholder:text-accent/50'} placeholder="55 1234 5678" />
+                <input type="tel" id="ap-telefono" name="telefono" required class={inputBase + ' placeholder:text-slate-300'} placeholder="55 1234 5678" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="ap-email" class="block text-light text-sm font-semibold mb-1.5">Email</label>
-                <input type="email" id="ap-email" name="email" class={inputBase + ' placeholder:text-accent/50'} placeholder="tu@email.com" />
+                <input type="email" id="ap-email" name="email" class={inputBase + ' placeholder:text-slate-300'} placeholder="tu@email.com" />
               </div>
               <div>
                 <label for="ap-ciudad" class="block text-light text-sm font-semibold mb-1.5">Ciudad *</label>
@@ -377,7 +377,7 @@ const inputBase =
 
             <div>
               <label for="ap-mensaje" class="block text-light text-sm font-semibold mb-1.5">Mensaje (opcional)</label>
-              <textarea id="ap-mensaje" name="mensaje" rows="3" class={inputBase + ' placeholder:text-accent/50 resize-none'} placeholder="Cuéntanos brevemente sobre ti y tu disponibilidad..."></textarea>
+              <textarea id="ap-mensaje" name="mensaje" rows="3" class={inputBase + ' placeholder:text-slate-300 resize-none'} placeholder="Cuéntanos brevemente sobre ti y tu disponibilidad..."></textarea>
             </div>
 
             <label class="flex items-start gap-3 text-accent text-sm cursor-pointer">
@@ -395,9 +395,9 @@ const inputBase =
               Postularme por WhatsApp
             </button>
 
-            <p class="text-accent text-xs text-center leading-relaxed">
+            <p class="text-accent text-sm text-center leading-relaxed">
               Al enviar se abrirá WhatsApp con tus datos. Aceptas nuestro
-              <a href="/aviso-de-privacidad/" class="text-secondary hover:underline">aviso de privacidad</a>.
+              <a href="/aviso-de-privacidad/" class="text-secondary underline">aviso de privacidad</a>.
             </p>
           </form>
         </div>
@@ -414,6 +414,8 @@ const inputBase =
   </section>
 
   <CTABanner
+    faq={preguntasPuesto}
+    faqHeading={`Preguntas sobre el puesto de ${puesto}`}
     titulo="¿Listo para sumarte al mejor equipo de seguridad para eventos?"
     subtitulo="Regístrate hoy y da el primer paso hacia un empleo formal, con capacitación y crecimiento."
     variant="dark"

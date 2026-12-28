@@ -1,6 +1,6 @@
 // src/lib/seo.ts — Helpers Schema.org
 
-import { SITE, SITE_NAME, PHONE_PRIMARY, ADDRESS_DISPLAY } from './config';
+import { SITE, SITE_NAME, PHONE_PRIMARY } from './config';
 
 export const organizationSchema = {
   "@context": "https://schema.org",

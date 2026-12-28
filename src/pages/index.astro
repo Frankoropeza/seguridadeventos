@@ -3,15 +3,18 @@ import { DEFAULT_CTA_FAQ } from '@/lib/faq';
 import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroSection from '@/components/HeroSection.astro';
-import ServiceCard from '@/components/ServiceCard.astro';
-import TrustSection from '@/components/TrustSection.astro';
-import ProcessSection from '@/components/ProcessSection.astro';
+import CatalogoFichas from '@/components/CatalogoFichas.astro';
+import CatalogoDetalle from '@/components/CatalogoDetalle.astro';
+import ServiciosSeccion from '@/components/ServiciosSeccion.astro';
+import PorQueElegirnos from '@/components/PorQueElegirnos.astro';
+import CoberturaSeccion from '@/components/CoberturaSeccion.astro';
+import ContenidoSeo from '@/components/ContenidoSeo.astro';
+import ProcessSteps from '@/components/ProcessSection.astro';
 import TestimonialsSection from '@/components/TestimonialsSection.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
-import SectionNav from '@/components/SectionNav.astro';
-import { SITE, ZONAS_NAV, WHATSAPP_NUMBER } from '@/lib/config';
+import SectionMenu from '@/components/SectionNav.astro';
 import { getCollection } from 'astro:content';
 
 const blogPosts = (await getCollection('blog', ({ data }: { data: { draft: boolean } }) => !data.draft)).slice(0, 6);
@@ -30,85 +33,47 @@ const serviciosHome = [
 ];
 
 const servImg: Record<string,string> = {
-  "/servicios/seguridad-conciertos-festivales": "/img/eventos/seguridad-conciertos-festivales",
-  "/servicios/seguridad-eventos-corporativos":  "/img/eventos/seguridad-eventos-corporativos",
-  "/servicios/control-acceso-eventos":          "/img/eventos/control-acceso-eventos",
-  "/servicios/seguridad-vip":                   "/img/eventos/seguridad-vip-eventos",
-  "/servicios/proteccion-ejecutiva":            "/img/eventos/proteccion-ejecutiva-mexico",
-  "/servicios/seguridad-ferias-exposiciones":   "/img/eventos/seguridad-empresarial-evento",
-  "/servicios/seguridad-eventos-sociales":      "/img/eventos/seguridad-vip-gala",
-  "/servicios/seguridad-eventos-deportivos":    "/img/eventos/seguridad-conciertos-multitud",
-  "/servicios/seguridad-masivos":               "/img/eventos/guardias-seguridad-privada",
-  "/servicios/seguridad-montaje-desmontaje":    "/img/eventos/equipo-seguridad-eventos",
+  "/servicios/seguridad-conciertos-festivales/": "/img/eventos/seguridad-conciertos-multitud",
+  "/servicios/seguridad-eventos-corporativos/":  "/img/eventos/seguridad-eventos-corporativos",
+  "/servicios/control-acceso-eventos/":          "/img/eventos/control-acceso-eventos",
+  "/servicios/seguridad-vip/":                   "/img/eventos/seguridad-vip-eventos",
+  "/servicios/proteccion-ejecutiva/":            "/img/eventos/proteccion-ejecutiva-mexico",
+  "/servicios/seguridad-ferias-exposiciones/":   "/img/eventos/seguridad-empresarial-evento",
+  "/servicios/seguridad-eventos-sociales/":      "/img/eventos/seguridad-vip-gala",
+  "/servicios/seguridad-eventos-deportivos/":    "/img/eventos/seguridad-conciertos-multitud",
+  "/servicios/seguridad-masivos/":               "/img/eventos/guardias-seguridad-privada",
+  "/servicios/seguridad-montaje-desmontaje/":    "/img/eventos/equipo-seguridad-eventos",
 };
+const preguntas = [...DEFAULT_CTA_FAQ, ...[
+  {
+    "q": "¿Qué información conviene preparar para la primera consulta?",
+    "a": "Comparte la fecha, el tipo de celebración, el aforo estimado y el recinto donde se realizará el evento."
+  },
+  {
+    "q": "¿Qué distingue el servicio para un concierto del servicio corporativo?",
+    "a": "En el concierto se contempla el movimiento del público y el acceso al backstage. En el evento corporativo se considera la acreditación de invitados y el protocolo de la empresa."
+  }
+]];
 ---
 
-<BaseLayout
-  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
+<BaseLayout bandaCotizacionEnPie={false}
+  schema={buildFAQSchema(preguntas)}
   title="Empresa de seguridad privada para eventos en México"
-  description="Seguridad privada para conciertos, ferias, bodas y eventos corporativos en México. Cotiza personal para el control de acceso, aforo y resguardo de equipo."
+  description="Seguridad privada para eventos en México. Cotiza guardias para conciertos, festivales y eventos corporativos, con control de acceso y aforo en el recinto."
 >
   <HeroSection />
-  <SectionNav />
-
-  <!-- Servicios destacados -->
-  <section class="py-20 bg-dark" id="servicios">
-    <div class="w-full px-[5%] xl:px-[7%]">
-
-      <!-- Encabezado de dos columnas -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-stretch">
-
-        <!-- Columna izquierda: título -->
-        <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Nuestros servicios</span>
-          <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
-            Seguridad especializada para cada tipo de evento
-          </h2>
-          <p class="text-accent text-base leading-relaxed">
-            10 servicios diseñados para cubrir cualquier necesidad de seguridad, desde una boda íntima hasta un festival con 100,000 asistentes.
-          </p>
-        </div>
-
-        <!-- Columna derecha: párrafos SEO -->
-        <div class="flex flex-col gap-3">
-          <p class="text-accent text-sm leading-relaxed">
-            En <strong class="text-light font-semibold">SEPRIEV</strong> hemos desarrollado a lo largo de 30 años una cartera de servicios de seguridad privada para eventos que cubre desde el control de accesos y la gestión de multitudes hasta la protección ejecutiva VIP y la coordinación con autoridades. Cada servicio está respaldado por <strong class="text-light font-semibold">personal certificado DGSSP y STPS</strong>, protocolos operativos documentados y un historial verificable de más de 500 eventos sin incidentes graves.
-          </p>
-          <p class="text-accent text-sm leading-relaxed">
-            Ya sea un evento social íntimo, una convención corporativa de alto perfil, un concierto masivo o una feria de exposición internacional, nuestros equipos se integran de forma discreta y eficiente al operativo de cada cliente. Diseñamos el <strong class="text-light font-semibold">plan de seguridad específico para cada evento</strong>, ajustando el número de elementos, las posiciones, los protocolos de contingencia y la coordinación institucional según las necesidades reales de cada producción.
-          </p>
-        </div>
-
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {serviciosHome.map((s: any) => (
-          <ServiceCard
-            title={s.title}
-            description={s.description}
-            features={s.features}
-            href={s.href}
-            image={servImg[s.href]}
-            badge={s.badge}
-            featured={s.featured}
-          />
-        ))}
-      </div>
-
-      <div class="text-center mt-10">
-        <a href="/cotizar/" class="inline-flex items-center gap-2 bg-secondary hover:bg-red-700 text-white px-8 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
-          Solicitar Cotización
-        </a>
-      </div>
-
+  <SectionMenu />
+  <CatalogoFichas servicios={serviciosHome} imagenes={servImg} />
+  <CatalogoDetalle />
+  <ServiciosSeccion>
       <!-- Módulo marketing + galería -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-conciertos-festivales" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
-            <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">Popular</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">Popular</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -119,7 +84,7 @@ const servImg: Record<string,string> = {
             SEPRIEV lleva más de 200 eventos musicales operados en México, desde foros íntimos con 500 personas hasta festivales de aforo superior a 80,000 asistentes. Cada operativo arranca con un análisis de riesgo específico para el recinto, el cartel artístico y el perfil de la afición esperada, porque no existe una sola fórmula válida para todos los conciertos. Lo que sí existe es un equipo entrenado para anticipar lo que puede salir mal antes de que ocurra.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -147,7 +112,7 @@ const servImg: Record<string,string> = {
                 Policía Municipal, Protección Civil, Bomberos y servicios médicos de emergencia no son actores externos al operativo: son parte del mismo. SEPRIEV establece antes del evento un canal de radio exclusivo, un puesto de mando unificado y un protocolo de escalamiento con roles definidos para cada institución. Cuando ocurre un incidente simultáneo en dos sectores del recinto, la respuesta coordinada ya está ensayada y no depende de decisiones improvisadas.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-conciertos-festivales/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -160,10 +125,10 @@ const servImg: Record<string,string> = {
         </div>
 
         <!-- Columna derecha: galería 1 grande + 2 pequeñas -->
-        <div class="flex flex-col gap-4">
+        <div class="galeria-servicio flex flex-col gap-4">
 
           <!-- Imagen grande -->
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/seguridad-conciertos-festivales-640.avif 640w, /img/eventos/seguridad-conciertos-festivales-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/seguridad-conciertos-festivales-640.jpg 640w, /img/eventos/seguridad-conciertos-festivales-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -173,13 +138,13 @@ const servImg: Record<string,string> = {
 
           <!-- Dos imágenes pequeñas -->
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/seguridad-conciertos-multitud-640.avif" />
                 <img src="/img/eventos/seguridad-conciertos-multitud-640.jpg" alt="Conciertos y Festivales — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/personal-seguridad-evento-640.avif" />
                 <img src="/img/eventos/personal-seguridad-evento-640.jpg" alt="Conciertos y Festivales — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -191,12 +156,12 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Corporativos -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-eventos-corporativos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -207,7 +172,7 @@ const servImg: Record<string,string> = {
             Las convenciones, los lanzamientos de producto y las cenas de gala corporativas exigen un tipo de seguridad que muchas empresas nunca verán en operación, porque está diseñada para no verse. SEPRIEV despliega en eventos corporativos a través de México personal bilingüe formado en protocolo empresarial, capaz de moverse entre directivos y delegaciones internacionales sin generar fricciones ni llamar la atención. El objetivo es que la seguridad sea parte del ambiente, no un elemento que lo rompe.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -235,7 +200,7 @@ const servImg: Record<string,string> = {
                 Antes de cada evento corporativo, todo el personal firma un acuerdo de no divulgación que cubre información estratégica, identidades de asistentes, acuerdos comerciales observados durante el operativo y cualquier detalle de la logística interna del cliente. Este estándar no es opcional ni reservado para clientes de alto perfil: aplica en cada asignación corporativa de SEPRIEV, porque la confidencialidad es parte del servicio, no un plus negociable.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-eventos-corporativos/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -248,10 +213,10 @@ const servImg: Record<string,string> = {
         </div>
 
         <!-- Columna derecha: galería 1 grande + 2 pequeñas -->
-        <div class="flex flex-col gap-4">
+        <div class="galeria-servicio flex flex-col gap-4">
 
           <!-- Imagen grande -->
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/seguridad-eventos-corporativos-640.avif 640w, /img/eventos/seguridad-eventos-corporativos-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/seguridad-eventos-corporativos-640.jpg 640w, /img/eventos/seguridad-eventos-corporativos-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -261,13 +226,13 @@ const servImg: Record<string,string> = {
 
           <!-- Dos imágenes pequeñas -->
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/seguridad-empresarial-evento-640.avif" />
                 <img src="/img/eventos/seguridad-empresarial-evento-640.jpg" alt="Eventos Corporativos — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/equipo-seguridad-eventos-640.avif" />
                 <img src="/img/eventos/equipo-seguridad-eventos-640.jpg" alt="Eventos Corporativos — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -279,24 +244,24 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Control de Acceso -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="control-acceso-eventos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
-            <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">Esencial</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">Esencial</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
-            Control de acceso y acreditación de asistentes
+            Control de acceso y aforo en eventos
           </h2>
 
           <p class="text-light/80 text-base leading-relaxed mb-5">
             El punto de acceso es donde se gana o se pierde la seguridad de un evento antes de que empiece. SEPRIEV opera control de acceso en eventos de todo tipo en México con personal entrenado específicamente para este rol, no con elementos reasignados de otras posiciones. Verificamos boletos, detectamos objetos prohibidos, gestionamos el aforo en tiempo real y credencializamos a cada categoría de participante con criterios distintos, porque el acceso de un técnico de producción no puede tratarse igual que el de un asistente general.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -324,7 +289,7 @@ const servImg: Record<string,string> = {
                 El número de personas dentro del recinto se monitorea de forma continua con contadores en cada acceso, reportes periódicos al puesto de mando y alertas cuando se alcanzan los umbrales de capacidad definidos por el organizador y las autoridades. Los accesos se abren y cierran de forma coordinada para distribuir el flujo de ingreso entre distintas puertas, cumpliendo los límites de aforo sin detener masivamente el ingreso en un solo punto.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/control-acceso-eventos/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -337,10 +302,10 @@ const servImg: Record<string,string> = {
         </div>
 
         <!-- Columna derecha: galería 1 grande + 2 pequeñas -->
-        <div class="flex flex-col gap-4">
+        <div class="galeria-servicio flex flex-col gap-4">
 
           <!-- Imagen grande -->
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/control-acceso-eventos-640.avif 640w, /img/eventos/control-acceso-eventos-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/control-acceso-eventos-640.jpg 640w, /img/eventos/control-acceso-eventos-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -350,13 +315,13 @@ const servImg: Record<string,string> = {
 
           <!-- Dos imágenes pequeñas -->
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/control-acceso-credenciales-640.avif" />
                 <img src="/img/eventos/control-acceso-credenciales-640.jpg" alt="Control de Acceso — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/personal-seguridad-evento-640.avif" />
                 <img src="/img/eventos/personal-seguridad-evento-640.jpg" alt="Control de Acceso — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -368,12 +333,12 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Seguridad VIP -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-vip" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <!-- Columna izquierda: servicio destacado -->
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -384,7 +349,7 @@ const servImg: Record<string,string> = {
             Cuando se trata de proteger a una celebridad, un artista internacional o un ejecutivo de alto perfil, la exigencia no es solo técnica: es de criterio, discreción y capacidad de leer el entorno antes de que surja cualquier amenaza. SEPRIEV forma a sus escoltas en protección personal certificada y los despliega en eventos y traslados en México con protocolos probados en entornos de alfombra roja, backstage y espacios públicos de alta exposición. La seguridad del protegido no se negocia; su privacidad tampoco.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -412,7 +377,7 @@ const servImg: Record<string,string> = {
                 La operación anti-paparazzi comienza en los accesos, no cuando la situación ya se salió de control. SEPRIEV coordina con el management o representación del artista o ejecutivo para alinear el operativo con sus necesidades reales de exposición: hay protegidos que pueden saludar al público y hay otros cuya ubicación no puede trascender. El equipo de SEPRIEV distingue entre ambos casos y actúa en consecuencia, sin improvisar en caliente.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-vip/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -425,10 +390,10 @@ const servImg: Record<string,string> = {
         </div>
 
         <!-- Columna derecha: galería 1 grande + 2 pequeñas -->
-        <div class="flex flex-col gap-4">
+        <div class="galeria-servicio flex flex-col gap-4">
 
           <!-- Imagen grande -->
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/seguridad-vip-eventos-640.avif 640w, /img/eventos/seguridad-vip-eventos-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/seguridad-vip-eventos-640.jpg 640w, /img/eventos/seguridad-vip-eventos-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -438,13 +403,13 @@ const servImg: Record<string,string> = {
 
           <!-- Dos imágenes pequeñas -->
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/proteccion-vip-invitados-640.avif" />
                 <img src="/img/eventos/proteccion-vip-invitados-640.jpg" alt="Seguridad VIP — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/seguridad-vip-gala-640.avif" />
                 <img src="/img/eventos/seguridad-vip-gala-640.jpg" alt="Seguridad VIP — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -456,11 +421,11 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Protección Ejecutiva -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="proteccion-ejecutiva" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -471,7 +436,7 @@ const servImg: Record<string,string> = {
             En el entorno empresarial de México, la exposición pública de un directivo puede convertirse en un factor de riesgo concreto, no solo percibido. SEPRIEV diseña esquemas de protección ejecutiva que cubren la vida cotidiana del cliente: sus desplazamientos, su oficina, sus eventos y su domicilio, con el menor impacto posible en su rutina y sin que su equipo de trabajo perciba la operación como una carga logística adicional. El análisis de riesgo precede siempre al despliegue del equipo.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -499,7 +464,7 @@ const servImg: Record<string,string> = {
                 Cada traslado del ejecutivo se planifica con rutas verificadas, identificación previa de puntos de riesgo y alternativas de evacuación disponibles. Los choferes están certificados en conducción evasiva y mantienen comunicación cifrada con el puesto de mando durante el recorrido. Ante cualquier señal de interceptación o emergencia en ruta, el protocolo de respuesta inmediata ya está activado: no hay tiempo para improvisar cuando un ejecutivo está en movimiento.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/proteccion-ejecutiva/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -511,8 +476,8 @@ const servImg: Record<string,string> = {
           </div>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+        <div class="galeria-servicio flex flex-col gap-4">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/proteccion-ejecutiva-mexico-640.avif 640w, /img/eventos/proteccion-ejecutiva-mexico-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/proteccion-ejecutiva-mexico-640.jpg 640w, /img/eventos/proteccion-ejecutiva-mexico-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -520,13 +485,13 @@ const servImg: Record<string,string> = {
             </picture>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/seguridad-eventos-corporativos-640.avif" />
                 <img src="/img/eventos/seguridad-eventos-corporativos-640.jpg" alt="Protección Ejecutiva — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/guardias-seguridad-privada-640.avif" />
                 <img src="/img/eventos/guardias-seguridad-privada-640.jpg" alt="Protección Ejecutiva — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -537,11 +502,11 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Ferias y Exposiciones -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-ferias-exposiciones" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -552,7 +517,7 @@ const servImg: Record<string,string> = {
             Una feria de exposición tiene una complejidad de seguridad que pocas empresas están preparadas para gestionar: decenas de expositores con activos de valor distintos, flujos de visitantes que cambian por hora y un recinto que permanece habilitado varios días seguidos, incluidas las noches. SEPRIEV opera seguridad para ferias y exposiciones en México con un modelo de cobertura por zonas que se adapta al programa de cada jornada, no con un esquema genérico que ignora la dinámica real del recinto.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -580,7 +545,7 @@ const servImg: Record<string,string> = {
                 El protocolo de protección de activos en ferias incluye rondas periódicas verificadas con registro de hora, identificación de cada pieza de alto valor al inicio de la jornada y comunicación directa con el expositor cuando se detecta cualquier anomalía, por menor que parezca. Ante un intento de sustracción o daño, el equipo de SEPRIEV activa la respuesta sin esperar instrucciones del coordinador del recinto, porque cada segundo cuenta.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-ferias-exposiciones/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -592,8 +557,8 @@ const servImg: Record<string,string> = {
           </div>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+        <div class="galeria-servicio flex flex-col gap-4">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/seguridad-empresarial-evento-640.avif 640w, /img/eventos/seguridad-empresarial-evento-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/seguridad-empresarial-evento-640.jpg 640w, /img/eventos/seguridad-empresarial-evento-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -601,13 +566,13 @@ const servImg: Record<string,string> = {
             </picture>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/control-acceso-eventos-640.avif" />
                 <img src="/img/eventos/control-acceso-eventos-640.jpg" alt="Ferias y Exposiciones — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/equipo-seguridad-eventos-640.avif" />
                 <img src="/img/eventos/equipo-seguridad-eventos-640.jpg" alt="Ferias y Exposiciones — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -618,11 +583,11 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Sociales -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-eventos-sociales" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -633,7 +598,7 @@ const servImg: Record<string,string> = {
             Una boda, unos XV años o una fiesta privada no necesitan la misma seguridad que un festival, pero sí necesitan la misma profesionalidad en quien la ejecuta. SEPRIEV ofrece seguridad para eventos sociales en México con personal que sabe moverse en un salón de gala sin que los invitados lo identifiquen como un elemento de seguridad, y que sabe resolver un incidente sin convertirlo en el tema de conversación de la noche. La mayor amenaza en un evento social es que la seguridad arruine el ambiente.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -661,7 +626,7 @@ const servImg: Record<string,string> = {
                 Cuando surge una situación entre invitados, la primera prioridad es que los demás no se percaten de que algo ocurre. El equipo de SEPRIEV interviene con comunicación directa y sin escalar el tono, coordina con el organizador del evento en tiempo real y resuelve la incidencia antes de que trascienda al resto de los asistentes. El registro del incidente se entrega al cliente al finalizar el evento, con todos los detalles que el organizador necesita saber.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-eventos-sociales/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -673,8 +638,8 @@ const servImg: Record<string,string> = {
           </div>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+        <div class="galeria-servicio flex flex-col gap-4">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/seguridad-vip-gala-640.avif 640w, /img/eventos/seguridad-vip-gala-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/seguridad-vip-gala-640.jpg 640w, /img/eventos/seguridad-vip-gala-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -682,13 +647,13 @@ const servImg: Record<string,string> = {
             </picture>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/proteccion-vip-invitados-640.avif" />
                 <img src="/img/eventos/proteccion-vip-invitados-640.jpg" alt="Eventos Sociales — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/personal-seguridad-evento-640.avif" />
                 <img src="/img/eventos/personal-seguridad-evento-640.jpg" alt="Eventos Sociales — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -699,11 +664,11 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Deportivos -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-eventos-deportivos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -714,7 +679,7 @@ const servImg: Record<string,string> = {
             Un partido de fútbol, una pelea de box o una competencia de atletismo generan dinámicas de seguridad que no tienen equivalente en ningún otro tipo de evento: aficiones con rivalidades históricas, atletas que requieren protección personal y recintos con capacidades que hacen del control de acceso un reto logístico por sí solo. SEPRIEV lleva años operando seguridad para eventos deportivos en México con un modelo que integra gestión de barras, protección VIP y alineación con los protocolos de cada federación en un solo operativo sin costuras.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -742,7 +707,7 @@ const servImg: Record<string,string> = {
                 Cada federación o liga, sea la FMF, la FIBA, la CONADE o cualquier organismo rector del deporte en cuestión, tiene requisitos de seguridad específicos que el organizador está obligado a cumplir. SEPRIEV conoce estos marcos normativos, coordina con los delegados de seguridad de cada organismo antes del evento y documenta el operativo según los estándares exigidos. El incumplimiento de un protocolo federativo puede costar la sede de un evento futuro: no es un riesgo que valga la pena correr.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-eventos-deportivos/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -754,8 +719,8 @@ const servImg: Record<string,string> = {
           </div>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+        <div class="galeria-servicio flex flex-col gap-4">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/seguridad-conciertos-multitud-640.avif 640w, /img/eventos/seguridad-conciertos-multitud-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/seguridad-conciertos-multitud-640.jpg 640w, /img/eventos/seguridad-conciertos-multitud-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -763,13 +728,13 @@ const servImg: Record<string,string> = {
             </picture>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
-                <source type="image/avif" srcset="/img/eventos/seguridad-conciertos-festivales-640.avif" />
-                <img src="/img/eventos/seguridad-conciertos-festivales-640.jpg" alt="Eventos Deportivos — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
+                <source type="image/avif" srcset="/img/eventos/personal-seguridad-evento-640.avif" />
+                <img src="/img/eventos/personal-seguridad-evento-640.jpg" alt="Eventos Deportivos — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/guardias-seguridad-privada-640.avif" />
                 <img src="/img/eventos/guardias-seguridad-privada-640.jpg" alt="Eventos Deportivos — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -780,12 +745,12 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Eventos Masivos -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-secondary/30">
+      <div id="seguridad-masivos" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-secondary/30">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
-            <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">Destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">Destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -796,7 +761,7 @@ const servImg: Record<string,string> = {
             Por encima de los 10,000 asistentes, la seguridad privada deja de ser una cuestión de personal suficiente y se convierte en un problema de inteligencia operativa en tiempo real. SEPRIEV diseña y ejecuta operativos de seguridad para eventos masivos en México, incluidos festivales multitudinarios, concentraciones y conciertos estadio, con tecnología de vigilancia aérea, centro de comando propio y coordinación institucional de alto nivel desde antes de que el primer asistente llegue al recinto. A esta escala, lo que no se planea no se controla.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -824,7 +789,7 @@ const servImg: Record<string,string> = {
                 El plan de contingencia de SEPRIEV para eventos masivos no es un documento de escritorio: es el resultado de un trabajo de campo con el recinto, el organizador y las autoridades locales. Cubre emergencias médicas masivas, cortes de energía, incidentes climáticos y situaciones de seguridad pública, con rutas de evacuación validadas, roles asignados para cada miembro del equipo en cada escenario y un protocolo de comunicación con medios para que la información fluya de forma ordenada y no genere pánico adicional.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-masivos/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -836,8 +801,8 @@ const servImg: Record<string,string> = {
           </div>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+        <div class="galeria-servicio flex flex-col gap-4">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/centro-control-seguridad-640.avif 640w, /img/eventos/centro-control-seguridad-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/centro-control-seguridad-640.jpg 640w, /img/eventos/centro-control-seguridad-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -845,13 +810,13 @@ const servImg: Record<string,string> = {
             </picture>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/centro-monitoreo-cctv-eventos-640.avif" />
                 <img src="/img/eventos/centro-monitoreo-cctv-eventos-640.jpg" alt="Eventos Masivos — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/monitoreo-camaras-evento-640.avif" />
                 <img src="/img/eventos/monitoreo-camaras-evento-640.jpg" alt="Eventos Masivos — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -862,11 +827,11 @@ const servImg: Record<string,string> = {
       </div>
 
       <!-- Módulo Montaje y Desmontaje -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t border-white/8">
+      <div id="seguridad-montaje-desmontaje" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mt-6 pt-5 border-t border-white/8">
 
         <div class="flex flex-col h-full">
           <div class="flex items-center gap-3 mb-2">
-            <span class="text-secondary text-xs font-bold uppercase tracking-widest">Servicio destacado</span>
+            <span class="text-secondary text-sm font-bold uppercase tracking-widest">Servicio destacado</span>
           </div>
           <div class="w-8 h-0.5 bg-secondary mb-3"></div>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-4">
@@ -877,7 +842,7 @@ const servImg: Record<string,string> = {
             Mientras el público solo ve el evento, SEPRIEV trabaja desde antes del primer camión de producción hasta que el último técnico abandona el recinto. Las fases de montaje y desmontaje en México concentran la mayor parte de los robos de equipo, las filtraciones de personal no autorizado y los accidentes evitables de cualquier producción, precisamente porque son las horas en que la atención del organizador está dividida entre decenas de frentes. Este servicio cubre el ciclo completo del evento, no solo las horas de función.
           </p>
 
-          <ul class="flex flex-col gap-5 mb-6">
+          <details class="detalle-servicio"><summary>Características del servicio</summary><ul class="grid sm:grid-cols-2 gap-4 mt-3">
             <li class="flex flex-col gap-1.5">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
@@ -905,7 +870,7 @@ const servImg: Record<string,string> = {
                 La zonificación del recinto durante el montaje divide el espacio en áreas con niveles de acceso distintos: escenario, zona técnica, camerinos, área de carga y descarga y perímetro general. Cada zona tiene personal de SEPRIEV asignado con criterios de acceso específicos para ese punto, lo que impide que un proveedor de catering ingrese al área técnica o que un montador de escenografía circule por los camerinos del artista. La restricción es por zona y por rol, no por turno: quien no tiene función en un área no tiene acceso a ella, sin negociación posible.
               </p>
             </li>
-          </ul>
+          </ul></details>
 
           <div class="flex flex-col sm:flex-row gap-4 mt-auto">
             <a href="/servicios/seguridad-montaje-desmontaje/" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-red-700 text-white px-7 py-3 text-sm font-bold uppercase tracking-wide transition-colors">
@@ -917,8 +882,8 @@ const servImg: Record<string,string> = {
           </div>
         </div>
 
-        <div class="flex flex-col gap-4">
-          <div class="relative w-full aspect-[16/9] overflow-hidden bg-primary">
+        <div class="galeria-servicio flex flex-col gap-4">
+          <div class="relative w-full h-28 lg:h-36 overflow-hidden bg-primary">
             <picture>
               <source type="image/avif" srcset="/img/eventos/equipo-seguridad-eventos-640.avif 640w, /img/eventos/equipo-seguridad-eventos-1200.avif 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
               <source type="image/jpeg" srcset="/img/eventos/equipo-seguridad-eventos-640.jpg 640w, /img/eventos/equipo-seguridad-eventos-1200.jpg 1200w" sizes="(max-width: 1024px) 100vw, 600px" />
@@ -926,13 +891,13 @@ const servImg: Record<string,string> = {
             </picture>
           </div>
           <div class="grid grid-cols-2 gap-4">
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/seguridad-empresarial-evento-640.avif" />
                 <img src="/img/eventos/seguridad-empresarial-evento-640.jpg" alt="Montaje y Desmontaje — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
               </picture>
             </div>
-            <div class="relative w-full aspect-[4/3] overflow-hidden bg-primary">
+            <div class="relative w-full h-20 overflow-hidden bg-primary">
               <picture>
                 <source type="image/avif" srcset="/img/eventos/guardias-seguridad-privada-640.avif" />
                 <img src="/img/eventos/guardias-seguridad-privada-640.jpg" alt="Montaje y Desmontaje — SEPRIEV" class="w-full h-full object-cover" loading="lazy" decoding="async" width="640" height="480" />
@@ -941,57 +906,16 @@ const servImg: Record<string,string> = {
           </div>
         </div>
       </div>
-
-    </div>
-  </section>
-
-
-  <ProcessSection />
-
-  <!-- Cobertura -->
-  <section class="py-20 bg-dark border-t border-white/8">
-    <div class="w-full px-[5%] xl:px-[7%]">
-
-      <!-- Header dos columnas -->
-      <SectionHeader
-        eyebrow="Cobertura nacional"
-        titulo="Cobertura de seguridad para eventos en México"
-        lead="Personal certificado y equipos propios en las principales ciudades del país, sin subcontratar."
-        parrafos={[
-          "SEPRIEV cuenta con personal certificado y equipos propios en las principales ciudades del país. Operamos con elementos locales que conocen cada recinto, cada autoridad y cada protocolo regional — sin subcontratar, sin improvisar.",
-          "Si tu evento es en Ciudad de México, Guadalajara, Monterrey, Puebla, Cancún o cualquier otro destino, SEPRIEV puede desplegar el operativo completo con anticipación suficiente para un diagnóstico de seguridad en sitio.",
-        ]}
-      />
-
-      <!-- Cards de ciudades -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-        {ZONAS_NAV.map((z: {slug: string; nombre: string}) => (
-          <a
-            href={`/zonas/${z.slug}/`}
-            class="flex flex-col items-center gap-3 px-4 py-6 bg-primary border border-white/8 text-center"
-          >
-            <div class="w-10 h-10 flex items-center justify-center border border-white/10 bg-dark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-secondary/60" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div class="flex flex-col gap-0.5">
-              <span class="text-light font-bold text-sm leading-tight">{z.nombre}</span>
-              <span class="text-white/30 text-[10px] font-semibold uppercase tracking-widest">Ver zona</span>
-            </div>
-          </a>
-        ))}
-      </div>
-
-    </div>
-  </section>
-
+  </ServiciosSeccion>
+  <PorQueElegirnos />
   <TestimonialsSection />
+  <ProcessSteps />
+  <CoberturaSeccion />
+  <ContenidoSeo />
 
   <!-- Blog reciente -->
   {blogPosts.length > 0 && (
-    <section class="py-20 bg-dark">
+    <section class="py-10 sm:py-20 bg-dark">
       <div class="w-full px-[5%] xl:px-[7%]">
         <SectionHeader
           eyebrow="Conocimiento"
@@ -1003,14 +927,14 @@ const servImg: Record<string,string> = {
           ]}
         />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="reticula">
           {blogPosts.map((post: any) => (
             <BlogCard
               titulo={post.data.title}
               descripcion={post.data.description}
               slug={post.id}
               categoria={post.data.categoria}
-              imagen={post.data.imagen}
+              imagen={post.data.imagen === "/img/eventos/seguridad-conciertos-festivales" ? "/img/eventos/seguridad-conciertos-multitud" : post.data.imagen}
               readTime={post.data.readTime}
             />
           ))}
@@ -1028,5 +952,5 @@ const servImg: Record<string,string> = {
     </section>
   )}
 
-  <CTABanner />
+  <CTABanner faq={preguntas} />
 </BaseLayout>

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -17,7 +16,7 @@ const titulo = 'Backstage Seguro para Conciertos y Festivales';
 const descripcion = 'Servicio especializado de seguridad de backstage para conciertos y festivales en México: credencialización por niveles, control de accesos a camerinos, plataformas técnicas y zonas de producción, verificación continua de proveedores y protección de artistas y staff. Parte del operativo de seguridad para conciertos y festivales de SEPRIEV.';
 
 const metaTitle = 'Backstage seguro para conciertos y festivales';
-const metaDescription = 'Protege el backstage de conciertos y festivales con acceso por niveles, perímetro técnico vigilado y cobertura para el talento.';
+const metaDescription = 'Protege el backstage de conciertos y festivales con acceso por niveles, perímetro técnico vigilado y cobertura para el talento desde el montaje del evento.';
 
 const canonical = `${SITE}/servicios/${parent.slug}/${slug}/`;
 
@@ -138,17 +137,17 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
-
-  <Breadcrumb items={[
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[
     { label: 'Servicios', href: '/servicios/' },
     { label: 'Conciertos y Festivales', href: '/servicios/seguridad-conciertos-festivales/' },
     { label: 'Backstage seguro' },
-  ]} />
+  ]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+
 
   <PageHero
     eyebrow="Conciertos y Festivales — Backstage Seguro"
-    titulo="Backstage Seguro"
+    titulo="Backstage seguro"
     subtitulo="El backstage es la zona de mayor valor y mayor riesgo de un concierto. Lo gestionamos como un recinto dentro del recinto: acceso por niveles, perímetro técnico vigilado y protección del talento."
   >
     <Fragment slot="right">
@@ -179,7 +178,7 @@ const relacionados = [
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo aseguramos el backstage</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo aseguramos el backstage</span>
           <h2 id="servicio-h" class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
             Que solo entre quien debe, cuando debe y a donde debe
           </h2>
@@ -201,9 +200,9 @@ const relacionados = [
         <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t ${m.featured ? 'border-secondary/30' : 'border-white/8'}`}>
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -263,7 +262,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Qué protegemos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Qué protegemos</span>
           <h2 id="tipos-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Zonas del backstage que protegemos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -292,7 +291,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 id="porque-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">¿Por qué SEPRIEV para tu backstage?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -327,10 +326,10 @@ const relacionados = [
       "El proceso arranca con el diseño del esquema de credencialización junto al organizador y la producción, y no termina hasta que el último integrante del staff abandona la zona técnica.",
     ]}
     pasos={[
-      { num: "01", titulo: "Esquema de credenciales", desc: "Definimos con el organizador y la producción los niveles de acceso (artista, staff, prensa, proveedor) y el diseño de pulseras o gafetes por zona, antes del día del evento." },
-      { num: "02", titulo: "Zonificación y filtros", desc: "Establecemos los filtros de acceso a camerinos, plataformas técnicas, foso y área de producción, con personal asignado a cada punto según el nivel de acceso que controla." },
-      { num: "03", titulo: "Operación y verificación", desc: "Durante soundcheck y show verificamos credenciales en cada acceso —no solo al inicio—, gestionamos prensa y acompañantes y protegemos los movimientos del artista." },
-      { num: "04", titulo: "Cierre y entrega", desc: "Al finalizar controlamos la salida del talento y del staff, coordinamos con la custodia de desmontaje y entregamos un reporte de accesos e incidencias de la zona." },
+      { titulo: "Esquema de credenciales", desc: "Definimos con el organizador y la producción los niveles de acceso (artista, staff, prensa, proveedor) y el diseño de pulseras o gafetes por zona, antes del día del evento." },
+      { titulo: "Zonificación y filtros", desc: "Establecemos los filtros de acceso a camerinos, plataformas técnicas, foso y área de producción, con personal asignado a cada punto según el nivel de acceso que controla." },
+      { titulo: "Operación y verificación", desc: "Durante soundcheck y show verificamos credenciales en cada acceso —no solo al inicio—, gestionamos prensa y acompañantes y protegemos los movimientos del artista." },
+      { titulo: "Cierre y entrega", desc: "Al finalizar controlamos la salida del talento y del staff, coordinamos con la custodia de desmontaje y entregamos un reporte de accesos e incidencias de la zona." },
     ]}
   />
 
@@ -339,7 +338,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
           <h2 id="otros-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Servicios y subcategorías relacionadas</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -349,7 +348,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

@@ -1,12 +1,11 @@
 ---
-import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { preguntasDePagina } from '@/lib/faq';
 import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
-import { ZONAS_NAV, WHATSAPP_NUMBER } from '@/lib/config';
+import { WHATSAPP_NUMBER } from '@/lib/config';
 
 const zonaData = [
   { slug: "cdmx", nombre: "Ciudad de México", desc: "Cobertura completa en las 16 alcaldías. Foro Sol, Centro Citibanamex, Auditorio Nacional y más.", eventos: "300+", icon: "🏛️" },
@@ -38,18 +37,19 @@ const navItems = [
     href: "/zonas/cancun/",
   },
 ];
+const preguntas = preguntasDePagina(Astro.url.pathname);
 ---
 
-<BaseLayout
-  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
+<BaseLayout bandaCotizacionEnPie={false}
+  schema={buildFAQSchema(preguntas)}
+  crumbs={[{ label: 'Zonas' }]}
   title="Seguridad para eventos en toda la República Mexicana"
-  description="Seguridad para eventos con equipos locales en CDMX, Guadalajara, Monterrey, Puebla y Cancún, respaldados por Licencia DGSSP federal."
+  description="Seguridad para eventos con equipos locales en CDMX, Guadalajara, Monterrey, Puebla y Cancún, respaldados por Licencia DGSSP federal para operar en México."
 >
-  <Breadcrumb items={[{ label: 'Zonas' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Cobertura nacional"
-    titulo="Operamos en Toda la República Mexicana"
+    titulo="Operamos en toda la República Mexicana"
     subtitulo="Más de 500 eventos protegidos. Personal local certificado en 5 ciudades principales. Licencia DGSSP federal para operar en todo el país."
   >
     <Fragment slot="right">
@@ -72,7 +72,7 @@ const navItems = [
             <span class="text-3xl">{z.icon}</span>
             <div>
               <h2 class="text-light font-bold text-lg">{z.nombre}</h2>
-              <span class="text-secondary text-xs font-bold">{z.eventos} eventos</span>
+              <span class="text-secondary text-sm font-bold">{z.eventos} eventos</span>
             </div>
           </div>
           <p class="text-accent text-sm leading-relaxed flex-1 mb-5">{z.desc}</p>
@@ -80,7 +80,7 @@ const navItems = [
             <a href={`/zonas/${z.slug}/`} class="flex-1 bg-secondary hover:bg-red-700 text-white px-4 py-2.5 rounded-lg text-sm font-bold text-center transition-colors">
               {z.nombre}
             </a>
-            <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C+necesito+seguridad+para+un+evento+en+${encodeURIComponent(z.nombre)}`} target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2.5 rounded-lg text-sm font-bold text-center transition-colors">
+            <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C+necesito+seguridad+para+un+evento+en+${encodeURIComponent(z.nombre)}`} target="_blank" rel="noopener nofollow" class="bg-green-700 hover:bg-green-800 text-white px-4 py-2.5 rounded-lg text-sm font-bold text-center transition-colors">
               💬
             </a>
           </div>
@@ -98,5 +98,5 @@ const navItems = [
     </div>
   </div>
 
-  <CTABanner titulo="Seguridad profesional donde lo necesites" subtitulo="CDMX, Guadalajara, Monterrey, Puebla, Cancún y toda la República. Cotización en 24 horas." />
+  <CTABanner faq={preguntas} titulo="Seguridad profesional donde lo necesites" subtitulo="CDMX, Guadalajara, Monterrey, Puebla, Cancún y toda la República. Cotización en 24 horas." />
 </BaseLayout>

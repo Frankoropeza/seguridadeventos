@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -17,7 +16,7 @@ const titulo = 'Discreción Total y Servicio Anti-Paparazzi';
 const descripcion = 'Servicio de discreción total y anti-paparazzi para figuras públicas, celebridades, artistas y ejecutivos de alto perfil en eventos en México: dispositivo de seguridad de bajo perfil, control de prensa y fotógrafos no autorizados, rutas reservadas y accesos privados, burbuja de privacidad, zonas sin cámaras, coordinación con la representación y el equipo de relaciones públicas, y confidencialidad contractual (NDA) con control de filtraciones. Subcategoría del servicio de seguridad VIP de SEPRIEV, bajo licencia DGSSP y certificación STPS.';
 
 const metaTitle = 'Seguridad anti-paparazzi y discreción para VIP';
-const metaDescription = 'Protege la privacidad de figuras públicas con seguridad anti-paparazzi, rutas reservadas, zonas sin cámaras y acuerdos NDA.';
+const metaDescription = 'Protege la privacidad de figuras públicas con seguridad anti-paparazzi, rutas reservadas, zonas sin cámaras y acuerdos NDA durante las actividades del evento.';
 
 const canonical = `${SITE}/servicios/${parent.slug}/${slug}/`;
 
@@ -164,17 +163,17 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
-
-  <Breadcrumb items={[
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[
     { label: 'Servicios', href: '/servicios/' },
     { label: 'Seguridad VIP', href: '/servicios/seguridad-vip/' },
     { label: 'Discreción total' },
-  ]} />
+  ]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+
 
   <PageHero
     eyebrow="Seguridad VIP — Discreción Total"
-    titulo="Discreción Total y Anti-Paparazzi"
+    titulo="Discreción total y anti-paparazzi"
     subtitulo="Para una figura pública, una mala foto o una filtración pueden hacer más daño que un incidente físico. La discreción no se improvisa: se diseña."
   >
     <Fragment slot="right">
@@ -205,7 +204,7 @@ const relacionados = [
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo opera un dispositivo discreto</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo opera un dispositivo discreto</span>
           <h2 id="servicio-h" class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
             Proteger la imagen y la privacidad, no solo la integridad
           </h2>
@@ -227,9 +226,9 @@ const relacionados = [
         <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t ${m.featured ? 'border-secondary/30' : 'border-white/8'}`}>
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -289,7 +288,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Qué incluye</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Qué incluye</span>
           <h2 id="tipos-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Qué incluye la discreción total</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -318,7 +317,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 id="porque-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">¿Por qué SEPRIEV para tu discreción total?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -360,7 +359,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
           <h2 id="otros-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Las 3 subcategorías de Seguridad VIP</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -370,7 +369,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

@@ -113,7 +113,7 @@ function validateClosingTags(content, file, errors) {
   }
 }
 
-function validateProps(content, file, errors, warnings) {
+function validateProps(content, file, errors) {
   for (const [comp, requiredProps] of Object.entries(REQUIRED_PROPS)) {
     // Match opening tag of <Component ...>
     const re = new RegExp(`<${comp}\\b([^/>]*?)(?:/>|>)`, 'gs');
@@ -156,25 +156,21 @@ function main() {
   const componentIdx = buildComponentIndex();
 
   const errors = [];
-  const warnings = [];
 
   for (const f of files) {
     const rel = path.relative(ROOT, f);
     const content = fs.readFileSync(f, 'utf8');
     validateImports(content, rel, componentIdx, errors);
     validateClosingTags(content, rel, errors);
-    validateProps(content, rel, errors, warnings);
+    validateProps(content, rel, errors);
   }
 
-  if (warnings.length) {
-    console.warn('validate-mdx WARNINGS:');
-    warnings.forEach(w => console.warn('  ' + w));
-  }
 
   if (errors.length) {
     console.error(`validate-mdx FAIL: ${errors.length} error(es) en ${files.length} archivo(s)`);
     errors.forEach(e => console.error('  ' + e));
-    process.exit(1);
+    process.exitCode = 1;
+    return;
   }
 
   console.log(`validate-mdx OK: ${files.length} archivos, ${Object.keys(componentIdx).length} componentes mapeados`);

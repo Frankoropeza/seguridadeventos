@@ -1,0 +1,16 @@
+---
+const servicios = [
+  { href: '/servicios/control-acceso-eventos/escaneo-qr-boletos/', label: 'Escaneo de boletos QR' },
+  { href: '/servicios/seguridad-eventos-corporativos/personal-bilingue/', label: 'Personal bilingüe para eventos corporativos' },
+  { href: '/servicios/seguridad-conciertos-festivales/control-de-multitudes/', label: 'Control de multitudes en conciertos' },
+];
+---
+<section class="px-[5%] xl:px-[7%] pb-16">
+  <slot />
+  <h2 class="text-3xl font-black mt-16 mb-6">Servicios adicionales según el tipo de público</h2>
+  <ul class="reticula">
+    {servicios.map(({ href, label }) => (
+      <li><a class="p-5 bg-primary hover:underline font-bold" href={href}>{label}</a></li>
+    ))}
+  </ul>
+</section>

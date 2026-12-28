@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -18,7 +17,7 @@ const descripcion = 'Seguridad privada discreta y profesional para eventos corpo
 
 // SEO meta (limpio, orientado a intención de búsqueda)
 const metaTitle = 'Seguridad para eventos corporativos en México';
-const metaDescription = 'Seguridad discreta para convenciones, lanzamientos, juntas de consejo y galas, integrada al protocolo interno de tu empresa.';
+const metaDescription = 'Seguridad discreta para convenciones, lanzamientos, juntas de consejo y galas, integrada al protocolo interno de tu empresa desde la llegada de los invitados.';
 
 const canonical = `${SITE}/servicios/${slug}/`;
 
@@ -29,6 +28,8 @@ const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola
 
 // FAQ específica de eventos corporativos (ampliada para mejor cobertura de búsqueda)
 const faq = [
+  { q: "¿Con quién se coordina el organizador durante la convención?", a: "En la sesión de planeación se designa un solo interlocutor que coordina al equipo de seguridad y da seguimiento al programa con el área responsable de la empresa." },
+  { q: "¿Puede el equipo orientar a los invitados durante la recepción?", a: "Sí. La atención incluye recibir a los invitados, orientarlos y resolver sus dudas con el trato que pide el protocolo de la empresa." },
   { q: "¿Su personal puede vestir de traje para un evento formal?", a: "Sí. Nuestro personal se adapta al dress code del evento: traje oscuro, camisa y corbata para eventos formales, y vestimenta business casual o uniforme táctico según la zona y el momento del operativo. La instrucción de vestimenta forma parte del briefing previo." },
   { q: "¿Ofrecen personal bilingüe para eventos internacionales?", a: "Sí. Contamos con personal con dominio del inglés para convenciones y eventos con delegaciones internacionales. Podemos asignar agentes bilingües en puntos clave como registro, áreas VIP, recepción y enlace con equipos de seguridad extranjeros." },
   { q: "¿Pueden firmar un acuerdo de confidencialidad (NDA)?", a: "Sí. Todo el personal asignado a eventos corporativos firma un Acuerdo de Confidencialidad (NDA) que cubre identidad de asistentes, contenido de presentaciones, acuerdos comerciales y cualquier información sensible, con instrucciones explícitas sobre fotografía, redes y trato con medios." },
@@ -136,13 +137,13 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Eventos Corporativos' }]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <Breadcrumb items={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Eventos Corporativos' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Eventos Corporativos"
-    titulo="Seguridad para Eventos Corporativos"
+    titulo="Seguridad para eventos corporativos"
     subtitulo="Dispositivos de seguridad discretos para convenciones, lanzamientos, juntas de consejo y galas: protegen a las personas, la información y la reputación de la marca sin interrumpir la experiencia."
   >
     <Fragment slot="right">
@@ -175,7 +176,7 @@ const relacionados = [
       <!-- Encabezado de dos columnas -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo operamos un evento corporativo</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo operamos un evento corporativo</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3" id="servicio-h">
             Seguridad corporativa de alto nivel, sin interrumpir la experiencia
           </h2>
@@ -200,9 +201,9 @@ const relacionados = [
           <!-- Columna izquierda: texto -->
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -266,7 +267,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cobertura por formato</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cobertura por formato</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="tipos-h">Tipos de eventos corporativos que cubrimos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -295,7 +296,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="porque-h">¿Por qué SEPRIEV para tu evento corporativo?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -326,7 +327,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Subcategorías</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Subcategorías</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="subcat-h">Explora cada especialidad corporativa</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -336,7 +337,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reticula">
         <ServiceCard title="Personal Bilingüe" description="Agentes con dominio del inglés y etiqueta corporativa para convenciones internacionales y delegaciones extranjeras." features={["Español / Inglés", "Etiqueta corporativa", "Enlace internacional"]} href="/servicios/seguridad-eventos-corporativos/personal-bilingue/" image={`${IMG}/seguridad-empresarial-evento`} badge="Subcategoría" />
         <ServiceCard title="Dress Code Adaptable" description="Vestimenta del personal a la medida de la imagen del evento, de la etiqueta formal al bajo perfil de civil." features={["Imagen institucional", "Niveles de vestimenta", "Integración discreta"]} href="/servicios/seguridad-eventos-corporativos/dress-code-adaptable/" image={`${IMG}/equipo-seguridad-eventos`} badge="Subcategoría" />
         <ServiceCard title="Confidencialidad (NDA)" description="Acuerdo de no divulgación para todo el personal, con gobernanza de la información y consecuencias reales." features={["NDA estándar", "Need-to-know", "Personal verificado"]} href="/servicios/seguridad-eventos-corporativos/confidencialidad-nda/" image={`${IMG}/seguridad-eventos-corporativos`} badge="Subcategoría" />
@@ -351,7 +352,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="otros-h">Otros servicios para tu evento</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -361,7 +362,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

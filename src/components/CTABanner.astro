@@ -1,5 +1,5 @@
 ---
-import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import ListaPreguntas from './ListaPreguntas.astro';
 import { WHATSAPP_URL, PHONE_PRIMARY, PHONE_DISPLAY } from '@/lib/config';
 import SectionHeader from '@/components/SectionHeader.astro';
 
@@ -8,7 +8,8 @@ export interface Props {
   subtitulo?: string;
   eyebrow?: string;
   parrafos?: string[];
-  faq?: Array<{ q: string; a: string }>;
+  faqHeading?: string;
+  faq: Array<{ q: string; a: string }>;
   // Compatibilidad con llamadas existentes (ya no se renderizan, evitan romper props)
   ctaLabel?: string;
   ctaHref?: string;
@@ -24,7 +25,8 @@ const {
     "Cada evento tiene riesgos distintos y una cotización seria empieza por entenderlos. Cuéntanos el tipo de evento, el aforo y el recinto, y te enviamos una propuesta con el número de elementos recomendado, el plan operativo y el desglose de costos en menos de 24 horas.",
     "Trabajar con SEPRIEV significa personal certificado DGSSP y STPS, protocolos documentados y coordinación con Protección Civil y autoridades locales. Más de 500 eventos protegidos sin incidentes graves respaldan cada propuesta, sin compromiso de contratación.",
   ],
-  faq = DEFAULT_CTA_FAQ,
+  faqHeading = "Preguntas sobre la contratación de seguridad",
+  faq,
 } = Astro.props;
 
 const waDirecto = WHATSAPP_URL("Hola%2C+quiero+cotizar+seguridad+para+mi+evento");
@@ -65,28 +67,14 @@ const inputBase =
 
       <!-- Columna 1: Preguntas frecuentes -->
       <div>
-        <h3 class="text-light font-black text-xl sm:text-2xl mb-6 flex items-center gap-2.5">
+        <h2 class="text-light font-black text-xl sm:text-2xl mb-6 flex items-center gap-2.5">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
           </svg>
-          Preguntas sobre la contratación de seguridad
-        </h3>
+          {faqHeading}
+        </h2>
 
-        <div class="space-y-3 sm:space-y-4">
-          {faq.map((item) => (
-            <details class="cta-faq bg-primary border border-primary-light rounded-xl overflow-hidden">
-              <summary class="cta-faq-summary list-none flex justify-between items-center gap-4 px-5 sm:px-6 py-4 text-light font-semibold text-sm sm:text-[15px] cursor-pointer hover:text-secondary transition-colors">
-                <span>{item.q}</span>
-                <svg class="cta-faq-icon w-5 h-5 flex-shrink-0 text-secondary transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6"/>
-                </svg>
-              </summary>
-              <div class="px-5 sm:px-6 pb-5 -mt-1">
-                <p class="text-accent text-sm leading-relaxed">{item.a}</p>
-              </div>
-            </details>
-          ))}
-        </div>
+        <ListaPreguntas faq={faq} />
 
         <!-- Contacto directo -->
         <div class="mt-6 rounded-xl border border-primary-light bg-primary/50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -95,15 +83,15 @@ const inputBase =
             <a
               href={waDirecto}
               target="_blank"
-              rel="noopener"
-              class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              rel="noopener nofollow"
+              class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
               </svg>
               WhatsApp
             </a>
-            <a
+            <a rel="noopener nofollow"
               href={telHref}
               class="inline-flex items-center justify-center gap-2 border border-primary-light hover:border-secondary text-light px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors"
             >
@@ -118,25 +106,25 @@ const inputBase =
 
       <!-- Columna 2: Formulario -->
       <div class="bg-primary border border-primary-light rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/30">
-        <h3 class="text-light font-black text-xl sm:text-2xl mb-1.5">Solicita tu cotización</h3>
+        <h2 class="text-light font-black text-xl sm:text-2xl mb-1.5">Solicita tu cotización</h2>
         <p class="text-accent text-sm mb-6">Cuéntanos de tu evento y recibe una propuesta a la medida.</p>
 
         <form data-wa-quote data-wa-base={WA_BASE} class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="cta-nombre" class="block text-light text-sm font-semibold mb-1.5">Nombre completo *</label>
-              <input type="text" id="cta-nombre" name="nombre" required class={inputBase + " placeholder:text-accent/50"} placeholder="Tu nombre" />
+              <input type="text" id="cta-nombre" name="nombre" required class={inputBase + " placeholder:text-slate-300"} placeholder="Tu nombre" />
             </div>
             <div>
               <label for="cta-telefono" class="block text-light text-sm font-semibold mb-1.5">Teléfono / WhatsApp *</label>
-              <input type="tel" id="cta-telefono" name="telefono" required class={inputBase + " placeholder:text-accent/50"} placeholder="55 1234 5678" />
+              <input type="tel" id="cta-telefono" name="telefono" required class={inputBase + " placeholder:text-slate-300"} placeholder="55 1234 5678" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="cta-email" class="block text-light text-sm font-semibold mb-1.5">Email</label>
-              <input type="email" id="cta-email" name="email" class={inputBase + " placeholder:text-accent/50"} placeholder="tu@email.com" />
+              <input type="email" id="cta-email" name="email" class={inputBase + " placeholder:text-slate-300"} placeholder="tu@email.com" />
             </div>
             <div>
               <label for="cta-tipo" class="block text-light text-sm font-semibold mb-1.5">Tipo de evento *</label>
@@ -183,7 +171,7 @@ const inputBase =
 
           <div>
             <label for="cta-detalles" class="block text-light text-sm font-semibold mb-1.5">Detalles del evento</label>
-            <textarea id="cta-detalles" name="detalles" rows="3" class={inputBase + " placeholder:text-accent/50 resize-none"} placeholder="Fecha, venue, servicios requeridos..."></textarea>
+            <textarea id="cta-detalles" name="detalles" rows="3" class={inputBase + " placeholder:text-slate-300 resize-none"} placeholder="Fecha, venue, servicios requeridos..."></textarea>
           </div>
 
           <button
@@ -196,7 +184,7 @@ const inputBase =
             Solicitud de cotización por WhatsApp
           </button>
 
-          <p class="text-accent text-xs text-center leading-relaxed">
+          <p class="text-accent text-sm text-center leading-relaxed">
             Al enviar se abrirá WhatsApp con tus datos. Aceptas nuestro
             <a href="/aviso-de-privacidad/" class="text-secondary hover:underline">aviso de privacidad</a>. Respuesta en menos de 24 horas.
           </p>
@@ -207,11 +195,7 @@ const inputBase =
   </div>
 </section>
 
-<style>
-  .cta-faq > summary { list-style: none; }
-  .cta-faq > summary::-webkit-details-marker { display: none; }
-  .cta-faq[open] .cta-faq-icon { transform: rotate(180deg); }
-</style>
+
 
 <script>
   // COD-05: script procesado (sale a /_astro/); WA_BASE viaja en data-wa-base del form.

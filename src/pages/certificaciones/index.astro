@@ -1,9 +1,8 @@
 ---
-import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { preguntasDePagina } from '@/lib/faq';
 import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 
@@ -29,18 +28,19 @@ const navItems = [
     href: "/cotizar/",
   },
 ];
+const preguntas = preguntasDePagina(Astro.url.pathname);
 ---
 
-<BaseLayout
-  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
+<BaseLayout bandaCotizacionEnPie={false}
+  schema={buildFAQSchema(preguntas)}
+  crumbs={[{ label: 'Certificaciones' }]}
   title="Certificaciones y licencias para seguridad privada"
-  description="Consulta las certificaciones y licencias que respaldan el servicio de seguridad privada, incluida la Licencia DGSSP federal vigente."
+  description="Consulta las certificaciones y licencias que respaldan el servicio de seguridad privada, incluida la Licencia DGSSP federal vigente y la formación del personal."
 >
-  <Breadcrumb items={[{ label: 'Certificaciones' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Respaldo oficial"
-    titulo="Certificaciones y Licencias Verificables"
+    titulo="Certificaciones y licencias verificables"
     subtitulo="Operamos con todas las autorizaciones federales y locales. Cada certificación es verificable ante la autoridad correspondiente."
   >
     <Fragment slot="right">
@@ -119,15 +119,15 @@ const navItems = [
               </div>
               <div>
                 <h2 class="text-light font-black text-xl">{cert.siglas}</h2>
-                <p class="text-accent text-xs">{cert.nombre}</p>
-                <span class="text-green-400 text-xs font-bold uppercase">✓ {cert.vigencia}</span>
+                <p class="text-accent text-sm">{cert.nombre}</p>
+                <span class="text-green-400 text-sm font-bold uppercase">✓ {cert.vigencia}</span>
               </div>
             </div>
             <p class="text-accent text-sm leading-relaxed mb-5">{cert.desc}</p>
-            <p class="text-accent/60 text-xs mb-4">Emitida por: {cert.autoridad}</p>
+            <p class="text-slate-300 text-sm mb-4">Emitida por: {cert.autoridad}</p>
             <ul class="space-y-2">
               {cert.items.map((item: string) => (
-                <li class="flex items-center gap-2 text-xs text-accent">
+                <li class="flex items-center gap-2 text-sm text-accent">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" class="flex-shrink-0" aria-hidden="true">
                     <path d="M5 13l4 4L19 7"/>
                   </svg>
@@ -150,5 +150,5 @@ const navItems = [
     </div>
   </section>
 
-  <CTABanner titulo="Seguridad certificada para tu evento" subtitulo="La tranquilidad de trabajar con una empresa que cumple con todos los requisitos legales." variant="dark" />
+  <CTABanner faq={preguntas} titulo="Seguridad certificada para tu evento" subtitulo="La tranquilidad de trabajar con una empresa que cumple con todos los requisitos legales." variant="dark" />
 </BaseLayout>

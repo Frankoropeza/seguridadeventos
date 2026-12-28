@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -18,7 +17,7 @@ const descripcion = 'Servicio de seguridad VIP y protección personal (close pro
 
 // SEO meta (limpio, orientado a intención de búsqueda)
 const metaTitle = 'Seguridad VIP para eventos de alto perfil en México';
-const metaDescription = 'Seguridad VIP para eventos con escoltas de seguridad certificados, avanzada y un dispositivo de bajo perfil para cada escenario.';
+const metaDescription = 'Seguridad VIP para eventos con escoltas de seguridad certificados, avanzada y un dispositivo de bajo perfil para cada escenario según la agenda del invitado.';
 
 const canonical = `${SITE}/servicios/${slug}/`;
 
@@ -140,9 +139,9 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Seguridad VIP' }]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <Breadcrumb items={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Seguridad VIP' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Seguridad VIP"
@@ -179,7 +178,7 @@ const relacionados = [
       <!-- Encabezado de dos columnas -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo opera un dispositivo VIP</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo opera un dispositivo VIP</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3" id="servicio-h">
             Protección discreta para personas de alto perfil
           </h2>
@@ -204,9 +203,9 @@ const relacionados = [
           <!-- Columna izquierda: texto -->
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -270,7 +269,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">A quién protegemos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">A quién protegemos</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="tipos-h">Perfiles que protegemos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -299,7 +298,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="porque-h">¿Por qué SEPRIEV para tu seguridad VIP?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -330,7 +329,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Subcategorías</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Subcategorías</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="subcat-h">Explora cada capa del dispositivo VIP</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -340,7 +339,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reticula">
         <ServiceCard title="Close Protection" description="Escolta personal de cercanía: avanzada, anillos de protección, formaciones a pie, embarque/desembarque y plan de extracción." features={["Avanzada de seguridad", "Anillos de protección", "Plan de extracción"]} href="/servicios/seguridad-vip/close-protection/" image={`${IMG}/seguridad-vip-eventos`} badge="Subcategoría" />
         <ServiceCard title="Vehículo Blindado" description="Traslado blindado nivel III–V con conductores de conducción evasiva, estudio de ruta, caravana y enlace cifrado." features={["Blindaje III–V", "Conducción evasiva", "Estudio de ruta"]} href="/servicios/seguridad-vip/vehiculo-blindado/" image={`${IMG}/proteccion-ejecutiva-mexico`} badge="Subcategoría" />
         <ServiceCard title="Discreción Total" description="Servicio anti-paparazzi y bajo perfil: control de prensa, rutas reservadas, zonas sin cámaras y confidencialidad (NDA)." features={["Bajo perfil", "Anti-paparazzi", "Confidencialidad (NDA)"]} href="/servicios/seguridad-vip/discrecion-total/" image={`${IMG}/seguridad-vip-gala`} badge="Subcategoría" />
@@ -355,7 +354,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="otros-h">Otros servicios para tu evento</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -365,7 +364,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

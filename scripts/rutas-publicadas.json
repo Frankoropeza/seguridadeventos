@@ -1,0 +1,454 @@
+{
+  "404.html": [
+    "Página no encontrada",
+    null
+  ],
+  "aviso-de-privacidad/index.html": [
+    "Aviso de privacidad | seguridad privada para eventos",
+    null
+  ],
+  "blog/agencias-seguridad-eventos-cdmx-como-elegir/index.html": [
+    "Cómo elegir seguridad para eventos en CDMX: guía",
+    "https://seguridadeventos.com/blog/agencias-seguridad-eventos-cdmx-como-elegir/"
+  ],
+  "blog/alianza-sepriev-seguridadprivadamx-eventos-condominios/index.html": [
+    "Seguridad para eventos en condominios: caso práctico",
+    "https://seguridadeventos.com/blog/alianza-sepriev-seguridadprivadamx-eventos-condominios/"
+  ],
+  "blog/bienvenida/index.html": [
+    "Guías para proteger eventos de cualquier tipo",
+    "https://seguridadeventos.com/blog/bienvenida/"
+  ],
+  "blog/brincolins-inflables-kermeses-family-days/index.html": [
+    "Inflables para kermeses y family days: guía práctica",
+    "https://seguridadeventos.com/blog/brincolins-inflables-kermeses-family-days/"
+  ],
+  "blog/caso-exito-brincolins-family-day-seguridad/index.html": [
+    "Seguridad en family days con inflables: caso práctico",
+    "https://seguridadeventos.com/blog/caso-exito-brincolins-family-day-seguridad/"
+  ],
+  "blog/caso-exito-pantallaled-resguardo-equipo-eventos/index.html": [
+    "Resguardo de pantallas LED en eventos: caso práctico",
+    "https://seguridadeventos.com/blog/caso-exito-pantallaled-resguardo-equipo-eventos/"
+  ],
+  "blog/categoria/casos-de-exito/index.html": [
+    "Casos de Éxito — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/casos-de-exito/"
+  ],
+  "blog/categoria/corporativos/index.html": [
+    "Corporativos — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/corporativos/"
+  ],
+  "blog/categoria/especialidades/index.html": [
+    "Especialidades — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/especialidades/"
+  ],
+  "blog/categoria/eventos-deportivos/index.html": [
+    "Eventos Deportivos — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/eventos-deportivos/"
+  ],
+  "blog/categoria/eventos-masivos/index.html": [
+    "Eventos Masivos — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/eventos-masivos/"
+  ],
+  "blog/categoria/eventos-sociales/index.html": [
+    "Eventos Sociales — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/eventos-sociales/"
+  ],
+  "blog/categoria/guias/index.html": [
+    "Guías — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/guias/"
+  ],
+  "blog/categoria/legal/index.html": [
+    "Legal — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/legal/"
+  ],
+  "blog/categoria/operacion/index.html": [
+    "Operación — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/operacion/"
+  ],
+  "blog/categoria/protocolos/index.html": [
+    "Protocolos — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/protocolos/"
+  ],
+  "blog/categoria/tecnologia/index.html": [
+    "Tecnología — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/tecnologia/"
+  ],
+  "blog/categoria/vip-y-ejecutivos/index.html": [
+    "VIP y Ejecutivos — Blog de seguridad para eventos",
+    "https://seguridadeventos.com/blog/categoria/vip-y-ejecutivos/"
+  ],
+  "blog/cctv-temporal-eventos-instalacion-monitoreo/index.html": [
+    "CCTV temporal para eventos: instalación y monitoreo",
+    "https://seguridadeventos.com/blog/cctv-temporal-eventos-instalacion-monitoreo/"
+  ],
+  "blog/certificaciones-empresa-seguridad-privada-mexico/index.html": [
+    "Certificaciones en seguridad privada: qué revisar",
+    "https://seguridadeventos.com/blog/certificaciones-empresa-seguridad-privada-mexico/"
+  ],
+  "blog/checklist-seguridad-evento-antes-durante-despues/index.html": [
+    "Checklist de seguridad para eventos paso a paso",
+    "https://seguridadeventos.com/blog/checklist-seguridad-evento-antes-durante-despues/"
+  ],
+  "blog/como-cotizar-seguridad-evento-guia-organizadores/index.html": [
+    "Cómo cotizar seguridad para tu evento paso a paso",
+    "https://seguridadeventos.com/blog/como-cotizar-seguridad-evento-guia-organizadores/"
+  ],
+  "blog/como-elegir-empresa-seguridad-eventos/index.html": [
+    "Cómo elegir una empresa de seguridad para eventos",
+    "https://seguridadeventos.com/blog/como-elegir-empresa-seguridad-eventos/"
+  ],
+  "blog/como-organizar-evento-seguro-paso-a-paso/index.html": [
+    "Cómo organizar un evento seguro desde el inicio",
+    "https://seguridadeventos.com/blog/como-organizar-evento-seguro-paso-a-paso/"
+  ],
+  "blog/como-planificar-seguridad-evento-masivo-mexico/index.html": [
+    "Cómo planificar la seguridad de eventos masivos",
+    "https://seguridadeventos.com/blog/como-planificar-seguridad-evento-masivo-mexico/"
+  ],
+  "blog/control-acceso-eventos-corporativos-guia/index.html": [
+    "Control de acceso en eventos corporativos: guía",
+    "https://seguridadeventos.com/blog/control-acceso-eventos-corporativos-guia/"
+  ],
+  "blog/control-multitudes-tecnicas-profesionales/index.html": [
+    "Control de multitudes en eventos: técnicas profesionales",
+    "https://seguridadeventos.com/blog/control-multitudes-tecnicas-profesionales/"
+  ],
+  "blog/costo-seguridad-eventos-cuanto-presupuestar/index.html": [
+    "Costo de seguridad para eventos: cómo presupuestar",
+    "https://seguridadeventos.com/blog/costo-seguridad-eventos-cuanto-presupuestar/"
+  ],
+  "blog/cuantos-guardias-necesita-mi-evento/index.html": [
+    "Cuántos guardias necesita tu evento: guía práctica",
+    "https://seguridadeventos.com/blog/cuantos-guardias-necesita-mi-evento/"
+  ],
+  "blog/cuantos-guardias-necesitas-segun-tipo-evento/index.html": [
+    "Cuántos guardias requiere cada tipo de evento",
+    "https://seguridadeventos.com/blog/cuantos-guardias-necesitas-segun-tipo-evento/"
+  ],
+  "blog/diferencia-guardia-seguridad-escolta-ejecutiva/index.html": [
+    "Guardia de seguridad o escolta personal: diferencias",
+    "https://seguridadeventos.com/blog/diferencia-guardia-seguridad-escolta-ejecutiva/"
+  ],
+  "blog/empresa-seguridad-privada-mexico-lider-sepriev/index.html": [
+    "Cómo evaluar una empresa de seguridad privada",
+    "https://seguridadeventos.com/blog/empresa-seguridad-privada-mexico-lider-sepriev/"
+  ],
+  "blog/errores-seguridad-eventos-como-evitarlos/index.html": [
+    "Errores comunes en seguridad de eventos y prevención",
+    "https://seguridadeventos.com/blog/errores-seguridad-eventos-como-evitarlos/"
+  ],
+  "blog/formacion-guardias-seguridad-eventos/index.html": [
+    "Capacitación de guardias para eventos: por qué importa",
+    "https://seguridadeventos.com/blog/formacion-guardias-seguridad-eventos/"
+  ],
+  "blog/index.html": [
+    "Blog de seguridad para eventos en México: guías",
+    "https://seguridadeventos.com/blog/"
+  ],
+  "blog/ley-seguridad-privada-mexico-requisitos/index.html": [
+    "Ley de seguridad privada en México: requisitos",
+    "https://seguridadeventos.com/blog/ley-seguridad-privada-mexico-requisitos/"
+  ],
+  "blog/page/2/index.html": [
+    "Blog de seguridad para eventos — Página 2 de 4",
+    "https://seguridadeventos.com/blog/page/2/"
+  ],
+  "blog/page/3/index.html": [
+    "Blog de seguridad para eventos — Página 3 de 4",
+    "https://seguridadeventos.com/blog/page/3/"
+  ],
+  "blog/page/4/index.html": [
+    "Blog de seguridad para eventos — Página 4 de 4",
+    "https://seguridadeventos.com/blog/page/4/"
+  ],
+  "blog/pantallaled-renta-pantallas-led-eventos/index.html": [
+    "Pantallas LED para eventos: instalación y seguridad",
+    "https://seguridadeventos.com/blog/pantallaled-renta-pantallas-led-eventos/"
+  ],
+  "blog/plan-contingencia-eventos-guia-completa/index.html": [
+    "Plan de contingencia para eventos: guía práctica",
+    "https://seguridadeventos.com/blog/plan-contingencia-eventos-guia-completa/"
+  ],
+  "blog/plan-emergencia-eventos-masivos/index.html": [
+    "Plan de emergencia para eventos masivos: guía",
+    "https://seguridadeventos.com/blog/plan-emergencia-eventos-masivos/"
+  ],
+  "blog/proteccion-civil-eventos-mexico-tramites/index.html": [
+    "Trámites de Protección Civil para eventos en México",
+    "https://seguridadeventos.com/blog/proteccion-civil-eventos-mexico-tramites/"
+  ],
+  "blog/protocolo-seguridad-conciertos-mexico/index.html": [
+    "Protocolo de seguridad para conciertos en México",
+    "https://seguridadeventos.com/blog/protocolo-seguridad-conciertos-mexico/"
+  ],
+  "blog/requisitos-legales-seguridad-privada-eventos-mexico/index.html": [
+    "Requisitos legales de seguridad privada en eventos",
+    "https://seguridadeventos.com/blog/requisitos-legales-seguridad-privada-eventos-mexico/"
+  ],
+  "blog/resguardo-del-escenario-presidium-y-podium/index.html": [
+    "Resguardo de escenario y presídium en eventos",
+    "https://seguridadeventos.com/blog/resguardo-del-escenario-presidium-y-podium/"
+  ],
+  "blog/seguridad-bodas-guia-completa-novios/index.html": [
+    "Seguridad para bodas: guía para novios y planners",
+    "https://seguridadeventos.com/blog/seguridad-bodas-guia-completa-novios/"
+  ],
+  "blog/seguridad-bodas-quinces-eventos-sociales/index.html": [
+    "Seguridad en bodas y XV años: guía para celebrar",
+    "https://seguridadeventos.com/blog/seguridad-bodas-quinces-eventos-sociales/"
+  ],
+  "blog/seguridad-conciertos-rock-metal-guia/index.html": [
+    "Seguridad en conciertos de rock y metal: guía",
+    "https://seguridadeventos.com/blog/seguridad-conciertos-rock-metal-guia/"
+  ],
+  "blog/seguridad-eventos-corporativos-juntas-consejo/index.html": [
+    "Seguridad en juntas de consejo y alta dirección",
+    "https://seguridadeventos.com/blog/seguridad-eventos-corporativos-juntas-consejo/"
+  ],
+  "blog/seguridad-eventos-deportivos-futbol-guia/index.html": [
+    "Seguridad en partidos de fútbol: barras y rivalidades",
+    "https://seguridadeventos.com/blog/seguridad-eventos-deportivos-futbol-guia/"
+  ],
+  "blog/seguridad-eventos-deportivos-protocolo/index.html": [
+    "Seguridad en eventos deportivos: protocolo y prácticas",
+    "https://seguridadeventos.com/blog/seguridad-eventos-deportivos-protocolo/"
+  ],
+  "blog/seguridad-eventos-guadalajara-jalisco/index.html": [
+    "Seguridad para eventos en Guadalajara: guía local",
+    "https://seguridadeventos.com/blog/seguridad-eventos-guadalajara-jalisco/"
+  ],
+  "blog/seguridad-eventos-gubernamentales-protocolo/index.html": [
+    "Seguridad en eventos gubernamentales: protocolo",
+    "https://seguridadeventos.com/blog/seguridad-eventos-gubernamentales-protocolo/"
+  ],
+  "blog/seguridad-eventos-internacionales-mexico/index.html": [
+    "Seguridad para eventos internacionales en México",
+    "https://seguridadeventos.com/blog/seguridad-eventos-internacionales-mexico/"
+  ],
+  "blog/seguridad-eventos-masivos-lecciones-tragedia-astroworld/index.html": [
+    "Seguridad en eventos masivos: lecciones de Astroworld",
+    "https://seguridadeventos.com/blog/seguridad-eventos-masivos-lecciones-tragedia-astroworld/"
+  ],
+  "blog/seguridad-eventos-moda-pasarelas-fashion-week/index.html": [
+    "Seguridad para pasarelas y desfiles de moda: guía",
+    "https://seguridadeventos.com/blog/seguridad-eventos-moda-pasarelas-fashion-week/"
+  ],
+  "blog/seguridad-eventos-nocturnos-bares-antros/index.html": [
+    "Seguridad en bares, antros y eventos nocturnos",
+    "https://seguridadeventos.com/blog/seguridad-eventos-nocturnos-bares-antros/"
+  ],
+  "blog/seguridad-ferias-expo-guia-completa/index.html": [
+    "Seguridad para ferias y exposiciones: guía práctica",
+    "https://seguridadeventos.com/blog/seguridad-ferias-expo-guia-completa/"
+  ],
+  "blog/seguridad-ferias-industriales-mejores-practicas/index.html": [
+    "Seguridad en ferias industriales y eventos B2B",
+    "https://seguridadeventos.com/blog/seguridad-ferias-industriales-mejores-practicas/"
+  ],
+  "blog/seguridad-festivales-gastronomicos-food-festivals/index.html": [
+    "Seguridad en festivales gastronómicos: guía práctica",
+    "https://seguridadeventos.com/blog/seguridad-festivales-gastronomicos-food-festivals/"
+  ],
+  "blog/seguridad-graduaciones-eventos-escolares/index.html": [
+    "Seguridad para graduaciones y eventos escolares",
+    "https://seguridadeventos.com/blog/seguridad-graduaciones-eventos-escolares/"
+  ],
+  "blog/seguridad-maratones-carreras-calle-mexico/index.html": [
+    "Seguridad en maratones y carreras de calle: guía",
+    "https://seguridadeventos.com/blog/seguridad-maratones-carreras-calle-mexico/"
+  ],
+  "blog/seguridad-vip-artistas-internacionales-mexico/index.html": [
+    "Seguridad VIP para artistas internacionales en México",
+    "https://seguridadeventos.com/blog/seguridad-vip-artistas-internacionales-mexico/"
+  ],
+  "blog/seguridad-vip-que-incluye/index.html": [
+    "Qué incluye la seguridad VIP para eventos: guía",
+    "https://seguridadeventos.com/blog/seguridad-vip-que-incluye/"
+  ],
+  "blog/seguridadprivadamx-seguridad-condominios-residencial/index.html": [
+    "Seguridad residencial y operativos en condominios",
+    "https://seguridadeventos.com/blog/seguridadprivadamx-seguridad-condominios-residencial/"
+  ],
+  "blog/seguros-responsabilidad-civil-eventos-mexico/index.html": [
+    "Seguro de responsabilidad civil para eventos en México",
+    "https://seguridadeventos.com/blog/seguros-responsabilidad-civil-eventos-mexico/"
+  ],
+  "blog/tecnologia-seguridad-eventos-2024-herramientas/index.html": [
+    "Tecnología de seguridad para eventos en campo",
+    "https://seguridadeventos.com/blog/tecnologia-seguridad-eventos-2024-herramientas/"
+  ],
+  "blog/tecnologia-seguridad-eventos-2025/index.html": [
+    "Tendencias en tecnología de seguridad para eventos",
+    "https://seguridadeventos.com/blog/tecnologia-seguridad-eventos-2025/"
+  ],
+  "bolsa-de-trabajo/coordinador-de-eventos-logistica/index.html": [
+    "Vacante: Coordinador de Eventos / Logística",
+    "https://seguridadeventos.com/bolsa-de-trabajo/coordinador-de-eventos-logistica/"
+  ],
+  "bolsa-de-trabajo/escolta-proteccion-vip/index.html": [
+    "Vacante: Escolta / Agente de Protección VIP",
+    "https://seguridadeventos.com/bolsa-de-trabajo/escolta-proteccion-vip/"
+  ],
+  "bolsa-de-trabajo/guardia-de-seguridad-para-eventos/index.html": [
+    "Vacante: Guardia de Seguridad para Eventos",
+    "https://seguridadeventos.com/bolsa-de-trabajo/guardia-de-seguridad-para-eventos/"
+  ],
+  "bolsa-de-trabajo/index.html": [
+    "Bolsa de trabajo en seguridad privada para eventos",
+    "https://seguridadeventos.com/bolsa-de-trabajo/"
+  ],
+  "bolsa-de-trabajo/monitorista-cctv/index.html": [
+    "Vacante: Monitorista CCTV en seguridad para eventos",
+    "https://seguridadeventos.com/bolsa-de-trabajo/monitorista-cctv/"
+  ],
+  "bolsa-de-trabajo/personal-control-acceso-acreditacion/index.html": [
+    "Vacante: Personal de Control de Acceso y Acreditación",
+    "https://seguridadeventos.com/bolsa-de-trabajo/personal-control-acceso-acreditacion/"
+  ],
+  "bolsa-de-trabajo/supervisor-operativo/index.html": [
+    "Vacante: Supervisor Operativo en seguridad para eventos",
+    "https://seguridadeventos.com/bolsa-de-trabajo/supervisor-operativo/"
+  ],
+  "certificaciones/index.html": [
+    "Certificaciones y licencias para seguridad privada",
+    "https://seguridadeventos.com/certificaciones/"
+  ],
+  "contacto/index.html": [
+    "Contacto y orientación para seguridad privada en eventos",
+    "https://seguridadeventos.com/contacto/"
+  ],
+  "cotizar/index.html": [
+    "Cotiza seguridad para eventos con propuesta detallada",
+    "https://seguridadeventos.com/cotizar/"
+  ],
+  "index.html": [
+    "Empresa de seguridad privada para eventos en México",
+    "https://seguridadeventos.com/"
+  ],
+  "nosotros/index.html": [
+    "Empresa de seguridad para eventos en México: perfil",
+    "https://seguridadeventos.com/nosotros/"
+  ],
+  "servicios/control-acceso-eventos/aforo-en-tiempo-real/index.html": [
+    "Control de aforo en tiempo real para eventos: guía",
+    "https://seguridadeventos.com/servicios/control-acceso-eventos/aforo-en-tiempo-real/"
+  ],
+  "servicios/control-acceso-eventos/detectores-de-metales/index.html": [
+    "Detección de metales y revisión para eventos: acceso",
+    "https://seguridadeventos.com/servicios/control-acceso-eventos/detectores-de-metales/"
+  ],
+  "servicios/control-acceso-eventos/escaneo-qr-boletos/index.html": [
+    "Escaneo de boletos QR y NFC para eventos: guía",
+    "https://seguridadeventos.com/servicios/control-acceso-eventos/escaneo-qr-boletos/"
+  ],
+  "servicios/control-acceso-eventos/index.html": [
+    "Control de acceso para eventos: flujo y datos",
+    "https://seguridadeventos.com/servicios/control-acceso-eventos/"
+  ],
+  "servicios/index.html": [
+    "Servicios de seguridad para todo tipo de eventos",
+    "https://seguridadeventos.com/servicios/"
+  ],
+  "servicios/proteccion-ejecutiva/index.html": [
+    "Protección ejecutiva para directivos en México",
+    "https://seguridadeventos.com/servicios/proteccion-ejecutiva/"
+  ],
+  "servicios/seguridad-conciertos-festivales/backstage-seguro/index.html": [
+    "Backstage seguro para conciertos y festivales",
+    "https://seguridadeventos.com/servicios/seguridad-conciertos-festivales/backstage-seguro/"
+  ],
+  "servicios/seguridad-conciertos-festivales/control-de-multitudes/index.html": [
+    "Control de multitudes en conciertos y festivales",
+    "https://seguridadeventos.com/servicios/seguridad-conciertos-festivales/control-de-multitudes/"
+  ],
+  "servicios/seguridad-conciertos-festivales/coordinacion-institucional/index.html": [
+    "Coordinación institucional en conciertos y festivales",
+    "https://seguridadeventos.com/servicios/seguridad-conciertos-festivales/coordinacion-institucional/"
+  ],
+  "servicios/seguridad-conciertos-festivales/index.html": [
+    "Seguridad para conciertos y festivales masivos",
+    "https://seguridadeventos.com/servicios/seguridad-conciertos-festivales/"
+  ],
+  "servicios/seguridad-eventos-corporativos/confidencialidad-nda/index.html": [
+    "Confidencialidad y NDA para eventos corporativos",
+    "https://seguridadeventos.com/servicios/seguridad-eventos-corporativos/confidencialidad-nda/"
+  ],
+  "servicios/seguridad-eventos-corporativos/dress-code-adaptable/index.html": [
+    "Dress code adaptable para eventos corporativos",
+    "https://seguridadeventos.com/servicios/seguridad-eventos-corporativos/dress-code-adaptable/"
+  ],
+  "servicios/seguridad-eventos-corporativos/index.html": [
+    "Seguridad para eventos corporativos en México",
+    "https://seguridadeventos.com/servicios/seguridad-eventos-corporativos/"
+  ],
+  "servicios/seguridad-eventos-corporativos/personal-bilingue/index.html": [
+    "Personal bilingüe de seguridad para eventos corporativos",
+    "https://seguridadeventos.com/servicios/seguridad-eventos-corporativos/personal-bilingue/"
+  ],
+  "servicios/seguridad-eventos-deportivos/index.html": [
+    "Seguridad para eventos deportivos en México: servicio",
+    "https://seguridadeventos.com/servicios/seguridad-eventos-deportivos/"
+  ],
+  "servicios/seguridad-eventos-sociales/index.html": [
+    "Seguridad para bodas y eventos sociales en México",
+    "https://seguridadeventos.com/servicios/seguridad-eventos-sociales/"
+  ],
+  "servicios/seguridad-ferias-exposiciones/index.html": [
+    "Seguridad para ferias y exposiciones en México",
+    "https://seguridadeventos.com/servicios/seguridad-ferias-exposiciones/"
+  ],
+  "servicios/seguridad-masivos/index.html": [
+    "Seguridad para eventos masivos en México: operativos",
+    "https://seguridadeventos.com/servicios/seguridad-masivos/"
+  ],
+  "servicios/seguridad-montaje-desmontaje/index.html": [
+    "Seguridad de montaje y desmontaje para eventos",
+    "https://seguridadeventos.com/servicios/seguridad-montaje-desmontaje/"
+  ],
+  "servicios/seguridad-vip/close-protection/index.html": [
+    "Escolta personal para eventos y close protection",
+    "https://seguridadeventos.com/servicios/seguridad-vip/close-protection/"
+  ],
+  "servicios/seguridad-vip/discrecion-total/index.html": [
+    "Seguridad anti-paparazzi y discreción para VIP",
+    "https://seguridadeventos.com/servicios/seguridad-vip/discrecion-total/"
+  ],
+  "servicios/seguridad-vip/index.html": [
+    "Seguridad VIP para eventos de alto perfil en México",
+    "https://seguridadeventos.com/servicios/seguridad-vip/"
+  ],
+  "servicios/seguridad-vip/vehiculo-blindado/index.html": [
+    "Traslado en vehículo blindado para eventos VIP",
+    "https://seguridadeventos.com/servicios/seguridad-vip/vehiculo-blindado/"
+  ],
+  "terminos/index.html": [
+    "Términos y condiciones | seguridad privada para eventos",
+    null
+  ],
+  "zonas/cancun/index.html": [
+    "Seguridad para eventos en Cancún y Riviera Maya",
+    "https://seguridadeventos.com/zonas/cancun/"
+  ],
+  "zonas/cdmx/index.html": [
+    "Seguridad para eventos en CDMX y sus alcaldías",
+    "https://seguridadeventos.com/zonas/cdmx/"
+  ],
+  "zonas/guadalajara/index.html": [
+    "Seguridad para eventos en Guadalajara y Zapopan",
+    "https://seguridadeventos.com/zonas/guadalajara/"
+  ],
+  "zonas/index.html": [
+    "Seguridad para eventos en toda la República Mexicana",
+    "https://seguridadeventos.com/zonas/"
+  ],
+  "zonas/monterrey/index.html": [
+    "Seguridad para eventos en Monterrey y su área metropolitana",
+    "https://seguridadeventos.com/zonas/monterrey/"
+  ],
+  "zonas/puebla/index.html": [
+    "Seguridad para eventos en Puebla y la Angelópolis",
+    "https://seguridadeventos.com/zonas/puebla/"
+  ]
+}

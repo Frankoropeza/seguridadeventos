@@ -16,14 +16,14 @@ const { items } = Astro.props;
   <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-secondary via-secondary/60 to-transparent" aria-hidden="true"></div>
 
   <div class="w-full px-[5%] xl:px-[7%]">
-    <nav aria-label="Breadcrumb" class="py-2.5">
-      <ol class="flex items-center gap-0 text-xs flex-wrap" itemscope itemtype="https://schema.org/BreadcrumbList">
+    <nav aria-label="Migas de pan" class="py-2.5">
+      <ol class="flex items-center gap-0 text-sm flex-wrap" itemscope itemtype="https://schema.org/BreadcrumbList">
 
         <!-- Home -->
         <li class="flex items-center" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
           <a
             href="/"
-            class="flex items-center gap-1.5 text-accent/70 hover:text-secondary transition-colors duration-200"
+            class="flex items-center gap-1.5 text-slate-300 hover:text-secondary transition-colors duration-200"
             itemprop="item"
             aria-label="Inicio"
           >
@@ -46,7 +46,7 @@ const { items } = Astro.props;
             <svg
               width="14" height="14" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-              class="mx-1.5 text-white/15 flex-shrink-0"
+              class="mx-1.5 text-slate-300 flex-shrink-0"
               aria-hidden="true"
             >
               <path d="M9 18l6-6-6-6"/>
@@ -55,7 +55,7 @@ const { items } = Astro.props;
             {item.href && i < items.length - 1 ? (
               <a
                 href={item.href}
-                class="text-accent/70 hover:text-secondary transition-colors duration-200 whitespace-nowrap"
+                class="text-slate-300 hover:text-secondary transition-colors duration-200 whitespace-nowrap"
                 itemprop="item"
               >
                 <span itemprop="name">{item.label}</span>
@@ -76,7 +76,7 @@ const { items } = Astro.props;
         <!-- Decoración derecha: categoría o etiqueta si el último item tiene tag -->
         <li class="ml-auto pl-4 hidden md:flex items-center gap-2">
           <span class="w-1 h-1 bg-secondary/40 rounded-full"></span>
-          <span class="text-accent/40 text-xs">SEPRIEV</span>
+          <span class="text-slate-300 text-sm">SEPRIEV</span>
         </li>
 
       </ol>

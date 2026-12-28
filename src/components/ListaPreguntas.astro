@@ -1,0 +1,27 @@
+---
+import type { Pregunta } from '@/lib/faq';
+interface Props { faq: Pregunta[] }
+const { faq } = Astro.props;
+---
+
+<div class="space-y-3 sm:space-y-4">
+  {faq.map((item) => (
+    <details class="cta-faq bg-primary border border-primary-light rounded-xl overflow-hidden">
+      <summary class="cta-faq-summary list-none flex justify-between items-center gap-4 px-5 sm:px-6 py-4 text-light font-semibold text-sm sm:text-[15px] cursor-pointer hover:text-secondary transition-colors">
+        <span>{item.q}</span>
+        <svg class="cta-faq-icon w-5 h-5 flex-shrink-0 text-secondary transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </summary>
+      <div class="px-5 sm:px-6 pb-5 -mt-1">
+        <p class="text-accent text-sm leading-relaxed">{item.a}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .cta-faq > summary { list-style: none; }
+  .cta-faq > summary::-webkit-details-marker { display: none; }
+  .cta-faq[open] .cta-faq-icon { transform: rotate(180deg); }
+</style>

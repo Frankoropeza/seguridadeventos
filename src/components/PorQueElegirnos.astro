@@ -1,0 +1,15 @@
+---
+import { RAZONES } from '@/config/site';
+---
+<section class="px-[5%] xl:px-[7%] py-12 bg-primary/40">
+  <h2 class="text-3xl font-black mb-8">Cómo cuidamos a los asistentes</h2>
+  <ul class="reticula">
+    {RAZONES.map(({ title, text, href, link }) => (
+      <li class="border-t border-secondary pt-4">
+        <h3 class="text-lg font-bold">{title}</h3>
+        <p class="text-slate-300 my-3">{text}</p>
+        <a class="mt-auto underline text-red-300" href={href}>{link}</a>
+      </li>
+    ))}
+  </ul>
+</section>

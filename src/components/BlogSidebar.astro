@@ -38,7 +38,7 @@ const totalPosts = allPosts.length;
       </div>
       <h3 class="text-light font-bold text-sm">¿Necesitas seguridad?</h3>
     </div>
-    <p class="text-accent text-xs leading-relaxed mb-4">
+    <p class="text-accent text-sm leading-relaxed mb-4">
       Cotiza tu evento y recibe propuesta personalizada en menos de 24 hrs.
     </p>
     <a
@@ -50,7 +50,7 @@ const totalPosts = allPosts.length;
     <a
       href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C+me+interes%C3%B3+un+art%C3%ADculo+del+blog+y+necesito+informaci%C3%B3n`}
       target="_blank"
-      rel="noopener"
+      rel="noopener nofollow"
       class="w-full mt-2 flex items-center justify-center gap-2 border border-green-600/40 hover:border-green-500 hover:bg-green-900/20 text-green-400 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200"
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -78,7 +78,7 @@ const totalPosts = allPosts.length;
             <span class="w-1.5 h-1.5 rounded-full bg-secondary/50 group-hover:bg-secondary transition-colors"></span>
             Todos los artículos
           </span>
-          <span class="bg-white/5 text-accent text-xs px-2 py-0.5 rounded-full">{totalPosts}</span>
+          <span class="bg-white/5 text-accent text-sm px-2 py-0.5 rounded-full">{totalPosts}</span>
         </a>
       </li>
       {categories.map(([cat, count]) => (
@@ -91,7 +91,7 @@ const totalPosts = allPosts.length;
               <span class="w-1.5 h-1.5 rounded-full bg-secondary/50 group-hover:bg-secondary transition-colors"></span>
               {cat}
             </span>
-            <span class="bg-white/5 text-accent text-xs px-2 py-0.5 rounded-full">{count}</span>
+            <span class="bg-white/5 text-accent text-sm px-2 py-0.5 rounded-full">{count}</span>
           </a>
         </li>
       ))}
@@ -131,17 +131,17 @@ const totalPosts = allPosts.length;
               )}
             </div>
             <div class="flex-1 min-w-0">
-              <p class="text-light text-xs font-semibold leading-snug line-clamp-2">
+              <p class="text-light text-sm font-semibold leading-snug">
                 {post.data.title}
               </p>
               <div class="flex items-center gap-2 mt-1.5">
-                <span class="text-accent text-xs flex items-center gap-1">
+                <span class="text-accent text-sm flex items-center gap-1">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
                   </svg>
                   {post.data.readTime || 5} min
                 </span>
-                <span class="text-secondary/70 text-xs">{post.data.categoria || 'Blog'}</span>
+                <span class="text-red-300 text-sm">{post.data.categoria || 'Blog'}</span>
               </div>
             </div>
           </a>
@@ -150,7 +150,7 @@ const totalPosts = allPosts.length;
     </ul>
     <a
       href="/blog/"
-      class="mt-4 flex items-center gap-1.5 text-secondary text-xs font-semibold hover:text-red-400 transition-colors"
+      class="mt-4 flex items-center gap-1.5 text-secondary text-sm font-semibold hover:text-red-400 transition-colors"
     >
       Artículos de seguridad en eventos
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -182,7 +182,7 @@ const totalPosts = allPosts.length;
     </ul>
     <a
       href="/servicios/"
-      class="mt-3 flex items-center gap-1.5 text-secondary text-xs font-semibold hover:text-red-400 transition-colors px-3"
+      class="mt-3 flex items-center gap-1.5 text-secondary text-sm font-semibold hover:text-red-400 transition-colors px-3"
     >
       Servicios de seguridad para eventos
     </a>
@@ -200,7 +200,7 @@ const totalPosts = allPosts.length;
       {ZONAS_NAV.map(z => (
         <a
           href={`/zonas/${z.slug}/`}
-          class="bg-white/5 hover:bg-secondary/20 hover:border-secondary/40 border border-white/10 text-accent hover:text-light text-xs px-3 py-1.5 rounded-full transition-all"
+          class="bg-white/5 hover:bg-secondary/20 hover:border-secondary/40 border border-white/10 text-accent hover:text-light text-sm px-3 py-1.5 rounded-full transition-all"
         >
           {z.nombre}
         </a>

@@ -5,43 +5,20 @@ export interface Props {
 }
 
 const {
-  titulo = "Seguridad Privada Profesional para Eventos en México",
+  titulo = "Seguridad privada profesional para eventos en México",
   subtitulo = "Protección integral, discreta y certificada para cualquier tipo y escala de evento.",
 } = Astro.props;
 ---
 
-<section class="relative min-h-[88vh] flex items-center overflow-hidden bg-dark">
-
-  <!-- Imagen de fondo con overlay -->
-  <div class="absolute inset-0" aria-hidden="true">
-    <picture>
-      <source type="image/avif" srcset="/img/eventos/seguridad-conciertos-festivales-1200.avif" />
-      <img src="/img/eventos/seguridad-conciertos-festivales-1200.jpg" alt="" class="w-full h-full object-cover opacity-25" loading="eager" fetchpriority="high" width="1200" height="675" />
-    </picture>
-    <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/95 to-dark/70"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark/60"></div>
-  </div>
-
-  <!-- Línea vertical decorativa izquierda -->
-  <div class="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-secondary/40 to-transparent" aria-hidden="true"></div>
-
-  <!-- Línea vertical decorativa derecha -->
-  <div class="absolute right-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-white/5 to-transparent" aria-hidden="true"></div>
-
-  <!-- Gradiente sutil de fondo -->
-  <div class="absolute inset-0 bg-gradient-to-br from-secondary/5 via-transparent to-transparent pointer-events-none" aria-hidden="true"></div>
-
-  <!-- Línea horizontal superior -->
-  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" aria-hidden="true"></div>
-
-  <div class="relative z-10 w-full px-[5%] xl:px-[7%] py-24 lg:py-32">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+<section class="bg-dark">
+  <div class="w-full px-[5%] xl:px-[7%] py-8 lg:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
 
       <!-- Columna izquierda -->
       <div>
 
         <!-- Eyebrow -->
-        <p class="text-secondary text-xs font-bold uppercase tracking-[0.3em] mb-4">
+        <p class="text-secondary text-sm font-bold uppercase tracking-[0.3em] mb-4">
           SEPRIEV — Seguridad Privada para Eventos
         </p>
 
@@ -61,7 +38,7 @@ const {
       </div>
 
       <!-- Columna derecha: texto institucional -->
-      <div class="border-l border-white/10 pl-10 lg:pl-16 flex flex-col gap-4">
+      <div class="lg:border-l lg:border-white/10 lg:pl-8 flex flex-col gap-4">
 
         <p class="text-accent text-base leading-relaxed">
           SEPRIEV es una empresa mexicana con <strong class="text-light font-semibold">más de 30 años de trayectoria</strong> en la seguridad privada para eventos. Fundada por profesionales egresados de las fuerzas de seguridad del Estado, hemos desarrollado metodologías propias que nos permiten proteger cualquier tipo de evento, desde reuniones corporativas de alto nivel hasta festivales masivos con decenas de miles de asistentes, con la misma precisión y discreción que nos caracteriza.
@@ -74,8 +51,5 @@ const {
       </div>
     </div>
   </div>
-
-  <!-- Línea horizontal inferior -->
-  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" aria-hidden="true"></div>
 
 </section>

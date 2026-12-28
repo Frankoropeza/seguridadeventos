@@ -1,12 +1,11 @@
 ---
-import { DEFAULT_CTA_FAQ } from '@/lib/faq';
+import { preguntasDePagina } from '@/lib/faq';
 import { buildFAQSchema } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import TrustSection from '@/components/TrustSection.astro';
 import ProcessSection from '@/components/ProcessSection.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import { STATS } from '@/lib/config';
@@ -33,18 +32,19 @@ const navItems = [
     href: "/cotizar/",
   },
 ];
+const preguntas = preguntasDePagina(Astro.url.pathname);
 ---
 
-<BaseLayout
-  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
+<BaseLayout bandaCotizacionEnPie={false}
+  schema={buildFAQSchema(preguntas)}
+  crumbs={[{ label: 'Nosotros' }]}
   title="Empresa de seguridad para eventos en México: perfil"
-  description="Conoce una empresa mexicana de seguridad para eventos con presencia en CDMX, Guadalajara, Monterrey, Puebla y Cancún. Solicita información."
+  description="Conoce una empresa mexicana de seguridad para eventos con presencia en CDMX, Guadalajara, Monterrey, Puebla y Cancún. Solicita información sobre sus servicios."
 >
-  <Breadcrumb items={[{ label: 'Nosotros' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Nuestra empresa"
-    titulo="Más de 30 Años Protegiendo Eventos en México"
+    titulo="Más de 30 años protegiendo eventos en México"
     subtitulo="Empresa mexicana certificada DGSSP y STPS. Más de 500 eventos protegidos, 1,200 guardias certificados, cero incidentes graves."
   >
     <Fragment slot="right">
@@ -132,7 +132,7 @@ const navItems = [
           <div class="bg-dark border border-primary-light rounded-xl p-6 text-center">
             <div class="text-3xl font-black text-secondary mb-1">{e.cantidad}</div>
             <h3 class="text-light font-bold text-sm mb-2">{e.titulo}</h3>
-            <p class="text-accent text-xs leading-relaxed">{e.desc}</p>
+            <p class="text-accent text-sm leading-relaxed">{e.desc}</p>
           </div>
         ))}
       </div>
@@ -142,5 +142,5 @@ const navItems = [
   <TrustSection />
   <ProcessSection />
 
-  <CTABanner titulo="¿Listo para trabajar con profesionales?" subtitulo="Más de 500 eventos avalan nuestro compromiso. Cotización personalizada en 24 horas." />
+  <CTABanner faq={preguntas} titulo="¿Listo para trabajar con profesionales?" subtitulo="Más de 500 eventos avalan nuestro compromiso. Cotización personalizada en 24 horas." />
 </BaseLayout>

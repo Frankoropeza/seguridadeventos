@@ -1,0 +1,16 @@
+---
+import { CONTENIDO_PORTADA as contenido } from '@/config/site';
+---
+<section class="px-[5%] xl:px-[7%] py-12">
+  <h2 class="text-3xl font-black mb-6">{contenido.title}</h2>
+  <div class="grid md:grid-cols-2 gap-8 text-slate-300 leading-relaxed">
+    <div>
+      <p class="mb-3">{contenido.acceso}</p>
+      <a class="underline text-red-300" href="/servicios/control-acceso-eventos/">Control de acceso para eventos</a>
+    </div>
+    <div>
+      <p class="mb-3">{contenido.emergencia}</p>
+      <a class="underline text-red-300" href="/blog/proteccion-civil-eventos-mexico-tramites/">Trámites de Protección Civil para eventos</a>
+    </div>
+  </div>
+</section>

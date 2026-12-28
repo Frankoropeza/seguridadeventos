@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -19,7 +18,7 @@ const descripcion = 'Servicio especializado de control de multitudes para concie
 
 // SEO meta (limpio, orientado a intención de búsqueda)
 const metaTitle = 'Control de multitudes en conciertos y festivales';
-const metaDescription = 'Diseña flujos de entrada y salida para conciertos y festivales y prevén la compresión del público antes del día del evento.';
+const metaDescription = 'Diseña flujos de entrada y salida para conciertos y festivales y prevén la compresión del público antes del día del evento según las condiciones del recinto.';
 
 const canonical = `${SITE}/servicios/${parent.slug}/${slug}/`;
 
@@ -140,17 +139,17 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
-
-  <Breadcrumb items={[
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[
     { label: 'Servicios', href: '/servicios/' },
     { label: 'Conciertos y Festivales', href: '/servicios/seguridad-conciertos-festivales/' },
     { label: 'Control de multitudes' },
-  ]} />
+  ]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+
 
   <PageHero
     eyebrow="Conciertos y Festivales — Control de Multitudes"
-    titulo="Control de Multitudes"
+    titulo="Control de multitudes"
     subtitulo="Los flujos de entrada y salida se diseñan antes del evento, no se improvisan cuando el público ya está afuera. El control de multitudes es la disciplina que previene la compresión y el aplastamiento en eventos de gran aforo."
   >
     <Fragment slot="right">
@@ -182,7 +181,7 @@ const relacionados = [
       <!-- Encabezado de dos columnas -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo controlamos la multitud</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo controlamos la multitud</span>
           <h2 id="servicio-h" class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
             Canalizar al público, no solo contenerlo
           </h2>
@@ -207,9 +206,9 @@ const relacionados = [
           <!-- Columna izquierda: texto -->
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -273,7 +272,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Qué prevenimos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Qué prevenimos</span>
           <h2 id="tipos-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Riesgos que prevenimos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -302,7 +301,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 id="porque-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">¿Por qué SEPRIEV para el control de multitudes?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -335,7 +334,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
           <h2 id="otros-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Servicios relacionados</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -345,7 +344,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

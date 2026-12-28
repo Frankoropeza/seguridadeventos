@@ -5,13 +5,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ServiceCard from '@/components/ServiceCard.astro';
 import ServiceModule from '@/components/ServiceModule.astro';
 import CTABanner from '@/components/CTABanner.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
-import { getCollection } from 'astro:content';
-
-const servicios = (await getCollection('servicios'))
-  .sort((a: any, b: any) => a.data.orden - b.data.orden);
 
 const serviceCards = [
   { icon: "🎵", title: "Conciertos y Festivales", desc: "Operativos dimensionados por aforo y respaldados con una carpeta de seguridad ante la autoridad, de foros íntimos a festivales de más de 80,000 asistentes.", features: ["Plan de seguridad documentado", "Dimensionamiento por aforo", "Enlace con Protección Civil"], slug: "seguridad-conciertos-festivales", badge: "Popular" },
@@ -189,18 +184,28 @@ const serviceModules = [
     ],
   },
 ];
+const preguntas = [...DEFAULT_CTA_FAQ, ...[
+  {
+    "q": "¿Qué servicio corresponde al ingreso y la revisión de boletos?",
+    "a": "El control de acceso contempla la validación de boletos y la gestión del aforo del recinto."
+  },
+  {
+    "q": "¿Qué servicio cubre los equipos antes y después de la función?",
+    "a": "El servicio de seguridad en montaje y desmontaje abarca el registro de proveedores y el resguardo del equipo durante esas etapas."
+  }
+]];
 ---
 
-<BaseLayout
-  schema={buildFAQSchema(DEFAULT_CTA_FAQ)}
+<BaseLayout bandaCotizacionEnPie={false}
+  schema={buildFAQSchema(preguntas)}
+  crumbs={[{ label: 'Servicios' }]}
   title="Servicios de seguridad para todo tipo de eventos"
-  description="Conoce 10 servicios de seguridad privada para eventos, desde control de acceso hasta operativos masivos con drones y coordinación."
+  description="Conoce 10 servicios de seguridad privada para eventos, desde control de acceso hasta operativos masivos con drones y coordinación con las autoridades locales."
 >
-  <Breadcrumb items={[{ label: 'Servicios' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Nuestros servicios"
-    titulo="Seguridad Especializada para Cada Tipo de Evento"
+    titulo="Seguridad especializada para cada tipo de evento"
     subtitulo="10 servicios de seguridad privada para todo tipo de eventos, desde una boda íntima hasta un festival con 100,000 asistentes."
   >
     <Fragment slot="right">
@@ -216,7 +221,8 @@ const serviceModules = [
   <PageNav items={navItems} ariaLabel="Navegación de servicios" />
 
   <div class="w-full px-[5%] xl:px-[7%] py-16 lg:py-20">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <h2 class="text-3xl font-black mb-8">Servicios de seguridad privada para eventos</h2>
+    <div class="reticula carrusel-servicios" tabindex="0" role="region" aria-label="Catálogo de servicios de seguridad">
       {serviceCards.map((s: any) => (
         <ServiceCard
           icon={s.icon}
@@ -253,7 +259,7 @@ const serviceModules = [
     ))}
   </div>
 
-  <CTABanner
+  <CTABanner faq={preguntas}
     titulo="¿No encuentras tu tipo de evento?"
     subtitulo="Tenemos experiencia en eventos de todo tipo. Cuéntanos sobre el tuyo y diseñamos un plan de seguridad a la medida."
   />

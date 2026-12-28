@@ -12,7 +12,7 @@ import path from 'node:path';
 const DIST = 'dist';
 const SITE = 'https://seguridadeventos.com';
 const index = path.join(DIST, 'sitemap-index.xml');
-if (!existsSync(index)) { console.error('sitemap-check: falta dist/sitemap-index.xml'); process.exit(1); }
+if (!existsSync(index)) { throw new Error('sitemap-check: falta dist/sitemap-index.xml'); }
 writeFileSync(path.join(DIST, 'sitemap.xml'), readFileSync(index));
 const errors = []; let total = 0;
 for (const file of readdirSync(DIST).filter((f) => /^sitemap-(?!index).+\.xml$/.test(f))) {
@@ -29,5 +29,5 @@ for (const file of readdirSync(DIST).filter((f) => /^sitemap-(?!index).+\.xml$/.
     if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(head) || /<meta[^>]+noindex[^>]*name=["']robots["']/i.test(head)) errors.push(`noindex dentro del sitemap: ${loc}`);
   }
 }
-if (errors.length) { console.error(`sitemap-check: ${errors.length} error(es)\n` + errors.join('\n')); process.exit(1); }
-console.log(`sitemap-check: /sitemap.xml publicado; ${total} URLs verificadas (existen, sin noindex)`);
+if (errors.length) { console.error(`sitemap-check: ${errors.length} error(es)\n` + errors.join('\n')); process.exitCode = 1; }
+else console.log(`sitemap-check: /sitemap.xml publicado; ${total} URLs verificadas (existen, sin noindex)`);

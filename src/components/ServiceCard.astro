@@ -20,9 +20,8 @@ const { title, description, features = [], href, badge, featured = false, image 
     : 'border border-white/8'
 }`}>
 
-  <!-- Imagen / Placeholder -->
-  <div class="relative h-52 overflow-hidden">
-    {image ? (
+  {image && (
+    <div class="relative h-44 overflow-hidden">
       <picture>
         <source type="image/avif" srcset={`${image}-640.avif 640w, ${image}-1200.avif 1200w`} sizes="(max-width: 768px) 100vw, 400px" />
         <source type="image/jpeg" srcset={`${image}-640.jpg 640w, ${image}-1200.jpg 1200w`} sizes="(max-width: 768px) 100vw, 400px" />
@@ -36,52 +35,9 @@ const { title, description, features = [], href, badge, featured = false, image 
           height="360"
         />
       </picture>
-    ) : (
-      <div class="w-full h-full bg-gradient-to-br from-primary via-dark to-[#0d1220] flex items-center justify-center relative">
-        <!-- Grid pattern sutil -->
-        <div
-          class="absolute inset-0 opacity-[0.04]"
-          style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 48px 48px;"
-          aria-hidden="true"
-        ></div>
-        <!-- Rombo decorativo -->
-        <div class="absolute inset-0 overflow-hidden opacity-10" aria-hidden="true">
-          <div class="absolute -top-8 -left-8 w-32 h-32 border border-secondary rotate-12"></div>
-          <div class="absolute bottom-4 right-4 w-20 h-20 border border-secondary/60 rotate-12"></div>
-        </div>
-        <!-- Escudo placeholder -->
-        <svg
-          width="52"
-          height="52"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1"
-          class="text-secondary/25"
-          aria-hidden="true"
-        >
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span class="absolute bottom-4 left-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/15">
-          Imagen próximamente
-        </span>
-      </div>
-    )}
-
-    <!-- Gradiente inferior -->
-    <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-dark/70 to-transparent pointer-events-none"></div>
-
-    {badge && (
-      <span class="absolute top-4 left-4 bg-secondary text-white text-[10px] font-black px-2.5 py-1 uppercase tracking-[0.15em]">
-        {badge}
-      </span>
-    )}
-    {featured && !badge && (
-      <span class="absolute top-4 right-4 bg-dark/70 backdrop-blur-sm border border-secondary/40 text-secondary text-[10px] font-black px-2.5 py-1 uppercase tracking-[0.15em]">
-        Destacado
-      </span>
-    )}
-  </div>
+    </div>
+  )}
+  {(badge || featured) && <span class="self-start mt-3 mx-6 bg-secondary text-white px-2 py-1 text-sm font-bold">{badge || 'Destacado'}</span>}
 
   <!-- Contenido -->
   <div class={`flex flex-col flex-1 px-6 pt-5 pb-6 ${
@@ -101,7 +57,7 @@ const { title, description, features = [], href, badge, featured = false, image 
     {features.length > 0 && (
       <ul class="space-y-2 mb-5 pb-5 border-b border-white/6">
         {features.map(f => (
-          <li class="flex items-center gap-2.5 text-xs text-gray-500">
+          <li class="flex items-center gap-2.5 text-sm text-gray-500">
             <span class="w-1.5 h-1.5 rounded-full bg-secondary/70 flex-shrink-0"></span>
             {f}
           </li>
@@ -112,7 +68,7 @@ const { title, description, features = [], href, badge, featured = false, image 
     {href && (
       <a
         href={href}
-        class="inline-flex items-center gap-2 text-secondary hover:text-red-400 text-xs font-bold uppercase tracking-[0.1em] transition-colors mt-auto"
+        class="inline-flex items-center gap-2 text-secondary hover:text-red-400 text-sm font-bold uppercase tracking-[0.1em] transition-colors mt-auto"
       >
         {title}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">

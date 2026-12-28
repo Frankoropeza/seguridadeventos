@@ -1,0 +1,58 @@
+.reticula {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--space-fluid-16-24);
+  grid-template-columns: minmax(0, 1fr);
+}
+.reticula > li { display: flex; flex-direction: column; }
+/* Una tarjeta sola dentro del <li> estira a la altura de la fila. */
+.reticula > li > :only-child { flex: 1; }
+@media (min-width: 640px)  { .reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .reticula { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Filas equilibradas (DIS-18/DIS-33): evita tarjetas huérfanas cuando una
+     sección tiene exactamente 3, 5 o 6 elementos a todo el ancho. :where()
+     conserva especificidad (0,1,0) para que @container contenido gane siempre
+     en columnas con barra lateral. */
+  .reticula:where(:has(> :nth-child(3):last-child), :has(> :nth-child(5):last-child), :has(> :nth-child(6):last-child)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .reticula:where(:has(> :nth-child(5):last-child)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@container contenido (min-width: 34rem) { .reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container contenido (min-width: 48rem) { .reticula { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.columna-contenido { container: contenido / inline-size; }
+@container contenido (width < 34rem) {
+  .reticula { grid-template-columns: minmax(0, 1fr); }
+}
+.reticula :is(h2, h3) { text-wrap: balance; }
+
+#mobile-drawer:not([open]), body:has(#mobile-drawer[open]) .wa-flotante { display: none; }
+.detalle-servicio { margin-block: .5rem 1rem; }
+.detalle-servicio summary { cursor: pointer; padding-block: .5rem; font-weight: 700; }
+.tabla-desplazable { max-width: 100%; overflow-x: auto; margin: 1.9rem 0; }
+
+@media (max-width: 639px) {
+  .galeria-servicio {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: .5rem;
+  }
+  .galeria-servicio > .grid {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+  .galeria-servicio > .grid > div { height: 3.25rem; }
+  .carrusel-servicios {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 88%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: .25rem .25rem .75rem;
+    scroll-padding-inline: .25rem;
+  }
+  .carrusel-servicios > * { scroll-snap-align: start; min-width: 0; }
+}

@@ -18,7 +18,7 @@ import path from 'node:path';
 const fuente = fs.readFileSync('src/lib/anclas.ts', 'utf8');
 const lista = (nombre) => {
   const b = fuente.match(new RegExp(`${nombre} = \\[([\\s\\S]*?)\\] as const`));
-  if (!b) { console.error(`✗ check-anclas — no encontré ${nombre} en src/lib/anclas.ts`); process.exit(1); }
+  if (!b) { throw new Error(`✗ check-anclas — no encontré ${nombre} en src/lib/anclas.ts`); }
   return new Set([...b[1].matchAll(/'([^']+)'/g)].map((m) => m[1]));
 };
 const INICIOS = lista('INICIOS_PROHIBIDOS');

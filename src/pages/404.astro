@@ -2,11 +2,11 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
-<BaseLayout noindex={true} title="Página no encontrada" description="La página que buscas no existe.">
-  <section class="min-h-screen flex items-center justify-center bg-dark">
+<BaseLayout noindex={true} title="Página no encontrada" description="La página que buscas en el sitio de SEPRIEV no existe o cambió de ubicación. Regresa al inicio para consultar los servicios de seguridad privada para eventos.">
+  <section class="py-16 flex items-center justify-center bg-dark">
     <div class="text-center px-4">
-      <div class="text-8xl sm:text-9xl font-black text-secondary/20 mb-4">404</div>
-      <h1 class="text-2xl sm:text-3xl font-bold text-light mb-4">Zona restringida</h1>
+      <div class="text-xl font-bold text-red-300 mb-4">404</div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-light mb-4">La página no existe</h1>
       <p class="text-accent mb-8 max-w-md mx-auto">
         La página que buscas no existe o ha sido reubicada. Nuestro equipo de seguridad te redirige al inicio.
       </p>
@@ -14,7 +14,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
         href="/"
         class="bg-secondary hover:bg-red-700 text-light px-6 py-3 rounded-lg font-semibold uppercase tracking-wider transition-colors"
       >
-        Volver al inicio
+        Inicio de SEPRIEV
       </a>
     </div>
   </section>

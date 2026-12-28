@@ -25,7 +25,7 @@ import zlib from 'node:zlib';
 
 const DIST = 'dist';
 const TODO = process.argv.includes('--todo');
-if (!fs.existsSync(DIST)) { console.error('✗ check-codigo — no existe dist/: corre astro build antes.'); process.exit(1); }
+if (!fs.existsSync(DIST)) { throw new Error('✗ check-codigo — no existe dist/: corre astro build antes.'); }
 
 const html = [];
 const walk = (dir) => {
@@ -151,6 +151,5 @@ if (total) {
     if (!TODO && lista.length > 8) console.error(`    … y ${lista.length - 8} más (--todo)`);
   }
   console.error(`  info: ${info}`);
-  process.exit(1);
-}
-console.log(`✓ check-codigo — ${html.length} páginas: una imagen prioritaria como máximo, sin JS inline, disclosures enlazados, dentro de presupuesto${tieneGit ? ', lastmod en todo el sitemap' : ''}. ${info}.`);
+  process.exitCode = 1;
+} else console.log(`✓ check-codigo — ${html.length} páginas: una imagen prioritaria como máximo, sin JS inline, disclosures enlazados, dentro de presupuesto${tieneGit ? ', lastmod en todo el sitemap' : ''}. ${info}.`);

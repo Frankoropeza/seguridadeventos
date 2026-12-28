@@ -36,7 +36,7 @@ const { titulo, descripcion, slug, categoria = "Blog", imagen, readTime = 5 } = 
       </div>
     )}
     <div class="absolute top-3 left-3">
-      <span class="bg-secondary text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+      <span class="bg-secondary text-white text-sm font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
         {categoria}
       </span>
     </div>
@@ -44,22 +44,21 @@ const { titulo, descripcion, slug, categoria = "Blog", imagen, readTime = 5 } = 
 
   <!-- Contenido -->
   <div class="flex flex-col flex-1 p-5">
-    <h3 class="text-light font-bold text-base leading-tight mb-2 line-clamp-2">
+    <h3 class="text-light font-bold text-base leading-tight mb-2">
       <a href={`/blog/${slug}/`} class="stretched-link after:absolute after:inset-0">
         {titulo}
       </a>
     </h3>
-    <p class="text-accent text-sm leading-relaxed flex-1 line-clamp-3">{descripcion}</p>
+    <p class="text-accent text-sm leading-relaxed flex-1">{descripcion}</p>
 
     <div class="flex items-center justify-between mt-4 pt-4 border-t border-primary-light">
-      <span class="text-accent text-xs flex items-center gap-1">
+      <span class="text-accent text-sm flex items-center gap-1">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
         </svg>
         {readTime} min de lectura
       </span>
-      <span class="text-secondary text-xs font-semibold flex items-center gap-1">
-        Leer artículo
+      <span class="text-secondary text-sm font-semibold flex items-center gap-1">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>

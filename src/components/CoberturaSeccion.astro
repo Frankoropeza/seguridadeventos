@@ -1,0 +1,41 @@
+---
+import SectionHeader from '@/components/SectionHeader.astro';
+import { ZONAS_NAV } from '@/config/site';
+---
+  <!-- Cobertura -->
+  <section class="py-10 sm:py-20 bg-dark border-t border-white/8">
+    <div class="w-full px-[5%] xl:px-[7%]">
+
+      <!-- Header dos columnas -->
+      <SectionHeader
+        eyebrow="Cobertura nacional"
+        titulo="Seguridad para eventos en CDMX, Guadalajara, Monterrey, Puebla y Cancún"
+        lead="Personal certificado y equipos propios en las principales ciudades del país, sin subcontratar."
+        parrafos={[
+          "SEPRIEV cuenta con personal certificado y equipos propios en las principales ciudades del país. Operamos con elementos locales que conocen cada recinto, cada autoridad y cada protocolo regional — sin subcontratar, sin improvisar.",
+          "Si tu evento es en Ciudad de México, Guadalajara, Monterrey, Puebla, Cancún o cualquier otro destino, SEPRIEV puede desplegar el operativo completo con anticipación suficiente para un diagnóstico de seguridad en sitio.",
+        ]}
+      />
+
+      <!-- Cards de ciudades -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        {ZONAS_NAV.map((z: {slug: string; nombre: string}) => (
+          <a
+            href={`/zonas/${z.slug}/`}
+            class="flex flex-col items-center gap-3 px-4 py-6 bg-primary border border-white/8 text-center"
+          >
+            <div class="w-10 h-10 flex items-center justify-center border border-white/10 bg-dark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-secondary/60" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-light font-bold text-sm leading-tight">{z.nombre}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+    </div>
+  </section>

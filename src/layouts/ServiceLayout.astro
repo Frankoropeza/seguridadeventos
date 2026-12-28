@@ -1,5 +1,4 @@
 ---
-import { DEFAULT_CTA_FAQ } from '@/lib/faq';
 import BaseLayout from './BaseLayout.astro';
 import CTABanner from '@/components/CTABanner.astro';
 import { SERVICIOS_NAV, WHATSAPP_NUMBER, SITE } from '@/lib/config';
@@ -35,7 +34,7 @@ const canonical = canonicalUrl(`/servicios/${slug}/`, SITE);
 const ogImg = imagen ? new URL(`${imagen}-1200.jpg`, SITE).toString() : undefined;
 const schemas = [
   buildServiceSchema(titulo, descripcion, canonical),
-  buildFAQSchema([...faq, ...DEFAULT_CTA_FAQ]),
+  buildFAQSchema(faq),
 ];
 
 const allBreadcrumbs = [
@@ -49,25 +48,9 @@ const allBreadcrumbs = [
 const relacionados = SERVICIOS_NAV.filter(s => s.slug !== slug).slice(0, 4);
 ---
 
-<BaseLayout title={metaTitle ?? titulo} description={metaDescription ?? descripcion} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout bandaCotizacionEnPie={false} crumbs={allBreadcrumbs.slice(1).map(({ name, href }) => ({ label: name, href }))}
+  title={metaTitle ?? titulo} description={metaDescription ?? descripcion} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <!-- Breadcrumb -->
-  <nav class="bg-primary/50 border-b border-primary py-3" aria-label="Breadcrumb">
-    <div class="w-full px-[5%] xl:px-[7%]">
-      <ol class="flex items-center gap-2 text-xs text-accent flex-wrap">
-        {allBreadcrumbs.map((item, i) => (
-          <li class="flex items-center gap-2">
-            {i > 0 && <span aria-hidden="true" class="text-primary-light">›</span>}
-            {item.href ? (
-              <a href={item.href} class="hover:text-light transition-colors">{item.name}</a>
-            ) : (
-              <span class="text-light font-semibold" aria-current="page">{item.name}</span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </div>
-  </nav>
 
   <!-- Imagen hero del servicio -->
   {imagen && (
@@ -103,7 +86,7 @@ const relacionados = SERVICIOS_NAV.filter(s => s.slug !== slug).slice(0, 4);
             </a>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C+necesito+información+sobre+${encodeURIComponent(titulo)}`}
-              target="_blank" rel="noopener"
+              target="_blank" rel="noopener nofollow"
               class="inline-flex items-center justify-center gap-2 border border-green-500/40 hover:border-green-400 text-light px-7 py-3.5 rounded-lg font-semibold text-sm transition-colors"
             >
               💬 Consultar por WhatsApp
@@ -128,16 +111,7 @@ const relacionados = SERVICIOS_NAV.filter(s => s.slug !== slug).slice(0, 4);
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
 
       <!-- Artículo principal -->
-      <article class="lg:col-span-3 prose prose-invert prose-lg max-w-none
-        prose-headings:font-black prose-headings:text-light
-        prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:border-b prose-h2:border-primary prose-h2:pb-3
-        prose-h3:text-xl prose-h3:text-secondary prose-h3:mt-8
-        prose-p:text-accent prose-p:leading-relaxed
-        prose-li:text-accent prose-li:leading-relaxed
-        prose-strong:text-light
-        prose-a:text-secondary prose-a:no-underline hover:prose-a:underline
-        prose-blockquote:border-secondary prose-blockquote:bg-primary/50 prose-blockquote:rounded-r-lg prose-blockquote:py-4 prose-blockquote:px-5
-      ">
+      <article class="lg:col-span-3 prosa max-w-none">
         <slot />
       </article>
 
@@ -145,16 +119,16 @@ const relacionados = SERVICIOS_NAV.filter(s => s.slug !== slug).slice(0, 4);
       <aside class="lg:col-span-1 space-y-6">
 
         <!-- CTA Sidebar -->
-        <div class="bg-secondary rounded-xl p-6 text-center sticky top-24">
+        <div class="bg-red-800 rounded-xl p-6 text-center sticky top-24">
           <div class="text-3xl mb-3">🛡️</div>
           <h3 class="text-white font-black text-lg mb-2">¿Necesitas este servicio?</h3>
-          <p class="text-red-100 text-sm mb-5">Cotización gratuita en menos de 24 hrs</p>
+          <p class="text-white text-sm mb-5">Cotización gratuita en menos de 24 hrs</p>
           <a href="/cotizar/" class="block w-full bg-white text-secondary hover:bg-gray-100 px-4 py-3 rounded-lg font-bold text-sm uppercase tracking-wide transition-colors mb-3">
             Solicitar cotización
           </a>
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola%2C+necesito+${encodeURIComponent(titulo)}`}
-            target="_blank" rel="noopener"
+            target="_blank" rel="noopener nofollow"
             class="block w-full border border-white/30 hover:border-white text-white px-4 py-3 rounded-lg font-semibold text-sm transition-colors"
           >
             💬 WhatsApp
@@ -200,52 +174,10 @@ const relacionados = SERVICIOS_NAV.filter(s => s.slug !== slug).slice(0, 4);
     </div>
   </div>
 
-  <!-- FAQ si existe -->
-  {faq.length > 0 && (
-    <section class="py-16 bg-primary/30 border-t border-primary">
-      <div class="w-[90%] mx-auto">
-        <h2 class="text-2xl font-black text-light mb-8 text-center">Preguntas sobre {titulo}</h2>
-        <div class="space-y-4" id="faq-servicio">
-          {faq.map((item, i) => (
-            <div class="bg-primary border border-primary-light rounded-xl overflow-hidden faq-item">
-              <button
-                class="w-full text-left flex justify-between items-center gap-4 px-6 py-4 text-light font-semibold text-sm hover:text-secondary transition-colors"
-                aria-expanded="false"
-                aria-controls={`faq-resp-${i}`}
-              >
-                <span>{item.q}</span>
-                <svg class="w-5 h-5 flex-shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6"/>
-                </svg>
-              </button>
-              <div class="faq-answer hidden px-6 pb-5" id={`faq-resp-${i}`}>
-                <p class="text-accent text-sm leading-relaxed">{item.a}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
   <!-- CTA Final -->
-  <CTABanner
+  <CTABanner faq={faq}
     titulo={`¿Necesitas ${titulo.toLowerCase()} para tu evento?`}
     subtitulo="Contáctanos ahora y recibe una propuesta personalizada sin compromiso."
   />
 
 </BaseLayout>
-
-<script>
-  document.querySelectorAll('.faq-item button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const answer = item?.querySelector('.faq-answer');
-      const icon = btn.querySelector('svg');
-      const isOpen = !answer?.classList.contains('hidden');
-      answer?.classList.toggle('hidden', isOpen);
-      icon?.classList.toggle('rotate-180', !isOpen);
-      btn.setAttribute('aria-expanded', String(!isOpen));
-    });
-  });
-</script>

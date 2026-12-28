@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -17,7 +16,7 @@ const titulo = 'Detección de Metales y Revisión de Objetos en Eventos';
 const descripcion = 'Servicio de detección de metales y revisión de objetos para el control de acceso a eventos en México: arcos detectores de paso, detectores de mano (wand), inspección de bolsos y mochilas, sensibilidad configurable por perfil de riesgo, revisión secundaria, personal femenino para la revisión de mujeres y punto de resguardo de objetos retenidos. Subcategoría del servicio de control de acceso para eventos de SEPRIEV.';
 
 const metaTitle = 'Detección de metales y revisión para eventos: acceso';
-const metaDescription = 'Implementa detección de metales en eventos con arcos, detectores de mano e inspección de bolsos según el perfil de riesgo.';
+const metaDescription = 'Implementa detección de metales en eventos con arcos, detectores de mano e inspección de bolsos según el perfil de riesgo y las condiciones del recinto.';
 
 const canonical = `${SITE}/servicios/${parent.slug}/${slug}/`;
 
@@ -155,17 +154,17 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
-
-  <Breadcrumb items={[
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[
     { label: 'Servicios', href: '/servicios/' },
     { label: 'Control de Acceso', href: '/servicios/control-acceso-eventos/' },
     { label: 'Detectores de metales' },
-  ]} />
+  ]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+
 
   <PageHero
     eyebrow="Control de Acceso — Detección de Metales"
-    titulo="Detección de Metales y Revisión"
+    titulo="Detección de metales y revisión"
     subtitulo="La barrera física que impide que un arma o un objeto prohibido entre al recinto. Filtramos lo peligroso con equipo propio y personal entrenado, sin convertir la puerta en un cuello de botella."
   >
     <Fragment slot="right">
@@ -196,7 +195,7 @@ const relacionados = [
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo opera la detección</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo opera la detección</span>
           <h2 id="servicio-h" class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
             Filtrar lo peligroso sin frenar la fila
           </h2>
@@ -218,9 +217,9 @@ const relacionados = [
         <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t ${m.featured ? 'border-secondary/30' : 'border-white/8'}`}>
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -280,7 +279,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Qué filtramos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Qué filtramos</span>
           <h2 id="tipos-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Qué detectamos y revisamos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -309,7 +308,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 id="porque-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">¿Por qué SEPRIEV para la detección de metales?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -351,7 +350,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
           <h2 id="otros-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Servicios relacionados</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -361,7 +360,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

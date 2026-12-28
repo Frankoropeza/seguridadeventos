@@ -1,5 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { satteri } from '@astrojs/markdown-satteri';
+import { tablasDesplazables } from './src/lib/tablas.mjs';
 import sitemap from '@astrojs/sitemap';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -212,6 +214,7 @@ export default defineConfig({
     }),
   ],
   markdown: {
+    processor: satteri({ hastPlugins: [tablasDesplazables] }),
     shikiConfig: {
       theme: 'dracula',
     },

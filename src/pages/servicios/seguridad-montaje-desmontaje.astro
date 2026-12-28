@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -18,7 +17,7 @@ const descripcion = 'Servicio de seguridad para las fases de montaje y desmontaj
 
 // SEO meta (limpio, orientado a intención de búsqueda)
 const metaTitle = 'Seguridad de montaje y desmontaje para eventos';
-const metaDescription = 'Protege equipos y recintos durante montaje y desmontaje con custodia 24/7, acreditación de proveedores e inventario fotográfico.';
+const metaDescription = 'Protege equipos y recintos durante montaje y desmontaje con custodia 24/7, acreditación de proveedores e inventario fotográfico del equipo que entra y sale.';
 
 const canonical = `${SITE}/servicios/${slug}/`;
 
@@ -144,13 +143,13 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Montaje y Desmontaje' }]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <Breadcrumb items={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Montaje y Desmontaje' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Montaje y Desmontaje"
-    titulo="Seguridad de Montaje y Desmontaje"
+    titulo="Seguridad de montaje y desmontaje"
     subtitulo="El mayor riesgo de una producción no ocurre durante la función, sino en las horas de montaje y desmontaje, cuando se concentran los robos de equipo, los accesos no autorizados y los accidentes evitables."
   >
     <Fragment slot="right">
@@ -182,7 +181,7 @@ const relacionados = [
       <!-- Encabezado de dos columnas -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo protegemos el montaje</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo protegemos el montaje</span>
           <h2 id="servicio-h" class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
             La fase más vulnerable del evento, bajo control
           </h2>
@@ -207,9 +206,9 @@ const relacionados = [
           <!-- Columna izquierda: texto -->
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -273,7 +272,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Qué resguardamos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Qué resguardamos</span>
           <h2 id="tipos-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Activos que protegemos en montaje y desmontaje</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -302,7 +301,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 id="porque-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">¿Por qué SEPRIEV para tu montaje y desmontaje?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -335,7 +334,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
           <h2 id="otros-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Otros servicios para tu evento</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -345,7 +344,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

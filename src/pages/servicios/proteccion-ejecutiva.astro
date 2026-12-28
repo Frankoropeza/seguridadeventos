@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -18,7 +17,7 @@ const descripcion = 'Servicio de protección ejecutiva para CEOs, directivos y e
 
 // SEO meta (limpio, orientado a intención de búsqueda)
 const metaTitle = 'Protección ejecutiva para directivos en México';
-const metaDescription = 'Protección ejecutiva para directivos con análisis de riesgo y cobertura de desplazamientos, oficina, eventos y domicilio.';
+const metaDescription = 'Protección ejecutiva para directivos con análisis de riesgo y cobertura de desplazamientos, oficina, eventos y domicilio según la agenda de cada directivo.';
 
 const canonical = `${SITE}/servicios/${slug}/`;
 
@@ -140,13 +139,13 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Protección Ejecutiva' }]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
 
-  <Breadcrumb items={[{ label: 'Servicios', href: '/servicios/' }, { label: 'Protección Ejecutiva' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Protección Ejecutiva"
-    titulo="Protección Ejecutiva"
+    titulo="Protección ejecutiva"
     subtitulo="La protección de un directivo no es un servicio de un día, sino un programa continuo que se integra a su vida con el menor impacto posible en su operación."
   >
     <Fragment slot="right">
@@ -179,7 +178,7 @@ const relacionados = [
       <!-- Encabezado de dos columnas -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo opera la protección ejecutiva</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo opera la protección ejecutiva</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3" id="servicio-h">
             La persona, la prevención y la inteligencia antes que la fuerza
           </h2>
@@ -204,9 +203,9 @@ const relacionados = [
           <!-- Columna izquierda: texto -->
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -270,7 +269,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Dónde operamos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Dónde operamos</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="tipos-h">Dónde ofrecemos protección ejecutiva</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -299,7 +298,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="porque-h">¿Por qué SEPRIEV para tu protección ejecutiva?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -332,7 +331,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Servicios complementarios</span>
           <h2 class="text-3xl sm:text-4xl font-black text-light leading-tight" id="otros-h">Otros servicios para tu evento</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -342,7 +341,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

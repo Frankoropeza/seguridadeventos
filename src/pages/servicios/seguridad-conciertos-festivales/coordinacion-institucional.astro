@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import StatsSection from '@/components/StatsSection.astro';
@@ -17,7 +16,7 @@ const titulo = 'Coordinación Institucional para Conciertos y Festivales';
 const descripcion = 'Servicio de coordinación institucional para conciertos y festivales en México: tramitación del Programa Interno de Protección Civil, gestión de permisos y dictámenes, enlace y mando unificado con Protección Civil, bomberos, Cruz Roja/ERUM, policía y tránsito. Parte del operativo de seguridad para conciertos y festivales de SEPRIEV.';
 
 const metaTitle = 'Coordinación institucional en conciertos y festivales';
-const metaDescription = 'Gestiona permisos, Protección Civil y mando unificado para conciertos con una coordinación institucional desde el trámite.';
+const metaDescription = 'Gestiona permisos, Protección Civil y mando unificado para conciertos con una coordinación institucional desde el trámite hasta el cierre del evento.';
 
 const canonical = `${SITE}/servicios/${parent.slug}/${slug}/`;
 
@@ -155,17 +154,17 @@ const relacionados = [
 ];
 ---
 
-<BaseLayout title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
-
-  <Breadcrumb items={[
+<BaseLayout bandaCotizacionEnPie={false}
+  crumbs={[
     { label: 'Servicios', href: '/servicios/' },
     { label: 'Conciertos y Festivales', href: '/servicios/seguridad-conciertos-festivales/' },
     { label: 'Coordinación institucional' },
-  ]} />
+  ]} title={metaTitle} description={metaDescription} canonical={canonical} ogImage={ogImg} schema={schemas}>
+
 
   <PageHero
     eyebrow="Conciertos y Festivales — Coordinación Institucional"
-    titulo="Coordinación Institucional"
+    titulo="Coordinación institucional"
     subtitulo="Un concierto no se autoriza solo con un buen operativo: necesita un marco normativo en regla y un mando unificado con las autoridades. SEPRIEV articula ambos, del trámite al día del evento."
   >
     <Fragment slot="right">
@@ -196,7 +195,7 @@ const relacionados = [
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-4 pb-2 lg:items-stretch">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Cómo coordinamos con las autoridades</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Cómo coordinamos con las autoridades</span>
           <h2 id="servicio-h" class="text-3xl sm:text-4xl font-black text-light leading-tight mb-3">
             Del trámite al mando unificado
           </h2>
@@ -218,9 +217,9 @@ const relacionados = [
         <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 mt-20 pt-16 border-t ${m.featured ? 'border-secondary/30' : 'border-white/8'}`}>
           <div class="flex flex-col h-full">
             <div class="flex items-center gap-3 mb-2">
-              <span class="text-secondary text-xs font-bold uppercase tracking-widest">{m.eyebrow}</span>
+              <span class="text-secondary text-sm font-bold uppercase tracking-widest">{m.eyebrow}</span>
               {m.badge && (
-                <span class="bg-secondary text-white text-[10px] font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
+                <span class="bg-secondary text-white text-sm font-black uppercase tracking-widest px-2 py-0.5">{m.badge}</span>
               )}
             </div>
             <div class="w-8 h-0.5 bg-secondary mb-3"></div>
@@ -280,7 +279,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Con quién coordinamos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Con quién coordinamos</span>
           <h2 id="tipos-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Instituciones con las que coordinamos</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -309,7 +308,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Por qué elegirnos</span>
           <h2 id="porque-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">¿Por qué SEPRIEV para la coordinación institucional?</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -351,7 +350,7 @@ const relacionados = [
     <div class="w-full px-[5%] xl:px-[7%]">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-10 pb-10 border-b border-white/8 lg:items-center">
         <div class="flex flex-col">
-          <span class="text-secondary text-xs font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
+          <span class="text-secondary text-sm font-bold uppercase tracking-widest mb-2">Parte de un operativo integral</span>
           <h2 id="otros-h" class="text-3xl sm:text-4xl font-black text-light leading-tight">Las 3 subcategorías de Conciertos y Festivales</h2>
         </div>
         <div class="flex flex-col gap-3">
@@ -361,7 +360,7 @@ const relacionados = [
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reticula">
         {relacionados.map((s) => (
           <ServiceCard
             title={s.title}

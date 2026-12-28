@@ -1,10 +1,10 @@
 ---
+import { preguntasDePagina } from '@/lib/faq';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/Breadcrumb.astro';
 import PageHero from '@/components/PageHero.astro';
 import PageNav from '@/components/PageNav.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
-import { WHATSAPP_NUMBER, PHONE_DISPLAY } from '@/lib/config';
+import { WHATSAPP_NUMBER } from '@/lib/config';
 import { buildFAQSchema } from '@/lib/seo';
 import { VACANTES as vacantes } from '@/lib/vacantes';
 
@@ -58,6 +58,7 @@ const proceso = [
 ];
 
 const faq = [
+  ...preguntasDePagina(Astro.url.pathname),
   { q: "¿Necesito experiencia previa para aplicar?", a: "No para todos los puestos. Para guardia de seguridad capacitamos desde cero. Puestos como supervisor, escolta VIP o coordinador sí requieren experiencia comprobable." },
   { q: "¿Qué documentos necesito para postularme?", a: "Identificación oficial (INE), CURP, comprobante de domicilio y carta de no antecedentes penales (o disposición a tramitarla). Te guiamos en el proceso." },
   { q: "¿El trabajo es por evento o de planta?", a: "Ofrecemos ambos esquemas según el puesto y tu disponibilidad: plazas de tiempo completo y colaboración por evento o proyecto." },
@@ -73,15 +74,15 @@ const inputBase =
 ---
 
 <BaseLayout
+  crumbs={[{ label: 'Bolsa de Trabajo' }]}
   title="Bolsa de trabajo en seguridad privada para eventos"
-  description="Consulta vacantes de seguridad para eventos en CDMX, Guadalajara, Monterrey, Puebla y Cancún, con capacitación y prestaciones de ley."
+  description="Consulta vacantes de seguridad para eventos en CDMX, Guadalajara, Monterrey, Puebla y Cancún, con capacitación y prestaciones de ley para personal de eventos."
   schema={faqSchema}
 >
-  <Breadcrumb items={[{ label: 'Bolsa de Trabajo' }]} />
 
   <PageHero
     eyebrow="SEPRIEV — Únete al equipo"
-    titulo="Bolsa de Trabajo en Seguridad para Eventos"
+    titulo="Bolsa de trabajo en seguridad para eventos"
     subtitulo="Súmate a la empresa de seguridad privada para eventos con más experiencia en México. Capacitación certificada, prestaciones de ley y crecimiento real."
   >
     <Fragment slot="right">
@@ -146,7 +147,7 @@ const inputBase =
               <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-dark/70 to-transparent pointer-events-none"></div>
 
               <!-- Badge tipo de contrato -->
-              <span class="absolute top-4 left-4 bg-secondary text-white text-[10px] font-black px-2.5 py-1 uppercase tracking-[0.15em]">
+              <span class="absolute top-4 left-4 bg-secondary text-white text-sm font-black px-2.5 py-1 uppercase tracking-[0.15em]">
                 {v.tipo}
               </span>
             </div>
@@ -157,7 +158,7 @@ const inputBase =
 
               <h3 class="text-white font-bold text-lg leading-snug mb-2">{v.puesto}</h3>
 
-              <p class="text-accent text-xs mb-3 flex items-center gap-1.5">
+              <p class="text-accent text-sm mb-3 flex items-center gap-1.5">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-shrink-0 text-secondary" aria-hidden="true">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
                 </svg>
@@ -168,7 +169,7 @@ const inputBase =
 
               <ul class="space-y-2 mb-5 pb-5 border-b border-white/6">
                 {v.perfil.map((p: string) => (
-                  <li class="flex items-center gap-2.5 text-xs text-gray-500">
+                  <li class="flex items-center gap-2.5 text-sm text-gray-500">
                     <span class="w-1.5 h-1.5 rounded-full bg-secondary/70 flex-shrink-0"></span>
                     {p}
                   </li>
@@ -287,9 +288,8 @@ const inputBase =
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {proceso.map((p) => (
           <div class="relative bg-dark border border-primary-light rounded-xl p-6">
-            <div class="text-3xl font-black text-secondary/30 mb-3">{p.paso}</div>
             <h3 class="text-light font-bold text-sm mb-2">{p.titulo}</h3>
-            <p class="text-accent text-xs leading-relaxed">{p.desc}</p>
+            <p class="text-accent text-sm leading-relaxed">{p.desc}</p>
           </div>
         ))}
       </div>
@@ -345,18 +345,18 @@ const inputBase =
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="ap-nombre" class="block text-light text-sm font-semibold mb-1.5">Nombre completo *</label>
-                <input type="text" id="ap-nombre" name="nombre" required class={inputBase + " placeholder:text-accent/50"} placeholder="Tu nombre" />
+                <input type="text" id="ap-nombre" name="nombre" required class={inputBase + " placeholder:text-slate-300"} placeholder="Tu nombre" />
               </div>
               <div>
                 <label for="ap-telefono" class="block text-light text-sm font-semibold mb-1.5">Teléfono / WhatsApp *</label>
-                <input type="tel" id="ap-telefono" name="telefono" required class={inputBase + " placeholder:text-accent/50"} placeholder="55 1234 5678" />
+                <input type="tel" id="ap-telefono" name="telefono" required class={inputBase + " placeholder:text-slate-300"} placeholder="55 1234 5678" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="ap-email" class="block text-light text-sm font-semibold mb-1.5">Email</label>
-                <input type="email" id="ap-email" name="email" class={inputBase + " placeholder:text-accent/50"} placeholder="tu@email.com" />
+                <input type="email" id="ap-email" name="email" class={inputBase + " placeholder:text-slate-300"} placeholder="tu@email.com" />
               </div>
               <div>
                 <label for="ap-puesto" class="block text-light text-sm font-semibold mb-1.5">Puesto de interés *</label>
@@ -396,7 +396,7 @@ const inputBase =
 
             <div>
               <label for="ap-mensaje" class="block text-light text-sm font-semibold mb-1.5">Mensaje (opcional)</label>
-              <textarea id="ap-mensaje" name="mensaje" rows="3" class={inputBase + " placeholder:text-accent/50 resize-none"} placeholder="Cuéntanos brevemente sobre ti y tu disponibilidad..."></textarea>
+              <textarea id="ap-mensaje" name="mensaje" rows="3" class={inputBase + " placeholder:text-slate-300 resize-none"} placeholder="Cuéntanos brevemente sobre ti y tu disponibilidad..."></textarea>
             </div>
 
             <button
@@ -409,9 +409,9 @@ const inputBase =
               Postularme por WhatsApp
             </button>
 
-            <p class="text-accent text-xs text-center leading-relaxed">
+            <p class="text-accent text-sm text-center leading-relaxed">
               Al enviar se abrirá WhatsApp con tus datos. Aceptas nuestro
-              <a href="/aviso-de-privacidad/" class="text-secondary hover:underline">aviso de privacidad</a>. Adjunta tu CV en el chat de WhatsApp para agilizar tu proceso.
+              <a href="/aviso-de-privacidad/" class="text-secondary underline">aviso de privacidad</a>. Adjunta tu CV en el chat de WhatsApp para agilizar tu proceso.
             </p>
           </form>
         </div>
@@ -433,7 +433,7 @@ const inputBase =
   const form = document.querySelector<HTMLFormElement>('form[data-wa-apply]');
 
   if (form) {
-    const { wa = '', puesto = '' } = form.dataset;
+    const { wa = '' } = form.dataset;
 
     const buildLines = () => {
       const fd = new FormData(form);

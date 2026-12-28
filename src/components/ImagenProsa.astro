@@ -1,0 +1,18 @@
+---
+import sharp from 'sharp';
+import { resolve, sep } from 'node:path';
+
+interface Props { src: string; alt?: string; title?: string; width?: number; height?: number }
+const { src, alt = '', title } = Astro.props;
+let { width, height } = Astro.props;
+if (!width || !height) {
+  const root = resolve('public');
+  const file = resolve(root, '.' + decodeURIComponent(src.split(/[?#]/)[0]));
+  if (!src.startsWith('/') || src.startsWith('//') || !file.startsWith(root + sep)) {
+    throw new Error(`La imagen de prosa requiere dimensiones explícitas: ${src}`);
+  }
+  const meta = await sharp(file).metadata();
+  ({ width, height } = meta.autoOrient);
+}
+---
+<img {src} {alt} {title} {width} {height} loading="lazy" decoding="async" />
