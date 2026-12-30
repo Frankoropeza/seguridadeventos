@@ -21,7 +21,7 @@ export const WHATSAPP_URL = (msg = "Hola%2C+necesito+seguridad+para+mi+evento") 
 export const STATS = [
   { valor: "500+",  etiqueta: "Eventos protegidos" },
   { valor: "1,200+", etiqueta: "Guardias certificados" },
-  { valor: "15+",   etiqueta: "Años de experiencia" },
+  { valor: "30",   etiqueta: "Años de experiencia" },
   { valor: "0",     etiqueta: "Incidentes graves" },
 ];
 

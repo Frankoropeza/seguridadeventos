@@ -15,7 +15,7 @@ draft: false
 
 Si llegaste hasta aquí, probablemente estás organizando un evento —una boda, un concierto, una feria, una junta de consejo— y tienes preguntas sobre cómo protegerlo. O quizás trabajas en la industria y quieres entender mejor un oficio que rara vez se explica de forma clara. En cualquier caso, bienvenido. Este blog es nuestra forma de abrir la puerta y mostrarte cómo pensamos, cómo trabajamos y, sobre todo, **cómo cuidamos lo que más importa: a las personas**.
 
-Somos SEPRIEV, Seguridad Privada para Eventos. Llevamos **más de 30 años** protegiendo eventos en México, con un equipo de **más de 1,200 guardias certificados** y un récord que cuidamos con orgullo: **más de 500 eventos sin un solo incidente grave**. Pero este espacio no es un folleto de ventas. Es un lugar para compartir lo que hemos aprendido en tres décadas de campo, contado en español claro, sin tecnicismos vacíos y con la honestidad de quien ha estado parado a las tres de la mañana cuidando que una fiesta termine bien.
+Somos SEPRIEV, Seguridad Privada para Eventos. Llevamos **más de 30 años** protegiendo eventos en México, con un equipo de **más de 1,200 guardias certificados** y un récord que cuidamos con orgullo: **más de 500 eventos sin un solo incidente grave**. Pero este espacio no es un folleto de ventas. Es un lugar para compartir lo que hemos aprendido en 30 años de campo, contado en español claro, sin tecnicismos vacíos y con la honestidad de quien ha estado parado a las tres de la mañana cuidando que una fiesta termine bien.
 
 ## Por qué escribimos este blog
 
