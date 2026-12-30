@@ -1,4 +1,4 @@
-// SEPRIEV conserva los títulos y las canónicas de la base publicada 4aa72f1.
+// Inventario de rutas, títulos y canónicas de SEPRIEV; títulos revisados el 2026-12-30.
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'ultrahtml';
 import { querySelector } from 'ultrahtml/selector';

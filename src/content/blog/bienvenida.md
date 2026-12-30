@@ -2,7 +2,7 @@
 h1: "Bienvenido al blog de SEPRIEV: la seguridad de tu evento, explicada"
 title: "Bienvenido al Blog de SEPRIEV: La Seguridad de tu Evento, Explicada"
 description: "Te damos la bienvenida al blog de SEPRIEV. Aquí explicamos la seguridad para eventos en México sin tecnicismos: por qué escribimos y qué encontrarás en cada categoría."
-metaTitle: "Guías para proteger eventos de cualquier tipo"
+metaTitle: "Qué encontrarás en el blog de seguridad para eventos"
 metaDescription: "Explora guías sobre seguridad para eventos, desde bodas y conciertos hasta ferias y juntas de consejo, explicadas de forma clara para sus organizadores."
 imagen: "/img/eventos/equipo-seguridad-eventos"
 categoria: "Guías"

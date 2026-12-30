@@ -34,6 +34,21 @@ export const categoriasAfines: Record<string, string[]> = {
   'Operación': ['Protocolos', 'Tecnología'],
 };
 
+export const titulosCategoria: Record<string, string> = {
+  'Guías': 'Guías para contratar seguridad para eventos',
+  'Casos de Éxito': 'Casos de éxito en seguridad para eventos',
+  'Corporativos': 'Guías de seguridad para eventos corporativos',
+  'Especialidades': 'Seguridad para eventos especiales: guías por tipo',
+  'Eventos Deportivos': 'Guías de seguridad para eventos deportivos',
+  'Eventos Masivos': 'Guías de seguridad en eventos masivos',
+  'Eventos Sociales': 'Guías de seguridad para bodas y fiestas privadas',
+  'Legal': 'Requisitos legales de seguridad para eventos',
+  'Operación': 'Cómo opera la seguridad en un evento',
+  'Protocolos': 'Protocolos de seguridad para eventos',
+  'Tecnología': 'Tecnología de seguridad para eventos: guías',
+  'VIP y Ejecutivos': 'Guías de seguridad VIP para artistas y directivos',
+};
+
 export const encabezadosCategoria: Record<string, string> = {
   'Guías': 'Guías de seguridad para eventos',
   'Casos de Éxito': 'Casos de éxito en seguridad para eventos',

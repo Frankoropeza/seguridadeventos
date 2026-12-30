@@ -4,7 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import BlogSidebar from '@/components/BlogSidebar.astro';
 import { getCollection } from 'astro:content';
-import { catSlug, encabezadosCategoria } from '@/lib/blog';
+import { catSlug, encabezadosCategoria, titulosCategoria } from '@/lib/blog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }: { data: { draft: boolean } }) => !data.draft);
@@ -30,7 +30,7 @@ const categories = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1]);
 <BaseLayout tituloPreguntas={`Preguntas sobre ${categoria}`}
   preguntas={preguntasDePagina(Astro.url.pathname)}
   crumbs={[{ label: 'Blog', href: '/blog/' }, { label: categoria }]}
-  title={`${categoria} — Blog de seguridad para eventos`}
+  title={titulosCategoria[categoria] ?? `${categoria}: guías de seguridad para eventos`}
   description={`Blog de SEPRIEV · ${categoria}: análisis y recomendaciones sobre seguridad privada para eventos en México, con criterios prácticos para organizadores.`}
 >
 
