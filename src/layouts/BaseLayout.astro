@@ -184,5 +184,29 @@ const schemas = mergeFAQPages([
   </a>
 
 <!--/email_off-->
+  <script>
+    const escritorio = matchMedia('(min-width: 1024px)');
+    for (const grupo of document.querySelectorAll<HTMLDetailsElement>('details[data-grupo-movil]')) {
+      const resumen = grupo.querySelector('summary');
+      if (!resumen) continue;
+      const nivel = grupo.dataset.grupoMovil;
+      const titulo = nivel ? document.createElement(nivel) : null;
+      if (titulo) {
+        titulo.textContent = resumen.textContent;
+        titulo.className = resumen.className.replace('cursor-pointer', '');
+        titulo.style.fontWeight = '700';
+        resumen.after(titulo);
+      }
+      let abiertoEnMovil = grupo.open;
+      const ajustar = () => {
+        if (escritorio.matches) abiertoEnMovil = grupo.open;
+        grupo.open = escritorio.matches || abiertoEnMovil;
+        resumen.hidden = escritorio.matches;
+        if (titulo) titulo.hidden = !escritorio.matches;
+      };
+      ajustar();
+      escritorio.addEventListener('change', ajustar);
+    }
+  </script>
 </body>
 </html>

@@ -56,3 +56,9 @@
   }
   .carrusel-servicios > * { scroll-snap-align: start; min-width: 0; }
 }
+
+@media (min-width: 1024px) {
+  .detalle-servicio > ul { grid-template-columns: minmax(0, 1fr); }
+  .galeria-servicio > :first-child { height: auto; aspect-ratio: 16 / 9; }
+  .galeria-servicio > .grid > div { height: auto; aspect-ratio: 4 / 3; }
+}
