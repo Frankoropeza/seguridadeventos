@@ -1800,5 +1800,39 @@
       "q": "¿Para qué sirve llevar la credencial en la billetera digital del celular?",
       "a": "Permite presentar el pase desde el teléfono y registrar su uso para consultas y auditorías posteriores."
     }
+  ],
+  "/blog/control-de-acceso-en-un-evento-gafetes-pulseras-y-uniforme-del-personal/": [
+    {
+      "q": "¿Cuándo conviene usar gafete con cordón y cuándo pulsera de tela en un evento?",
+      "a": "Elige el gafete si alguien va a buscar su nombre en una lista o necesita que otros lean su función. Si el permiso es el mismo durante todo el recorrido, prueba una pulsera y comprueba que sea fácil mostrarla."
+    },
+    {
+      "q": "¿Cómo se evita que un proveedor o visitante se confunda con personal de seguridad?",
+      "a": "Identifica la tarea del proveedor en su pase y presenta al equipo de seguridad a quienes reciben al público. Así podrán dirigir una duda sobre el ingreso al guardia y una pregunta sobre una entrega a la persona de producción."
+    },
+    {
+      "q": "¿Qué colores de cordón o pulsera funcionan mejor para separar zonas a distancia?",
+      "a": "Elige los tonos después de comparar muestras en el recinto. Pide a alguien que las distinga desde su puesto y añade una forma o el nombre de la zona si necesita acercarse para reconocerlas."
+    },
+    {
+      "q": "¿El organizador debe proveer los gafetes y pulseras o los incluye la empresa de seguridad?",
+      "a": "Los suministra el organizador o su proveedor. Antes de pedirlos, conviene que registro y seguridad acuerden qué permiso representa cada pieza."
+    },
+    {
+      "q": "¿Qué debe cumplir el uniforme de un guardia de seguridad privada en un evento en México?",
+      "a": "La fracción V del artículo 23 pide el logotipo o emblema, la denominación del prestador y la leyenda «Seguridad Privada» visibles en los costados de las mangas y la parte izquierda del pecho. También excluye símbolos patrios e insignias que puedan confundirse con las de las fuerzas armadas o de seguridad pública."
+    },
+    {
+      "q": "¿Cómo se evalúa una solicitud de traje formal o vestimenta discreta para el personal operativo?",
+      "a": "El punto de partida es el uniforme que identifica al personal operativo. Si el cliente pide una vestimenta distinta, el prestador debe confirmar primero que su autorización lo permite y resolverlo antes del despliegue."
+    },
+    {
+      "q": "¿Cómo se controla el reingreso cuando el asistente solo lleva pulsera o gafete sin chip?",
+      "a": "Acuerda si está permitido volver y qué constancia de salida se consultará al regreso. Explica esa condición en la primera entrada para que el asistente sepa qué tendrá que presentar."
+    },
+    {
+      "q": "¿Qué hacer en la puerta si alguien llega sin gafete visible o con una pulsera manipulada?",
+      "a": "Pide que muestre el distintivo si lo trae cubierto. Si falta o el cierre presenta una alteración, acompaña la consulta con registro y espera la confirmación del permiso antes de autorizar el paso."
+    }
   ]
 }
