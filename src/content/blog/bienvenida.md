@@ -15,7 +15,7 @@ draft: false
 
 Si llegaste hasta aquí, probablemente estás organizando un evento —una boda, un concierto, una feria, una junta de consejo— y tienes preguntas sobre cómo protegerlo. O quizás trabajas en la industria y quieres entender mejor un oficio que rara vez se explica de forma clara. En cualquier caso, bienvenido. Este blog es nuestra forma de abrir la puerta y mostrarte cómo pensamos, cómo trabajamos y, sobre todo, **cómo cuidamos lo que más importa: a las personas**.
 
-Somos SEPRIEV, Seguridad Privada para Eventos. Llevamos **más de 30 años** protegiendo eventos en México, con un equipo de **más de 1,200 guardias certificados** y un récord que cuidamos con orgullo: **más de 500 eventos sin un solo incidente grave**. Pero este espacio no es un folleto de ventas. Es un lugar para compartir lo que hemos aprendido en 30 años de campo, contado en español claro, sin tecnicismos vacíos y con la honestidad de quien ha estado parado a las tres de la mañana cuidando que una fiesta termine bien.
+Somos SEPRIEV, Seguridad Privada para Eventos. Llevamos **30 años** protegiendo eventos en México, con un equipo de **más de 1,200 guardias certificados** y un récord que cuidamos con orgullo: **más de 500 eventos sin un solo incidente grave**. Pero este espacio no es un folleto de ventas. Es un lugar para compartir lo que hemos aprendido en 30 años de campo, contado en español claro, sin tecnicismos vacíos y con la honestidad de quien ha estado parado a las tres de la mañana cuidando que una fiesta termine bien.
 
 ## Por qué escribimos este blog
 
@@ -58,4 +58,4 @@ Este blog persigue lo mismo: que tu evento salga tan bien que la seguridad pase 
 
 Te invitamos a recorrer el blog, a guardar los artículos que te sirvan y a volver cada que tengas una duda nueva. Y cuando quieras pasar de leer a planear tu evento con nosotros, estaremos del otro lado. Conoce quiénes somos en [nuestra página](/nosotros/) o cuéntanos de tu evento por [contacto](/contacto/).
 
-Cuando estés listo, **[solicita tu cotización sin compromiso](/cotizar/)** y diseñamos un plan a la medida de tu evento. Gracias por confiar tu tranquilidad en quienes llevamos más de 30 años cuidándola. Bienvenido a SEPRIEV.
+Cuando estés listo, **[solicita tu cotización sin compromiso](/cotizar/)** y diseñamos un plan a la medida de tu evento. Gracias por confiar tu tranquilidad en quienes llevamos 30 años cuidándola. Bienvenido a SEPRIEV.
