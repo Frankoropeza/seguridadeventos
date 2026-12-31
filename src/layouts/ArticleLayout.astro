@@ -12,6 +12,7 @@ import { SITE } from '@/lib/config';
 import { buildArticleSchema, buildFAQSchema } from '@/lib/seo';
 import { categoriasAfines, catSlug } from '@/lib/blog';
 import { canonicalUrl } from '@/lib/canonical';
+import BannerLateral from '@/components/BannerLateral.astro';
 
 interface Props {
   contenido: ComponentProps<typeof Prosa>['contenido'];
@@ -99,6 +100,7 @@ const secciones = [
       <!-- Sidebar -->
       <div class="w-full lg:w-[300px] xl:w-[320px] flex-shrink-0">
         <BlogSidebar currentSlug={slug} />
+        <div class="mt-6"><BannerLateral /></div>
       </div>
 
     </div>

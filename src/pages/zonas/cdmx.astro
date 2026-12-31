@@ -5,6 +5,7 @@ import CTABanner from '@/components/CTABanner.astro';
 import SectionHeader from '@/components/SectionHeader.astro';
 import { WHATSAPP_NUMBER } from '@/lib/config';
 import { buildFAQSchema } from '@/lib/seo';
+import BannerLateral from '@/components/BannerLateral.astro';
 
 const preguntas = preguntasDePagina(Astro.url.pathname);
 const schema = buildFAQSchema(preguntas);
@@ -127,6 +128,8 @@ const schema = buildFAQSchema(preguntas);
       </ul>
     </div>
   </section>
+
+  <div class="pb-16 bg-dark px-[5%] xl:px-[7%]"><BannerLateral apilaHasta={9999} /></div>
 
   <!-- FAQ -->
   <section class="py-16 bg-primary/30 border-y border-primary">
